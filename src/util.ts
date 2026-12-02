@@ -109,11 +109,15 @@ export function sanitizeItem(item: InspirationItem): InspirationItem | undefined
   };
 }
 
-/** Removes configured secrets from text before it leaves the server. */
+/** Secrets shorter than this are not redacted: they are not credentials, and they would garble ordinary words. */
+export const MIN_SECRET_LENGTH = 8;
+
+/** Removes configured secrets (plain and URL-encoded) from text before it leaves the server. */
 export function redactSecrets(text: string, config: Config): string {
   let out = text;
   for (const value of Object.values(config)) {
-    if (typeof value === 'string' && value.length >= 4) out = out.split(value).join('[redacted]');
+    if (typeof value !== 'string' || value.length < MIN_SECRET_LENGTH) continue;
+    for (const form of new Set([value, encodeURIComponent(value)])) out = out.split(form).join('[redacted]');
   }
   return out;
 }

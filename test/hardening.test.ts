@@ -195,3 +195,12 @@ test('only http(s) URLs are passed on', () => {
   assert.equal(item.thumbnail_url, 'https://img.test/a.png');
   assert.deepEqual(item.extra, { nested: { ok: 'https://ok.test/' }, text: 'Login: step 1' });
 });
+
+test('redaction skips short values and also catches the URL-encoded form of secrets', () => {
+  const env = (o: Record<string, string>) => loadConfig(o as NodeJS.ProcessEnv);
+  assert.equal(redactSecrets('The access token is invalid', env({ UNSPLASH_ACCESS_KEY: 'invalid' })), 'The access token is invalid');
+  const secret = 'abc/def+ghi=jkl mno';
+  const cfg = env({ PEXELS_API_KEY: secret });
+  assert.equal(redactSecrets(`url ?key=${encodeURIComponent(secret)} and ${secret}`, cfg), 'url ?key=[redacted] and [redacted]');
+  assert.equal(redactSecrets('exactly8', env({ ARENA_TOKEN: 'exactly8' })), '[redacted]');
+});
