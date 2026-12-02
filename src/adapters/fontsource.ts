@@ -1,6 +1,7 @@
 import { activeStatus } from '../adapter.js';
 import type { Adapter, InspirationItem, SearchParams } from '../types.js';
 import { SourceError } from '../types.js';
+import { styleQuery } from '../font-styles.js';
 import { matchesAll, obj, parseJsonReply, queryTokens, str, strArray } from '../util.js';
 
 const LIST = 'https://api.fontsource.org/v1/fonts';
@@ -17,6 +18,22 @@ export function canonicalCategory(category: string): string {
 export function categoryMatches(category: string | undefined, wanted: string | undefined): boolean {
   if (!wanted) return true;
   return canonicalCategory(category ?? '') === canonicalCategory(wanted);
+}
+
+/**
+ * Picks the fonts of a list for a query: by family name and category as typed, and only when that finds
+ * nothing, by the category a style word stands for ("geometric sans" gives sans-serif fonts).
+ */
+export function pickFonts<T>(list: T[], params: { query: string; category?: string }, haystack: (f: T) => string, categoryOf: (f: T) => string | undefined): T[] {
+  const tokens = queryTokens(params.query);
+  const strict = list.filter((f) => matchesAll(haystack(f), tokens) && categoryMatches(categoryOf(f), params.category));
+  if (strict.length) return strict;
+  const style = styleQuery(params.query, params.category);
+  if (!style) return [];
+  const inCategory = list.filter((f) => categoryMatches(categoryOf(f), style.category));
+  // Words left over ("elegant") narrow the list only while something is left; otherwise they are ignored.
+  const named = inCategory.filter((f) => matchesAll(haystack(f), style.tokens));
+  return style.tokens.length && named.length ? named : inCategory;
 }
 
 export function mapFont(raw: unknown): InspirationItem | undefined {
@@ -67,12 +84,12 @@ export const fontsource: Adapter = {
     const res = await ctx.http.getText(LIST, {});
     const list = parseJsonReply<unknown[]>(res, 'api.fontsource.org');
     if (!Array.isArray(list)) throw new SourceError('api.fontsource.org returned an unexpected list');
-    const tokens = queryTokens(params.query);
-    return list
-      .filter((raw) => {
-        const f = obj(raw);
-        return matchesAll(`${str(f.family) ?? ''} ${str(f.id) ?? ''} ${str(f.category) ?? ''}`, tokens) && categoryMatches(str(f.category), params.category);
-      })
+    return pickFonts(
+      list.map(obj),
+      params,
+      (f) => `${str(f.family) ?? ''} ${str(f.id) ?? ''} ${str(f.category) ?? ''}`,
+      (f) => str(f.category),
+    )
       .map(mapFont)
       .filter((i): i is InspirationItem => Boolean(i))
       .slice(0, params.limit);

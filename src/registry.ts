@@ -96,7 +96,7 @@ export interface SearchResult {
 
 function emptyHint(params: SearchParams): string | undefined {
   if (params.kind === 'fonts') {
-    return 'Font search matches family names and categories only, not style words such as "geometric" or "friendly". Search a family name (for example "poppins" or "montserrat") or browse with the category option.';
+    return 'Font search matches family names and categories. Style words such as geometric, slab, mono or handwriting only select a category; other words ("friendly") cannot be searched. Search a family name (for example "poppins" or "montserrat") or browse with the category option.';
   }
   if (params.kind === 'palettes' && !findHexInText(params.query)) {
     return 'Lospec finds a palette only by its exact name (for example "pico-8"). For colors, put a hex value such as #3366ff in the query or use generate_palette.';

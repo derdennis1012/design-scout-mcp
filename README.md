@@ -80,6 +80,12 @@ defensively, but the mapping has not been verified against the live service. Ple
 
 Notes on individual sources:
 
+- **Font style words.** The font sources know only family names and a category. When no family matches the query as typed,
+  style words are mapped to a category (the whole table is `src/font-styles.ts`, no outside data): geometric, grotesk,
+  grotesque, humanist, neutral, sans -> sans-serif; serif, slab, didone, garalde, transitional, oldstyle -> serif; mono,
+  monospace, coding, code, typewriter -> monospace; display, decorative, headline, poster -> display; handwriting,
+  script, cursive, brush, calligraphy -> handwriting. "geometric sans" therefore lists sans-serif fonts, not only
+  geometric ones. Other words ("friendly") cannot be searched; an empty result says so.
 - **Google Fonts** uses an undocumented metadata file of the Google Fonts website. It may change without notice; the
   error is then reported per source and Fontsource lists the same fonts. The file is 2.7 MB, so this one endpoint has a
   raised size limit (8 MB instead of the 2 MB default).

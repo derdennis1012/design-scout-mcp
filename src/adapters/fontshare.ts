@@ -1,6 +1,7 @@
 import { activeStatus } from '../adapter.js';
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
+import { styleQuery } from '../font-styles.js';
 import { obj, parseJsonReply, str, truncate } from '../util.js';
 import { categoryMatches } from './fontsource.js';
 
@@ -43,15 +44,23 @@ export const fontshare: Adapter = {
     return activeStatus(this);
   },
   async search(params, ctx) {
-    const url = new URL(API);
-    url.searchParams.set('q', params.query);
-    const res = await ctx.http.getText(url.toString(), {});
-    const body = obj(parseJsonReply(res, 'api.fontshare.com'));
-    if (!Array.isArray(body.fonts)) throw new SourceError('api.fontshare.com returned an unexpected answer (no fonts list)');
-    return body.fonts
-      .filter((raw) => categoryMatches(str(obj(raw).category), params.category))
-      .map(mapFontshare)
-      .filter((i): i is InspirationItem => Boolean(i))
-      .slice(0, params.limit);
+    const ask = async (q: string, category: string | undefined): Promise<InspirationItem[]> => {
+      const url = new URL(API);
+      if (q) url.searchParams.set('q', q);
+      const res = await ctx.http.getText(url.toString(), {});
+      const body = obj(parseJsonReply(res, 'api.fontshare.com'));
+      if (!Array.isArray(body.fonts)) throw new SourceError('api.fontshare.com returned an unexpected answer (no fonts list)');
+      return body.fonts
+        .filter((raw) => categoryMatches(str(obj(raw).category), category))
+        .map(mapFontshare)
+        .filter((i): i is InspirationItem => Boolean(i));
+    };
+    const found = await ask(params.query, params.category);
+    if (found.length) return found.slice(0, params.limit);
+    // Nothing under that name: ask again without the style words ("geometric sans") and filter by their category.
+    const style = styleQuery(params.query, params.category);
+    if (!style) return [];
+    const named = style.tokens.length ? await ask(style.tokens.join(' '), style.category) : [];
+    return (named.length ? named : await ask('', style.category)).slice(0, params.limit);
   },
 };

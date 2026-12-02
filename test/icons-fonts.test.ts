@@ -148,3 +148,30 @@ test('generic icon sets are not flagged as brand logos, logo sets are', () => {
   for (const prefix of ['simple-icons', 'logos', 'fa-brands', 'devicon']) assert.equal(isBrandSet(prefix), true, prefix);
   assert.equal(isBrandSet('some-set', 'Logos'), true);
 });
+
+test('font style words map to categories when no family name matches', async () => {
+  const net = fakeNet({
+    'https://api.fontsource.org/v1/fonts': { body: fixture('fontsource-fonts.json') },
+    'https://fonts.google.com/robots.txt': { body: '' },
+    'https://fonts.google.com/metadata/fonts': { body: fixture('googlefonts-metadata.json') },
+  });
+  const ctx = makeCtx({}, net);
+  const titles = async (a: typeof fontsource, q: string, extra: Partial<SearchParams> = {}) => (await a.search!(p(q, 'fonts', 20, extra), ctx)).map((i) => i.title);
+  assert.deepEqual((await titles(fontsource, 'geometric sans')).slice(0, 2), ['Inter', '42dot Sans']);
+  assert.ok((await titles(fontsource, 'geometric sans')).every((t) => !['Playfair Display', 'Roboto Mono'].includes(t)));
+  assert.deepEqual(await titles(fontsource, 'coding font'), ['Roboto Mono'], 'filler words such as "font" are ignored');
+  assert.deepEqual(await titles(fontsource, 'monospaced'), ['Roboto Mono']);
+  assert.deepEqual(await titles(fontsource, 'typewriter'), ['Roboto Mono']);
+  assert.deepEqual(await titles(googlefonts, 'elegant didone'), ['Playfair Display'], 'leftover words that match nothing are ignored');
+  assert.deepEqual(await titles(googlefonts, 'decorative'), ['ADLaM Display']);
+  assert.deepEqual(await titles(googlefonts, 'playfair display'), ['Playfair Display'], 'a family name still wins over style words');
+  assert.deepEqual(await titles(googlefonts, 'humanist inter'), ['Inter'], 'remaining words still have to match');
+  assert.deepEqual(await titles(googlefonts, 'geometric sans', { category: 'serif' }), ['Playfair Display'], 'an explicit category wins');
+});
+
+test('fontshare asks again without the style words, then by category alone', async () => {
+  const net = fakeNet({ 'https://api.fontshare.com/v2/fonts': (url) => ({ body: url.includes('q=geometric') ? '{"fonts":[]}' : fixture('fontshare-search.json') }) });
+  const items = await fontshare.search!(p('geometric sans', 'fonts'), makeCtx({}, net));
+  assert.deepEqual(items.map((i) => i.title), ['Satoshi']);
+  assert.equal(net.calls.length, 2);
+});

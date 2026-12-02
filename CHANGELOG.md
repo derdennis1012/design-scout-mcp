@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows
 - `list_sources` is short by default (about a third of the size). `detailed: true` adds license, terms, rate limits, docs and
   access notes; `source: "<id>"` returns one source with all details.
 - Empty font and palette searches carry a `hint` that says what those sources can match.
+- Font searches map style words (geometric, slab, mono, handwriting, display ...) to a category when no family name matches.
+- Land-book is marked `experimental` in its status and in the docs (Cloudflare bot challenge); it stays opt-in.
 
 ### Changed
 
@@ -24,6 +26,8 @@ All notable changes to this project are documented here. The format follows
 
 - Throttle: the interval is measured between actual departures and re-checked after the sleep. Timers that fired early had
   shortened the gap (1433 ms against 1500 ms on component.gallery).
+- Redaction only touches secrets of 8 or more characters and also catches their URL-encoded form. Per-source timeout errors name
+  the source and the reason.
 - Remix Icon (`ri`) is no longer flagged as a brand logo set.
 
 ## [0.2.0] - 2026-12-02

@@ -1,8 +1,8 @@
 import { activeStatus } from '../adapter.js';
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
-import { evaluateContentSignals, matchesAll, obj, parseJsonReply, queryTokens, str, strArray } from '../util.js';
-import { categoryMatches } from './fontsource.js';
+import { evaluateContentSignals, obj, parseJsonReply, str, strArray } from '../util.js';
+import { pickFonts } from './fontsource.js';
 
 const METADATA = 'https://fonts.google.com/metadata/fonts';
 /** The metadata file is about 2.7 MB. This endpoint alone may exceed the default 2 MB limit, up to 8 MB. */
@@ -59,12 +59,12 @@ export const googlefonts: Adapter = {
     const body = obj(parseJsonReply(res, 'fonts.google.com'));
     const list = body.familyMetadataList;
     if (!Array.isArray(list)) throw new SourceError('fonts.google.com metadata has an unexpected shape (no familyMetadataList); the undocumented format may have changed. Use Fontsource instead.');
-    const tokens = queryTokens(params.query);
-    return list
-      .filter((raw) => {
-        const f = obj(raw);
-        return matchesAll(`${str(f.family) ?? ''} ${str(f.category) ?? ''}`, tokens) && categoryMatches(str(f.category), params.category);
-      })
+    return pickFonts(
+      list.map(obj),
+      params,
+      (f) => `${str(f.family) ?? ''} ${str(f.category) ?? ''}`,
+      (f) => str(f.category),
+    )
       .map(mapFamily)
       .filter((i): i is InspirationItem => Boolean(i))
       .map((i) => (signals ? { ...i, attribution: `${i.attribution} ${signals}.` } : i))
