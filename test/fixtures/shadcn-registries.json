@@ -1,0 +1,172 @@
+[
+  {
+    "name": "@aceternity",
+    "homepage": "https://ui.aceternity.com",
+    "url": "https://ui.aceternity.com/registry/{name}.json",
+    "description": "A modern component library built with Tailwind CSS and Motion for React, Aceternity UI contains unique and interactive components that can make your landing pages look 100x better.",
+    "health": {
+      "schemaVersion": 1,
+      "scoreVersion": 1,
+      "status": "degraded",
+      "statusReason": {
+        "code": "item_validation_failures",
+        "message": "Sampled registry items are failing validation"
+      },
+      "score": 78.711,
+      "breakdown": {
+        "reliability": 44.601,
+        "correctness": 14.906,
+        "installability": 11.704,
+        "hygiene": 7.5
+      },
+      "availability7d": 0.987985,
+      "availability30d": 0.996963,
+      "monitoringLimited": false,
+      "firstObservedAt": "2026-08-24T13:16:42.410Z",
+      "checkedAt": "2026-12-02T15:26:00.911Z",
+      "lastSuccessfulCheck": "2026-12-02T15:26:00.911Z",
+      "hidden": false
+    },
+    "ranking": {
+      "version": 1,
+      "score": 81.547,
+      "itemCount": 321
+    }
+  },
+  {
+    "name": "@animate-ui",
+    "homepage": "https://animate-ui.com",
+    "url": "https://animate-ui.com/r/{name}.json",
+    "description": "A fully animated, open-source React component distribution. Browse a list of animated primitives, components and icons you can install and use in your projects.",
+    "health": {
+      "schemaVersion": 1,
+      "scoreVersion": 1,
+      "status": "healthy",
+      "statusReason": {
+        "code": "healthy_thresholds",
+        "message": "Recent checks are within healthy thresholds"
+      },
+      "score": 98.775,
+      "breakdown": {
+        "reliability": 44.601,
+        "correctness": 24.97,
+        "installability": 19.204,
+        "hygiene": 10
+      },
+      "availability7d": 0.987985,
+      "availability30d": 0.996963,
+      "monitoringLimited": false,
+      "firstObservedAt": "2026-08-24T13:16:42.410Z",
+      "checkedAt": "2026-12-02T15:26:00.911Z",
+      "lastSuccessfulCheck": "2026-12-02T15:26:00.911Z",
+      "hidden": false
+    },
+    "ranking": {
+      "version": 1,
+      "score": 99.02,
+      "itemCount": 789
+    }
+  },
+  {
+    "name": "@magicui",
+    "homepage": "https://magicui.design",
+    "url": "https://magicui.design/r/{name}",
+    "description": "UI Library for Design Engineers. 150+ free and open-source animated components and effects built with React, Typescript, Tailwind CSS, and Motion. Perfect companion for shadcn/ui.",
+    "health": {
+      "schemaVersion": 1,
+      "scoreVersion": 1,
+      "status": "healthy",
+      "statusReason": {
+        "code": "healthy_thresholds",
+        "message": "Recent checks are within healthy thresholds"
+      },
+      "score": 98.722,
+      "breakdown": {
+        "reliability": 44.601,
+        "correctness": 24.917,
+        "installability": 19.204,
+        "hygiene": 10
+      },
+      "availability7d": 0.987985,
+      "availability30d": 0.996963,
+      "monitoringLimited": false,
+      "firstObservedAt": "2026-08-24T13:16:42.410Z",
+      "checkedAt": "2026-12-02T15:26:00.911Z",
+      "lastSuccessfulCheck": "2026-12-02T15:26:00.911Z",
+      "hidden": false
+    },
+    "ranking": {
+      "version": 1,
+      "score": 96.855,
+      "itemCount": 258
+    }
+  },
+  {
+    "name": "@000h-cojeev",
+    "homepage": "https://cojeev.com/ui",
+    "url": "https://cojeev.com/ui/r/{name}.json",
+    "description": "Expressive React components with organic shapes, purposeful motion, and source you can make your own.",
+    "health": {
+      "schemaVersion": 1,
+      "scoreVersion": 1,
+      "status": "healthy",
+      "statusReason": {
+        "code": "healthy_thresholds",
+        "message": "Recent checks are within healthy thresholds"
+      },
+      "score": 98.791,
+      "breakdown": {
+        "reliability": 44.601,
+        "correctness": 24.986,
+        "installability": 19.204,
+        "hygiene": 10
+      },
+      "availability7d": 0.987985,
+      "availability30d": 0.996963,
+      "monitoringLimited": false,
+      "firstObservedAt": "2026-09-16T13:27:41.326Z",
+      "checkedAt": "2026-12-02T15:26:00.911Z",
+      "lastSuccessfulCheck": "2026-12-02T15:26:00.911Z",
+      "hidden": false
+    },
+    "ranking": {
+      "version": 1,
+      "score": 99.033,
+      "itemCount": 1876
+    }
+  },
+  {
+    "name": "@01orbital",
+    "homepage": "https://01orbital.dev",
+    "url": "https://01orbital.dev/r/{name}.json",
+    "description": "Components, blocks and original art for shadcn: rich surfaces, quiet motion, and orbs. A free library under MIT, with full access to the rest.",
+    "health": {
+      "schemaVersion": 1,
+      "scoreVersion": 1,
+      "status": "healthy",
+      "statusReason": {
+        "code": "healthy_thresholds",
+        "message": "Recent checks are within healthy thresholds"
+      },
+      "score": 98.762,
+      "breakdown": {
+        "reliability": 44.601,
+        "correctness": 24.957,
+        "installability": 19.204,
+        "hygiene": 10
+      },
+      "availability7d": 0.987985,
+      "availability30d": 0.996963,
+      "monitoringLimited": false,
+      "firstObservedAt": "2026-10-31T21:20:46.033Z",
+      "checkedAt": "2026-12-02T15:26:00.911Z",
+      "lastSuccessfulCheck": "2026-12-02T15:26:00.911Z",
+      "hidden": false
+    },
+    "ranking": {
+      "version": 1,
+      "score": 99.01,
+      "itemCount": 794
+    }
+  }
+]

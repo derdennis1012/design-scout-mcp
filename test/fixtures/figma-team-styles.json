@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "error": false,
+  "meta": {
+    "styles": [
+      { "key": "s1", "file_key": "abcDEF123456", "node_id": "3:4", "style_type": "FILL", "name": "Brand / Primary", "description": "Primary brand color" },
+      { "key": "s2", "file_key": "abcDEF123456", "node_id": "3:5", "style_type": "TEXT", "name": "Heading / Large" }
+    ]
+  }
+}

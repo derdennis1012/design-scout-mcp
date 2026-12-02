@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "animate-ui",
+  "homepage": "https://animate-ui.com",
+  "items": [
+    {
+      "name": "backgrounds-bubble",
+      "type": "registry:ui",
+      "title": "Bubble Background",
+      "description": "An interactive background featuring smoothly animated gradient bubbles, creating a playful, dynamic, and visually engaging backdrop."
+    },
+    {
+      "name": "backgrounds-fireworks",
+      "type": "registry:ui",
+      "title": "Fireworks Background",
+      "description": "A background component that displays a fireworks animation."
+    },
+    {
+      "name": "backgrounds-glyph",
+      "type": "registry:ui",
+      "title": "Glyph Background",
+      "description": "A background component featuring a field of characters lit by drifting glows, a cursor trail and waves on click."
+    },
+    {
+      "name": "backgrounds-gradient",
+      "type": "registry:ui",
+      "title": "Gradient Background",
+      "description": "A background component featuring a subtle yet engaging animated gradient effect, smoothly transitioning colors to enhance visual depth."
+    }
+  ]
+}

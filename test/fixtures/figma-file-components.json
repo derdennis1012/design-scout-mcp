@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "error": false,
+  "meta": {
+    "components": [
+      { "key": "f1", "node_id": "9:1", "name": "Card / Product", "description": "Shop card", "containing_frame": { "name": "Cards" } },
+      { "key": "f2", "node_id": "9:2", "name": "Avatar", "description": "User picture" }
+    ]
+  }
+}

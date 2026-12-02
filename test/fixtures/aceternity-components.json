@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "name": "Aceternity UI",
+    "description": "Beautiful Tailwind CSS and Framer Motion Components for React and Next.js",
+    "website": "https://ui.aceternity.com",
+    "documentation": "https://ui.aceternity.com/components",
+    "github": "https://github.com/aceternity/ui",
+    "lastUpdated": "2026-12-02T15:51:08.514Z",
+    "techStack": [
+      "React 18+",
+      "Next.js 13+ (App Router)",
+      "Tailwind CSS v4",
+      "Framer Motion"
+    ],
+    "installMethod": "shadcn CLI: npx shadcn@latest add @aceternity/[component]"
+  },
+  "stats": {
+    "totalComponents": 114,
+    "totalBlocks": 9,
+    "totalHooks": 1,
+    "totalExamples": 184
+  },
+  "categories": {
+    "backgrounds": [
+      "background-beams",
+      "background-beams-with-collision",
+      "background-boxes",
+      "background-gradient"
+    ],
+    "text": [
+      "text-generate-effect",
+      "text-reveal-card",
+      "text-hover-effect",
+      "typewriter-effect"
+    ],
+    "cards": [
+      "3d-card",
+      "card-hover-effect",
+      "card-spotlight",
+      "card-stack"
+    ],
+    "navigation": [
+      "floating-navbar",
+      "navbar-menu",
+      "sidebar",
+      "floating-dock"
+    ],
+    "hero": [
+      "hero-parallax",
+      "hero-highlight",
+      "spotlight",
+      "spotlight-new"
+    ],
+    "animations": [
+      "animated-modal",
+      "animated-testimonials",
+      "animated-tooltip",
+      "apple-cards-carousel"
+    ],
+    "effects": [
+      "sparkles",
+      "glowing-stars",
+      "meteors",
+      "shooting-stars"
+    ],
+    "layout": [
+      "bento-grid",
+      "layout-grid",
+      "sticky-scroll-reveal",
+      "timeline"
+    ],
+    "forms": [
+      "input",
+      "label",
+      "file-upload",
+      "placeholders-and-vanish-input"
+    ],
+    "utilities": [
+      "3d-pin",
+      "macbook-scroll",
+      "globe",
+      "world-map"
+    ]
+  },
+  "components": [
+    {
+      "name": "grid",
+      "title": "Grid",
+      "description": "grid component for React/Next.js",
+      "categories": [],
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        "ui/grid.tsx"
+      ],
+      "installCommand": "npx shadcn@latest add @aceternity/grid",
+      "documentationUrl": "https://ui.aceternity.com/components/grid",
+      "image": null,
+      "video": null
+    },
+    {
+      "name": "moving-line",
+      "title": "Moving Line",
+      "description": "moving-line component for React/Next.js",
+      "categories": [],
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        "ui/moving-line.tsx"
+      ],
+      "installCommand": "npx shadcn@latest add @aceternity/moving-line",
+      "documentationUrl": "https://ui.aceternity.com/components/moving-line",
+      "image": null,
+      "video": null
+    },
+    {
+      "name": "sparkles",
+      "title": "Sparkles",
+      "description": "A configurable sparkles component that can be used as a background or as a standalone component.",
+      "categories": [
+        "section",
+        "special",
+        "call to action",
+        "hero"
+      ],
+      "dependencies": [
+        "@tsparticles/react",
+        "@tsparticles/engine",
+        "@tsparticles/slim",
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        "ui/sparkles.tsx"
+      ],
+      "installCommand": "npx shadcn@latest add @aceternity/sparkles",
+      "documentationUrl": "https://ui.aceternity.com/components/sparkles",
+      "image": "https://assets.aceternity.com/cloudinary_bkp/stars_sxle3d.webp",
+      "video": "https://assets.aceternity.com/cloudinary_bkp/stars_uslgqe.mp4"
+    },
+    {
+      "name": "spotlight",
+      "title": "Spotlight",
+      "description": "A spotlight effect with Tailwind CSS, good for drawing attention to a particular element on the page.",
+      "categories": [
+        "hero",
+        "footer",
+        "section",
+        "special"
+      ],
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        "ui/spotlight.tsx"
+      ],
+      "installCommand": "npx shadcn@latest add @aceternity/spotlight",
+      "documentationUrl": "https://ui.aceternity.com/components/spotlight",
+      "image": "https://assets.aceternity.com/cloudinary_bkp/Spotlight_ar5jpr.webp",
+      "video": "https://assets.aceternity.com/cloudinary_bkp/spotlight_wj7zis.mp4"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "cards-demo-1",
+      "title": "Cards Demo 1",
+      "dependencies": [
+        "react-icons"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "block/cards-demo-1.tsx"
+      ],
+      "installCommand": "npx shadcn@latest add @aceternity/cards-demo-1"
+    },
+    {
+      "name": "cards-demo-2",
+      "title": "Cards Demo 2",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        "block/cards-demo-2.tsx"
+      ],
+      "installCommand": "npx shadcn@latest add @aceternity/cards-demo-2"
+    },
+    {
+      "name": "cards-demo-3",
+      "title": "Cards Demo 3",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        "block/cards-demo-3.tsx"
+      ],
+      "installCommand": "npx shadcn@latest add @aceternity/cards-demo-3"
+    },
+    {
+      "name": "features-section-demo-1",
+      "title": "Features Section Demo 1",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        "block/features-section-demo-1.tsx"
+      ],
+      "installCommand": "npx shadcn@latest add @aceternity/features-section-demo-1"
+    }
+  ],
+  "hooks": [
+    {
+      "name": "use-outside-click",
+      "title": "Use Outside Click",
+      "files": [
+        "hooks/use-outside-click.tsx"
+      ],
+      "installCommand": "npx shadcn@latest add @aceternity/use-outside-click"
+    }
+  ]
+}

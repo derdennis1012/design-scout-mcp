@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "error": false,
+  "meta": {
+    "components": [
+      { "key": "c7g8h9", "file_key": "zzzDEF123456", "node_id": "1:2", "name": "Button / Ghost", "description": "Quiet button" }
+    ]
+  }
+}

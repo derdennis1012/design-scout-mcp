@@ -1,0 +1,7 @@
+{
+  "results": [
+    { "id": "s1", "title": "Stripe checkout", "url": "https://www.lazyweb.com/screens/s1", "image": "https://cdn.lazyweb.test/a.png", "description": "Two column checkout", "tags": ["checkout", "payment"] },
+    { "id": "s2", "name": "Shopify cart", "link": "https://www.lazyweb.com/screens/s2", "screenshot": { "url": "https://cdn.lazyweb.test/b.png" } },
+    { "id": "s3", "title": "Broken entry without a link" }
+  ]
+}

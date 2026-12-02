@@ -1,0 +1,226 @@
+[
+  {
+    "name": "button",
+    "type": "registry:ui",
+    "files": [
+      {
+        "path": "ui/button.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "meta": {
+      "links": {
+        "base": {
+          "docs": "https://ui.shadcn.com/docs/components/base/button",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/button-example.tsx"
+        },
+        "aria": {
+          "docs": "https://ui.shadcn.com/docs/components/aria/button",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/button-example.tsx",
+          "api": "https://react-aria.adobe.com/Button#api"
+        },
+        "radix": {
+          "docs": "https://ui.shadcn.com/docs/components/radix/button",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/button-example.tsx"
+        }
+      }
+    }
+  },
+  {
+    "name": "calendar",
+    "type": "registry:ui",
+    "dependencies": [
+      "react-day-picker@latest",
+      "date-fns"
+    ],
+    "registryDependencies": [
+      "button"
+    ],
+    "files": [
+      {
+        "path": "ui/calendar.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "meta": {
+      "links": {
+        "base": {
+          "docs": "https://ui.shadcn.com/docs/components/base/calendar",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/calendar-example.tsx",
+          "api": "https://react-day-picker.js.org"
+        },
+        "aria": {
+          "docs": "https://ui.shadcn.com/docs/components/aria/calendar",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/calendar-example.tsx",
+          "api": "https://react-aria.adobe.com/Calendar#api"
+        },
+        "radix": {
+          "docs": "https://ui.shadcn.com/docs/components/radix/calendar",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/calendar-example.tsx",
+          "api": "https://react-day-picker.js.org"
+        }
+      }
+    }
+  },
+  {
+    "name": "card",
+    "type": "registry:ui",
+    "files": [
+      {
+        "path": "ui/card.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "meta": {
+      "links": {
+        "base": {
+          "docs": "https://ui.shadcn.com/docs/components/base/card",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/card-example.tsx"
+        },
+        "aria": {
+          "docs": "https://ui.shadcn.com/docs/components/aria/card",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/card-example.tsx"
+        },
+        "radix": {
+          "docs": "https://ui.shadcn.com/docs/components/radix/card",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/card-example.tsx"
+        }
+      }
+    }
+  },
+  {
+    "name": "accordion",
+    "type": "registry:ui",
+    "files": [
+      {
+        "path": "ui/accordion.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "meta": {
+      "links": {
+        "base": {
+          "docs": "https://ui.shadcn.com/docs/components/base/accordion",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/accordion-example.tsx",
+          "api": "https://base-ui.com/react/components/accordion.md"
+        },
+        "aria": {
+          "docs": "https://ui.shadcn.com/docs/components/aria/accordion",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/accordion-example.tsx",
+          "api": "https://react-aria.adobe.com/DisclosureGroup#api"
+        },
+        "radix": {
+          "docs": "https://ui.shadcn.com/docs/components/radix/accordion",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/accordion-example.tsx",
+          "api": "https://www.radix-ui.com/primitives/docs/components/accordion.md"
+        }
+      }
+    }
+  },
+  {
+    "name": "alert",
+    "type": "registry:ui",
+    "files": [
+      {
+        "path": "ui/alert.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "meta": {
+      "links": {
+        "base": {
+          "docs": "https://ui.shadcn.com/docs/components/base/alert",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/alert-example.tsx"
+        },
+        "aria": {
+          "docs": "https://ui.shadcn.com/docs/components/aria/alert",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/alert-example.tsx"
+        },
+        "radix": {
+          "docs": "https://ui.shadcn.com/docs/components/radix/alert",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/alert-example.tsx"
+        }
+      }
+    }
+  },
+  {
+    "name": "alert-dialog",
+    "type": "registry:ui",
+    "registryDependencies": [
+      "button"
+    ],
+    "files": [
+      {
+        "path": "ui/alert-dialog.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "meta": {
+      "links": {
+        "base": {
+          "docs": "https://ui.shadcn.com/docs/components/base/alert-dialog",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/alert-dialog-example.tsx",
+          "api": "https://base-ui.com/react/components/alert-dialog.md"
+        },
+        "aria": {
+          "docs": "https://ui.shadcn.com/docs/components/aria/alert-dialog",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/alert-dialog-example.tsx",
+          "api": "https://react-aria.adobe.com/Modal#api"
+        },
+        "radix": {
+          "docs": "https://ui.shadcn.com/docs/components/radix/alert-dialog",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/alert-dialog-example.tsx",
+          "api": "https://www.radix-ui.com/primitives/docs/components/alert-dialog.md"
+        }
+      }
+    }
+  },
+  {
+    "name": "aspect-ratio",
+    "type": "registry:ui",
+    "files": [
+      {
+        "path": "ui/aspect-ratio.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "meta": {
+      "links": {
+        "base": {
+          "docs": "https://ui.shadcn.com/docs/components/base/aspect-ratio",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/aspect-ratio-example.tsx"
+        },
+        "aria": {
+          "docs": "https://ui.shadcn.com/docs/components/aria/aspect-ratio",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/aspect-ratio-example.tsx"
+        },
+        "radix": {
+          "docs": "https://ui.shadcn.com/docs/components/radix/aspect-ratio",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/radix/examples/aspect-ratio-example.tsx",
+          "api": "https://www.radix-ui.com/primitives/docs/components/aspect-ratio.md"
+        }
+      }
+    }
+  },
+  {
+    "name": "attachment",
+    "type": "registry:ui",
+    "registryDependencies": [
+      "button"
+    ],
+    "files": [
+      {
+        "path": "ui/attachment.tsx",
+        "type": "registry:ui"
+      }
+    ],
+    "meta": {
+      "links": {
+        "aria": {
+          "docs": "https://ui.shadcn.com/docs/components/aria/attachment",
+          "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/aria/examples/attachment-example.tsx"
+        }
+      }
+    }
+  }
+]
