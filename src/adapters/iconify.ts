@@ -91,11 +91,20 @@ export const iconify: Adapter = {
   },
 };
 
-/** The SVG itself is third-party content: scripts and event handlers are refused. */
+/** Elements that can run code, load other content or animate attributes into something else. */
+const FORBIDDEN_ELEMENTS = /<\s*(script|style|use|image|animate\w*|set|foreignObject|iframe|embed|object|link|meta|audio|video|handler)[\s/>]/i;
+/** An href that is not a pure in-document reference, and url() that leaves the document. */
+const EXTERNAL_REFERENCE = /\bhref\s*=\s*["']?\s*(?!#)|url\(\s*["']?\s*(?!#)|@import|javascript:|data:/i;
+
+/**
+ * The SVG itself is third-party content. It is returned only when it is plain drawing markup: no scripts,
+ * event handlers, character references (they can hide any of the other patterns), style, use, image,
+ * animation elements or references to other documents.
+ */
 export function checkSvg(svg: string): void {
   if (!/^\s*<svg[\s>]/i.test(svg)) throw new SourceError('the answer is not an SVG');
-  if (/<script|\son[a-z]+\s*=|javascript:|<foreignObject/i.test(svg)) {
-    throw new SourceError('the SVG contains active content (script, event handler or foreignObject); not returning it');
+  if (/\son[a-z]+\s*=|&#/i.test(svg) || FORBIDDEN_ELEMENTS.test(svg) || EXTERNAL_REFERENCE.test(svg)) {
+    throw new SourceError('the SVG contains active or external content (script, event handler, character reference, style, use, image, animation, foreignObject or an external link); not returning it');
   }
 }
 

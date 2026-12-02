@@ -54,12 +54,12 @@ test('iconify: get_icon_svg returns SVG with license, refuses bad ids and active
   assert.equal(icon.license.spdx, 'ISC');
   assert.match(icon.attribution, /Lucide Contributors/);
   assert.equal(icon.brand_notice, undefined);
-  await assert.rejects(getIconSvg('lucide:evil', ctx), /active content/);
+  await assert.rejects(getIconSvg('lucide:evil', ctx), /active or external content/);
   await assert.rejects(getIconSvg('lucide:missing', ctx), /does not exist/);
   await assert.rejects(getIconSvg('../etc/passwd', ctx), /must look like/);
   await assert.rejects(getIconSvg('lucide:a/../b', ctx), /must look like/);
   assert.throws(() => checkSvg('<html></html>'), /not an SVG/);
-  assert.throws(() => checkSvg('<svg onload="x()"></svg>'), /active content/);
+  assert.throws(() => checkSvg('<svg onload="x()"></svg>'), /active or external content/);
 });
 
 test('iconify: honors Content-Signal search=no and reports Retry-After on 429', async () => {
@@ -174,4 +174,28 @@ test('fontshare asks again without the style words, then by category alone', asy
   const items = await fontshare.search!(p('geometric sans', 'fonts'), makeCtx({}, net));
   assert.deepEqual(items.map((i) => i.title), ['Satoshi']);
   assert.equal(net.calls.length, 2);
+});
+
+test('checkSvg refuses entities, references, styles, animation and external links', () => {
+  const bad = [
+    '<svg><script>x()</script></svg>',
+    '<svg><a href="javascript:x()"><path d="M0 0"/></a></svg>',
+    '<svg><path d="M0 0" &#111;nload="x()"/></svg>',
+    '<svg>&#60;script&#62;</svg>',
+    '<svg><use href="https://evil.example/x.svg#a"/></svg>',
+    '<svg><use xlink:href="#a"/></svg>',
+    '<svg><style>@import url(https://evil.example/x.css)</style></svg>',
+    '<svg><image href="https://evil.example/x.png"/></svg>',
+    '<svg><path d="M0 0"><animate attributeName="d" to="M1 1"/></path></svg>',
+    '<svg><path d="M0 0"><animateTransform attributeName="transform"/></path></svg>',
+    '<svg><path d="M0 0"><set attributeName="x" to="1"/></path></svg>',
+    '<svg><foreignObject><div/></foreignObject></svg>',
+    '<svg><a xlink:href="https://evil.example/"><path d="M0 0"/></a></svg>',
+    '<svg><path d="M0 0" fill="url(https://evil.example/x)"/></svg>',
+    '<svg><iframe src="x"/></svg>',
+    '<SVG><SCRIPT>x()</SCRIPT></SVG>',
+  ];
+  for (const svg of bad) assert.throws(() => checkSvg(svg), /active or external content|not an SVG/, svg);
+  const good = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="g"><stop offset="0" stop-color="#fff"/></linearGradient></defs><g fill="none" stroke="currentColor"><path d="M5 12h14"/><circle cx="12" cy="12" r="3" fill="url(#g)"/></g></svg>';
+  assert.doesNotThrow(() => checkSvg(good));
 });
