@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { Lru } from './lru.js';
 import { isAllowed, parseRobots, type RobotsRules } from './robots.js';
 import { SourceError, type HttpClient, type RequestOpts } from './types.js';
 
@@ -10,6 +11,10 @@ export const MAX_REDIRECTS = 3;
 export const HARD_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 export const DEFAULT_CACHE_TTL_MS = CACHE_TTL_MS;
 const CACHE_MAX_ENTRIES = 100;
+/** Upper bound for all cached response texts together (characters, close to bytes for JSON and HTML). */
+export const CACHE_MAX_BYTES = 50 * 1024 * 1024;
+/** Hosts remembered for the throttle and robots.txt. Old entries are dropped. */
+const HOST_MAX_ENTRIES = 500;
 const REQUEST_TIMEOUT_MS = 15_000;
 
 export interface HttpOptions {
@@ -18,6 +23,8 @@ export interface HttpOptions {
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
   maxBytes?: number;
+  /** Cap for the response cache as a whole. Default 50 MB. */
+  maxCacheBytes?: number;
 }
 
 type Reply = { status: number; text: string; signals?: Record<string, string>; retryAfter?: string };
@@ -71,11 +78,20 @@ export function createHttp(options: HttpOptions): HttpClient {
   const now = options.now ?? Date.now;
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const maxBytes = options.maxBytes ?? MAX_RESPONSE_BYTES;
-  const cache = new Map<string, { expires: number; value: Reply }>();
-  const lastRequest = new Map<string, number>();
-  const robots = new Map<string, { expires: number; rules: RobotsRules }>();
+  const maxCacheBytes = options.maxCacheBytes ?? CACHE_MAX_BYTES;
+  const cache = new Map<string, { expires: number; value: Reply; size: number }>();
+  let cacheBytes = 0;
+  const lastRequest = new Lru<string, number>(HOST_MAX_ENTRIES);
+  const robots = new Lru<string, { expires: number; rules: RobotsRules }>(HOST_MAX_ENTRIES);
 
   const queues = new Map<string, Promise<void>>();
+
+  function dropFromCache(key: string): void {
+    const old = cache.get(key);
+    if (!old) return;
+    cache.delete(key);
+    cacheBytes -= old.size;
+  }
 
   /** Requests to one host leave one after another, at least minIntervalMs apart, counted from the moment the previous one left. */
   async function throttle(host: string, minIntervalMs: number | undefined): Promise<void> {
@@ -90,6 +106,8 @@ export function createHttp(options: HttpOptions): HttpClient {
     });
     queues.set(host, turn);
     await turn;
+    // Nobody queued behind this turn: forget the host's queue so the map does not grow with every host seen.
+    if (queues.get(host) === turn) queues.delete(host);
   }
 
   /** One request, redirects are returned as they are. */
@@ -175,8 +193,13 @@ export function createHttp(options: HttpOptions): HttpClient {
     const res = await follow(parsed, headers, opts);
     const value: Reply = { status: res.status, text: res.text, retryAfter: res.retryAfter, signals: opts.respectRobots ? robots.get(parsed.origin)?.rules.contentSignals : undefined };
     if (useCache && res.status >= 200 && res.status < 300) {
-      if (cache.size >= CACHE_MAX_ENTRIES) cache.delete(cache.keys().next().value as string);
-      cache.set(key, { expires: now() + (opts.cacheTtlMs ?? CACHE_TTL_MS), value });
+      const size = res.text.length;
+      dropFromCache(key);
+      if (size <= maxCacheBytes) {
+        while (cache.size >= CACHE_MAX_ENTRIES || cacheBytes + size > maxCacheBytes) dropFromCache(cache.keys().next().value as string);
+        cache.set(key, { expires: now() + (opts.cacheTtlMs ?? CACHE_TTL_MS), value, size });
+        cacheBytes += size;
+      }
     }
     return value;
   }

@@ -77,3 +77,31 @@ test('throttle keeps the full interval when a timer fires early', async () => {
   assert.equal(gaps.length, 2);
   assert.ok(gaps.every((g) => g >= 1500), `gaps were ${gaps.join(', ')} ms`);
 });
+
+test('the cache is capped by size and drops the oldest responses first', async () => {
+  const net = fakeNet({ 'https://a.test/': { body: 'x'.repeat(400) } });
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, maxCacheBytes: 1000 });
+  await http.getText('https://a.test/1');
+  await http.getText('https://a.test/2');
+  await http.getText('https://a.test/3');
+  assert.equal(net.calls.length, 3);
+  await http.getText('https://a.test/3');
+  assert.equal(net.calls.length, 3, 'the newest stays cached');
+  await http.getText('https://a.test/1');
+  assert.equal(net.calls.length, 4, 'the oldest was evicted to stay under the cap');
+  const tiny = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, maxCacheBytes: 100 });
+  await tiny.getText('https://a.test/9');
+  await tiny.getText('https://a.test/9');
+  assert.equal(net.calls.length, 6, 'a response larger than the whole cache is not kept');
+});
+
+test('Lru keeps the most recently used entries only', async () => {
+  const { Lru } = await import('../src/lru.js');
+  const lru = new Lru<string, number>(3);
+  for (const [i, k] of ['a', 'b', 'c'].entries()) lru.set(k, i);
+  assert.equal(lru.get('a'), 0, 'reading refreshes a');
+  lru.set('d', 3);
+  assert.equal(lru.get('b'), undefined, 'b was the least recently used');
+  assert.deepEqual([lru.get('a'), lru.get('c'), lru.get('d')], [0, 2, 3]);
+  assert.equal(lru.size, 3);
+});
