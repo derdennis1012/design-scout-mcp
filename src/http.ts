@@ -75,14 +75,21 @@ export function createHttp(options: HttpOptions): HttpClient {
   const lastRequest = new Map<string, number>();
   const robots = new Map<string, { expires: number; rules: RobotsRules }>();
 
+  const queues = new Map<string, Promise<void>>();
+
+  /** Requests to one host leave one after another, at least minIntervalMs apart, counted from the moment the previous one left. */
   async function throttle(host: string, minIntervalMs: number | undefined): Promise<void> {
     if (!minIntervalMs) return;
-    const last = lastRequest.get(host);
-    // Reserve the slot first so parallel calls queue up instead of racing.
-    const slot = last === undefined ? now() : Math.max(now(), last + minIntervalMs);
-    lastRequest.set(host, slot);
-    // A timer can fire a few ms early (Node schedules it from a cached loop time), so check the clock again.
-    for (let tries = 0, wait = slot - now(); wait > 0 && tries < 3; tries++, wait = slot - now()) await sleep(wait);
+    const turn = (queues.get(host) ?? Promise.resolve()).then(async () => {
+      const last = lastRequest.get(host);
+      if (last !== undefined) {
+        // A timer can fire a few ms early (Node schedules it from a cached loop time), so check the clock again.
+        for (let tries = 0, wait = last + minIntervalMs - now(); wait > 0 && tries < 3; tries++, wait = last + minIntervalMs - now()) await sleep(wait);
+      }
+      lastRequest.set(host, now());
+    });
+    queues.set(host, turn);
+    await turn;
   }
 
   /** One request, redirects are returned as they are. */
