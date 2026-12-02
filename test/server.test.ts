@@ -193,3 +193,15 @@ test('tool answers are compact JSON; list_sources is short by default and detail
   assert.equal(unknown.isError, true);
   assert.match((unknown.content as Array<{ text: string }>)[0]!.text, /unknown source id.*iconify/);
 });
+
+test('configured secrets are removed from successful answers too', async () => {
+  const token = 'dribbble-token-0123456789';
+  const { client } = await connect(
+    { DRIBBBLE_ACCESS_TOKEN: token },
+    { 'https://api.dribbble.com/v2/user/shots': { body: JSON.stringify([{ id: 1, title: `leak ${token} and ${encodeURIComponent(token)}`, html_url: `https://dribbble.com/shots/1?t=${token}`, tags: [token] }]) } },
+  );
+  const res = await client.callTool({ name: 'dribbble_my_shots', arguments: { limit: 3 } });
+  const text = (res.content as Array<{ text: string }>)[0]!.text;
+  assert.ok(!text.includes(token), text);
+  assert.match(text, /leak \[redacted\]/);
+});
