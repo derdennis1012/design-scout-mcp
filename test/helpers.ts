@@ -60,6 +60,7 @@ export function makeCtx(env: Record<string, string>, net: FakeNet, remote?: Remo
     config: loadConfig(env as NodeJS.ProcessEnv),
     userAgent: 'design-scout-mcp/test (+https://example.test)',
     http: createHttp({ userAgent: 'design-scout-mcp/test', fetchImpl: net.fetchImpl, sleep: async () => undefined }),
+    resolveHost: async () => ['93.184.216.34'],
     openRemote: async () => {
       if (!remote) throw new Error('no remote configured');
       return remote;

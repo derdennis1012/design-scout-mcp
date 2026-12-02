@@ -88,3 +88,32 @@ test('fonts: ids and npm names from foreign lists must be plain package names', 
   assert.equal(families.find((f) => f.title === 'Inter')?.extra?.npm_alternative, '@fontsource/inter');
   assertNoShell(families.map((f) => f.extra?.npm_alternative));
 });
+
+test('isNonPublicIp recognises private, loopback and link-local addresses of both IP versions', async () => {
+  const { isNonPublicIp } = await import('../src/hostcheck.js');
+  for (const ip of ['127.0.0.1', '10.1.2.3', '172.16.0.1', '172.31.255.255', '192.168.1.1', '169.254.169.254', '100.64.0.1', '0.0.0.0', '224.0.0.1', '::1', '::', 'fe80::1', 'fd00::1', 'fc00::1', 'ff02::1', '::ffff:127.0.0.1', '::ffff:10.0.0.1', '::ffff:7f00:1', '64:ff9b::a00:1', '2001:db8::1', 'not an ip']) {
+    assert.equal(isNonPublicIp(ip), true, ip);
+  }
+  for (const ip of ['93.184.216.34', '8.8.8.8', '172.32.0.1', '100.63.0.1', '2606:4700:4700::1111', '2001:4860:4860::8888', '::ffff:8.8.8.8']) {
+    assert.equal(isNonPublicIp(ip), false, ip);
+  }
+});
+
+test('a third-party registry whose host resolves to a private address is never fetched', async () => {
+  const { getShadcnComponent } = await import('../src/adapters/shadcn.js');
+  const directory = [{ name: '@inner', url: 'https://inner.example/r/{name}.json' }];
+  const net = fakeNet({
+    ...open('ui.shadcn.com'),
+    'https://ui.shadcn.com/r/registries.json': { body: JSON.stringify(directory) },
+    'https://inner.example/': { body: '{"items":[],"name":"x","files":[]}' },
+  });
+  for (const address of ['127.0.0.1', '10.0.0.5', '169.254.169.254', '::1', 'fd00::1', '::ffff:192.168.0.1']) {
+    const ctx = { ...makeCtx({}, net), resolveHost: async () => ['93.184.216.34', address] };
+    await assert.rejects(shadcn.search!(p('x', 'code-components', { registry: '@inner' }), ctx), /private, loopback or link-local/, address);
+    await assert.rejects(getShadcnComponent('x', '@inner', ctx), /private, loopback or link-local/, address);
+  }
+  await assert.rejects(shadcn.search!(p('x', 'code-components', { registry: '@inner' }), { ...makeCtx({}, net), resolveHost: async () => { throw new Error('ENOTFOUND'); } }), /could not resolve inner\.example/);
+  assert.ok(!net.calls.some((c) => c.url.startsWith('https://inner.example/')), 'no request reached the registry host');
+  const ok = await getShadcnComponent('x', '@inner', makeCtx({}, net));
+  assert.equal(ok.trust, 'unverified-third-party-code');
+});

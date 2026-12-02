@@ -168,6 +168,8 @@ export interface Context {
   http: HttpClient;
   userAgent: string;
   openRemote(url: string, token: string): Promise<RemoteMcp>;
+  /** Addresses a host name resolves to. Tests replace it; the default uses the system resolver. */
+  resolveHost?(host: string): Promise<string[]>;
 }
 
 export class SourceError extends Error {

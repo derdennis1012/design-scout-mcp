@@ -1,5 +1,6 @@
 import { activeStatus } from '../adapter.js';
 import { SourceError, type Adapter, type Context, type InspirationItem } from '../types.js';
+import { assertPublicHost } from '../hostcheck.js';
 import { ITEM_NAME, REGISTRY_NAME } from '../names.js';
 import { MAX_TITLE, evaluateContentSignals, matchesAll, obj, parseJsonReply, queryTokens, str, strArray, truncate } from '../util.js';
 
@@ -167,7 +168,9 @@ export const shadcn: Adapter = {
     const tokens = queryTokens(params.query);
     if (params.registry) {
       const entry = await findRegistry(ctx, params.registry);
-      const { body } = await getJson<unknown>(ctx, registryItemUrl(entry, 'registry'));
+      const registryUrl = registryItemUrl(entry, 'registry');
+      await assertPublicHost(ctx, new URL(registryUrl).host);
+      const { body } = await getJson<unknown>(ctx, registryUrl);
       const items = Array.isArray(obj(body).items) ? (obj(body).items as unknown[]) : [];
       return items
         .filter((raw) => {
@@ -237,6 +240,7 @@ export async function getShadcnComponent(name: string, registry: string | undefi
   if (registry) {
     const entry = await findRegistry(ctx, registry);
     const url = registryItemUrl(entry, name);
+    await assertPublicHost(ctx, new URL(url).host);
     const { body } = await getJson<unknown>(ctx, url);
     return toResult(`shadcn:${entry.name}`, 'see the registry (not verified here)', url, installFor(`${entry.name}/${name}`), body);
   }
