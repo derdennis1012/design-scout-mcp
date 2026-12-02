@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { ADAPTERS } from '../src/registry.js';
 import { createServer } from '../src/server.js';
 import { fakeNet, fixture, makeCtx } from './helpers.js';
 
@@ -27,11 +28,20 @@ test('tools/list exposes the documented tools with read-only hints', async () =>
     'arena_channel_contents',
     'dribbble_my_shots',
     'dribbble_search_link',
+    'figma_file_components',
+    'generate_palette',
+    'get_code_component',
+    'get_icon_svg',
     'get_item',
     'list_sources',
+    'search_code_components',
     'search_components',
+    'search_design_systems',
+    'search_fonts',
+    'search_icons',
     'search_images',
     'search_inspiration',
+    'search_palettes',
     'track_image_use',
   ]);
   assert.equal(tools.find((t) => t.name === 'search_inspiration')!.annotations?.readOnlyHint, true);
@@ -71,7 +81,7 @@ test('a failing source is reported inside a successful call', async () => {
 test('list_sources, dribbble link and input validation', async () => {
   const { client } = await connect({}, {});
   const list = textOf(await client.callTool({ name: 'list_sources', arguments: {} }));
-  assert.equal(list.data.sources.length, 10);
+  assert.equal(list.data.sources.length, ADAPTERS.length);
   const link = textOf(await client.callTool({ name: 'dribbble_search_link', arguments: { query: 'fintech' } }));
   assert.equal(link.data.url, 'https://dribbble.com/search/fintech');
   const bad = await client.callTool({ name: 'search_inspiration', arguments: { query: 'x', limit: 500 } });
@@ -82,4 +92,52 @@ test('track_image_use needs a key and get_item needs an active source', async ()
   const { client } = await connect({}, {});
   assert.equal((await client.callTool({ name: 'track_image_use', arguments: { photo_id: 'a' } })).isError, true);
   assert.equal((await client.callTool({ name: 'get_item', arguments: { source: 'refero', id: 'a' } })).isError, true);
+});
+
+test('generate_palette computes schemes and contrast locally, and rejects bad colors', async () => {
+  const { client, net } = await connect({}, {});
+  const ok = textOf(await client.callTool({ name: 'generate_palette', arguments: { color: '#ff0000', scheme: 'complementary', contrast_with: '#ffffff' } }));
+  assert.equal(ok.isError, false);
+  assert.deepEqual(ok.data.schemes.complementary.map((c: { hex: string }) => c.hex), ['#ff0000', '#00ffff']);
+  assert.equal(ok.data.contrast.ratio, 4);
+  const all = textOf(await client.callTool({ name: 'generate_palette', arguments: { color: '36f' } }));
+  assert.deepEqual(Object.keys(all.data.schemes), ['analogous', 'complementary', 'split-complementary', 'triadic', 'tetradic', 'tints', 'tones', 'shades']);
+  assert.equal((await client.callTool({ name: 'generate_palette', arguments: { color: 'blue' } })).isError, true);
+  assert.equal(net.calls.length, 0, 'no network request');
+});
+
+test('search_icons, search_fonts and get_code_component work through the MCP protocol', async () => {
+  const { client } = await connect(
+    {},
+    {
+      'https://api.iconify.design/robots.txt': { body: '' },
+      'https://api.iconify.design/search': { body: fixture('iconify-search.json') },
+      'https://api.fontsource.org/v1/fonts': { body: fixture('fontsource-fonts.json') },
+      'https://fonts.google.com/': { status: 404, body: '' },
+      'https://api.fontshare.com/v2/fonts': { body: fixture('fontshare-search.json') },
+      'https://ui.shadcn.com/robots.txt': { body: '' },
+      'https://ui.shadcn.com/r/styles/new-york-v4/button.json': { body: fixture('shadcn-button.json') },
+    },
+  );
+  const icons = textOf(await client.callTool({ name: 'search_icons', arguments: { query: 'arrow', limit: 2, prefixes: ['lucide'] } }));
+  assert.equal(icons.data.results.length, 2);
+  assert.ok(icons.data.results.every((r: { kind: string; attribution: string }) => r.kind === 'icons' && /license/.test(r.attribution)));
+  assert.match(icons.data.notice, /untrusted/);
+  const fonts = textOf(await client.callTool({ name: 'search_fonts', arguments: { query: 'inter' } }));
+  assert.ok(fonts.data.results.some((r: { source: string }) => r.source === 'fontsource'));
+  assert.equal(fonts.data.sources.googlefonts.ok, false, 'one failing source does not fail the call');
+  const code = textOf(await client.callTool({ name: 'get_code_component', arguments: { source: 'shadcn', name: 'button' } }));
+  assert.match(code.data.component.license, /MIT/);
+  assert.equal((await client.callTool({ name: 'get_code_component', arguments: { source: 'shadcn', name: 'https://evil.test/x' } })).isError, true);
+  assert.equal((await client.callTool({ name: 'get_code_component', arguments: { source: '21st', name: 'x' } })).isError, true);
+  assert.equal((await client.callTool({ name: 'search_code_components', arguments: { query: 'x y', registry: 'bad registry!' } })).isError, true);
+});
+
+test('search_inspiration with kind any does not search icons, fonts or code components', async () => {
+  const { client, net } = await connect({}, {});
+  const res = textOf(await client.callTool({ name: 'search_inspiration', arguments: { query: 'arrow', kind: 'any', limit: 5 } }));
+  assert.ok(!('iconify' in res.data.sources) && !('fontsource' in res.data.sources) && !('shadcn' in res.data.sources));
+  assert.ok(!net.calls.some((c) => c.url.includes('iconify') || c.url.includes('fontsource')));
+  const icons = textOf(await client.callTool({ name: 'search_inspiration', arguments: { query: 'arrow', kind: 'icons', limit: 5 } }));
+  assert.ok('iconify' in icons.data.sources);
 });

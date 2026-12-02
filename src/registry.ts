@@ -1,27 +1,70 @@
+import { aceternity } from './adapters/aceternity.js';
+import { adele } from './adapters/adele.js';
 import { arena } from './adapters/arena.js';
+import { colormind } from './adapters/colormind.js';
 import { componentgallery } from './adapters/componentgallery.js';
+import { designsystems } from './adapters/designsystems.js';
 import { dribbble } from './adapters/dribbble.js';
+import { figma } from './adapters/figma.js';
+import { fontshare } from './adapters/fontshare.js';
+import { fontsource } from './adapters/fontsource.js';
+import { googlefonts } from './adapters/googlefonts.js';
+import { iconify } from './adapters/iconify.js';
 import { landbook } from './adapters/landbook.js';
+import { lazyweb } from './adapters/lazyweb.js';
+import { localpalette } from './adapters/localpalette.js';
+import { lospec } from './adapters/lospec.js';
+import { magicui } from './adapters/magicui.js';
 import { material3 } from './adapters/material3.js';
 import { mobbin } from './adapters/mobbin.js';
 import { onepagelove } from './adapters/onepagelove.js';
+import { openverse } from './adapters/openverse.js';
+import { pexels } from './adapters/pexels.js';
+import { pixabay } from './adapters/pixabay.js';
 import { refero } from './adapters/refero.js';
+import { shadcn } from './adapters/shadcn.js';
 import { siteinspire } from './adapters/siteinspire.js';
+import { twentyfirst } from './adapters/twentyfirst.js';
 import { unsplash } from './adapters/unsplash.js';
+import { wikimedia } from './adapters/wikimedia.js';
 import { redactSecrets, sanitizeItem } from './util.js';
-import type { Adapter, Context, InspirationItem, SearchKind, SearchParams, SourceStatus } from './types.js';
+import { ANY_KINDS, type Adapter, type Context, type InspirationItem, type SearchKind, type SearchParams, type SourceStatus } from './types.js';
 
 export const ADAPTERS: Adapter[] = [
+  // photos and images
   unsplash,
+  pexels,
+  pixabay,
+  openverse,
+  wikimedia,
+  arena,
+  dribbble,
+  // screens, flows, websites
   refero,
+  lazyweb,
   siteinspire,
   onepagelove,
-  arena,
   landbook,
+  mobbin,
+  // components and design systems
   componentgallery,
   material3,
-  dribbble,
-  mobbin,
+  designsystems,
+  adele,
+  figma,
+  // code components
+  shadcn,
+  magicui,
+  aceternity,
+  twentyfirst,
+  // icons, fonts, palettes
+  iconify,
+  fontsource,
+  googlefonts,
+  fontshare,
+  lospec,
+  localpalette,
+  colormind,
 ];
 
 export function listSources(ctx: Context, adapters: Adapter[] = ADAPTERS): SourceStatus[] {
@@ -63,7 +106,7 @@ export async function fanOut(
   for (const adapter of adapters) {
     if (only?.length && !only.includes(adapter.id)) continue;
     const status = adapter.status(ctx);
-    const kindMatches = params.kind === 'any' || adapter.kinds.includes(params.kind);
+    const kindMatches = params.kind === 'any' ? adapter.kinds.some((k) => ANY_KINDS.includes(k)) : adapter.kinds.includes(params.kind);
     if (!kindMatches) continue;
     if (status.state === 'active' && adapter.search) runnable.push(adapter);
     else skipped.push({ id: adapter.id, state: status.state, reason: status.reason });
@@ -81,7 +124,7 @@ export async function fanOut(
           timer = setTimeout(() => reject(new Error('timeout')), timeoutMs);
         });
         const items = await Promise.race([(adapter.search as NonNullable<Adapter['search']>)(params, ctx), timeout]);
-        const filtered = params.kind === 'any' ? items : items.filter((i) => i.kind === params.kind);
+        const filtered = items.filter((i) => (params.kind === 'any' ? ANY_KINDS.includes(i.kind) : i.kind === params.kind));
         const safe = filtered.map(sanitizeItem).filter((i): i is InspirationItem => Boolean(i));
         return { adapter, items: safe.slice(0, params.limit) };
       } catch (err) {

@@ -2,28 +2,20 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fanOut, listSources } from '../src/registry.js';
 import type { Adapter, InspirationItem } from '../src/types.js';
-import { fakeNet, makeCtx } from './helpers.js';
+import { baseStatus } from '../src/adapter.js';
+import { fakeNet, makeCtx, stubAdapter } from './helpers.js';
 
 function item(source: string, n: number, kind: InspirationItem['kind'] = 'websites'): InspirationItem {
   return { source, kind, title: `${source}-${n}`, url: `https://x.test/${source}/${n}`, attribution: 'a', tags: [] };
 }
 
 function adapter(id: string, over: Partial<Adapter> = {}): Adapter {
-  return {
-    id,
-    name: id,
-    kinds: ['websites'],
-    access: 'test',
-    env: [],
-    docs: 'https://x.test',
-    status() {
-      return { id, name: id, kinds: ['websites'], access: 'test', env: [], docs: '', state: 'active' };
-    },
+  return stubAdapter(id, {
     async search() {
       return [item(id, 1), item(id, 2), item(id, 3)];
     },
     ...over,
-  };
+  });
 }
 
 const ctx = makeCtx({}, fakeNet({}));
@@ -50,7 +42,7 @@ test('results are interleaved round-robin and limited', async () => {
 test('inactive sources are skipped with their reason, kind and source filters apply', async () => {
   const off = adapter('off', {
     status() {
-      return { id: 'off', name: 'off', kinds: ['websites'], access: '', env: [], docs: '', state: 'disabled', reason: 'no key' };
+      return { ...baseStatus(stubAdapter('off')), state: 'disabled', reason: 'no key' };
     },
   });
   const images = adapter('img', { kinds: ['images'] });
@@ -76,14 +68,33 @@ test('list_sources covers every planned source with an honest state', () => {
   const states = Object.fromEntries(listSources(ctx).map((s) => [s.id, s.state]));
   assert.deepEqual(states, {
     unsplash: 'disabled',
+    pexels: 'disabled',
+    pixabay: 'disabled',
+    openverse: 'active',
+    wikimedia: 'active',
+    arena: 'disabled',
+    dribbble: 'link-only',
     refero: 'disabled',
+    lazyweb: 'disabled',
     siteinspire: 'disabled',
     onepagelove: 'unavailable',
-    arena: 'disabled',
     landbook: 'disabled',
+    mobbin: 'external',
     'component.gallery': 'active',
     material3: 'active',
-    dribbble: 'link-only',
-    mobbin: 'external',
+    'design-system-docs': 'active',
+    adele: 'active',
+    figma: 'disabled',
+    shadcn: 'active',
+    magicui: 'active',
+    aceternity: 'active',
+    '21st': 'disabled',
+    iconify: 'active',
+    fontsource: 'active',
+    googlefonts: 'active',
+    fontshare: 'active',
+    lospec: 'active',
+    'local-palettes': 'active',
+    colormind: 'disabled',
   });
 });
