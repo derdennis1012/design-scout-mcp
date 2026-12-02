@@ -11,7 +11,8 @@ export function fixture(name: string): string {
   return readFileSync(join(here, '..', '..', 'test', 'fixtures', name), 'utf8');
 }
 
-export type Route = { status?: number; body: string } | ((url: string, init?: RequestInit) => { status?: number; body: string });
+export type Reply = { status?: number; body: string; headers?: Record<string, string> };
+export type Route = Reply | ((url: string, init?: RequestInit) => Reply);
 
 export interface FakeNet {
   fetchImpl: typeof fetch;
@@ -28,7 +29,7 @@ export function fakeNet(routes: Record<string, Route>): FakeNet {
     if (!key) return new Response('not found: ' + url, { status: 404 });
     const route = routes[key] as Route;
     const r = typeof route === 'function' ? route(url, init) : route;
-    return new Response(r.body, { status: r.status ?? 200 });
+    return new Response(r.body, { status: r.status ?? 200, headers: r.headers });
   }) as typeof fetch;
   return { fetchImpl, calls };
 }

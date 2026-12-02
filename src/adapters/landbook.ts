@@ -1,6 +1,6 @@
 import type { Adapter, InspirationItem, Kind } from '../types.js';
 import { SourceError } from '../types.js';
-import { decodeEntities, humanizeSlug } from '../util.js';
+import { decodeEntities, evaluateContentSignals, humanizeSlug } from '../util.js';
 
 const BASE = 'https://land-book.com';
 const MIN_INTERVAL_MS = 2000;
@@ -80,7 +80,7 @@ export const landbook: Adapter = {
           ...base,
           state: 'active',
           reason:
-            'Only category and section pages are read (for example "hero", "pricing", "landing page" in the query). Land-book serves a bot challenge to many non-browser clients; in that case the source reports an error and is not bypassed.',
+            'Only category and section pages are read: the query must contain a section or category keyword such as "hero", "pricing" or "landing page", otherwise nothing is requested. Land-book serves a bot challenge to many non-browser clients; in that case the source reports an error and is not bypassed.',
         }
       : {
           ...base,
@@ -91,13 +91,12 @@ export const landbook: Adapter = {
   },
   async search(params, ctx) {
     const target = resolvePath(params.query);
-    if (!target) {
-      throw new SourceError(
-        `no Land-book section or category matches "${params.query}". Supported: ${[...Object.keys(SECTIONS), ...Object.keys(CATEGORIES)].join(', ')}. Search and filter URLs are never used.`,
-      );
-    }
+    // Land-book is only read through category and section pages, never through search or filter URLs.
+    // A query without a matching keyword simply has no result here.
+    if (!target) return [];
     const url = BASE + target.path;
     const res = await ctx.http.getText(url, { respectRobots: true, minIntervalMs: MIN_INTERVAL_MS });
+    const signals = evaluateContentSignals('land-book.com', res.signals);
     if (isChallenge(res.status, res.text)) {
       throw new SourceError(
         `Land-book answered with a bot challenge (HTTP ${res.status}); this server does not try to bypass it. Open ${url} in a browser instead.`,
@@ -116,7 +115,7 @@ export const landbook: Adapter = {
           url: BASE + c.href,
           image_url: c.image,
           thumbnail_url: c.image,
-          attribution: 'Via Land-book (https://land-book.com). Designs belong to the respective site owners and studios.',
+          attribution: `Via Land-book (https://land-book.com). Designs belong to the respective site owners and studios.${signals ? ` ${signals}.` : ''}`,
           tags: [target.label],
           platform: 'web',
         }),

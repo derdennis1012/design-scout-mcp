@@ -42,11 +42,15 @@ test('unsplash: disabled without key, with setup hint', () => {
 });
 
 test('unsplash: download tracking calls the download endpoint and is never cached', async () => {
-  const net = fakeNet({ 'https://api.unsplash.com/photos/abc/download': { body: '{"url":"https://images.unsplash.com/x"}' } });
+  const net = fakeNet({
+    'https://api.unsplash.com/photos/abc/download': { body: '{"url":"https://images.unsplash.com/x"}' },
+    'https://api.unsplash.com/photos/abc': { body: '{"links":{"download_location":"https://api.unsplash.com/photos/abc/download?ixid=1"}}' },
+  });
   const ctx = makeCtx({ UNSPLASH_ACCESS_KEY: 'k' }, net);
   assert.deepEqual(await trackUnsplashDownload('abc', ctx), { tracked: true, photo_id: 'abc' });
   await trackUnsplashDownload('abc', ctx);
-  assert.equal(net.calls.length, 2);
+  // The photo lookup is cached, the download call is made every time.
+  assert.equal(net.calls.filter((c) => c.url.includes('/download')).length, 2);
 });
 
 test('unsplash: rate limit gets a clear message', async () => {
@@ -245,4 +249,24 @@ test('mobbin: points to the official MCP', () => {
   const s = mobbin.status(makeCtx({}, fakeNet({})));
   assert.equal(s.state, 'external');
   assert.match(s.setup ?? '', /https:\/\/api\.mobbin\.com\/mcp/);
+});
+
+test('landbook: a query without a section or category keyword gives an empty result and no request', async () => {
+  const net = fakeNet({});
+  const items = await landbook.search!(p('something unrelated'), makeCtx({ DESIGN_SCOUT_ENABLE_LANDBOOK: '1' }, net));
+  assert.deepEqual(items, []);
+  assert.equal(net.calls.length, 0);
+});
+
+test('refero: get_item validates ids and merges extra', async () => {
+  const fake = fakeRemote({ refero_get_screen: () => ({ text: '{}' }) });
+  const ctx = makeCtx({ REFERO_TOKEN: 't' }, fakeNet({}), fake.remote);
+  await assert.rejects(refero.getItem!('../etc', ctx, { type: 'screen' }), /UUID/);
+  await assert.rejects(refero.getItem!('abc', ctx, { type: 'flow' }), /number/);
+  assert.equal(fake.log.length, 0);
+  const screen = { uuid: '20c61554-3c93-4848-aeb1-e3c1ba62d99d', refero_url: 'https://refero.design/pages/x', page_url: 'https://lu.ma/pricing' };
+  const fake2 = fakeRemote({ refero_get_screen: () => ({ text: JSON.stringify(screen) }) });
+  const out = (await refero.getItem!(screen.uuid, makeCtx({ REFERO_TOKEN: 't' }, fakeNet({}), fake2.remote), { type: 'screen' })) as { extra: Record<string, unknown> };
+  assert.equal(out.extra.original_page, 'https://lu.ma/pricing');
+  assert.deepEqual(out.extra.detail, screen);
 });

@@ -34,7 +34,8 @@ export function parseRobots(text: string, productToken = ROBOTS_PRODUCT_TOKEN): 
         current = { agents: [], rules: [] };
         groups.push(current);
       }
-      current.agents.push(value.toLowerCase());
+      // An empty user-agent line names nobody and is ignored.
+      if (value) current.agents.push(value.toLowerCase());
       lastWasAgent = true;
       continue;
     }
@@ -50,9 +51,19 @@ export function parseRobots(text: string, productToken = ROBOTS_PRODUCT_TOKEN): 
   }
 
   const token = productToken.toLowerCase();
-  const specific = groups.filter((g) => g.agents.some((a) => a !== '*' && token.includes(a)));
+  // Exact product-token match: "design" must not match "design-scout-mcp".
+  const specific = groups.filter((g) => g.agents.includes(token));
   const chosen = specific.length ? specific : groups.filter((g) => g.agents.includes('*'));
   return { rules: chosen.flatMap((g) => g.rules), contentSignals };
+}
+
+/** Uppercases percent escapes, decodes unreserved characters and makes sure the path starts with "/". */
+export function normalizePath(path: string, isPattern = false): string {
+  const fixed = path.replace(/%([0-9a-fA-F]{2})/g, (_m, hex: string) => {
+    const ch = String.fromCharCode(parseInt(hex, 16));
+    return /[A-Za-z0-9\-._~]/.test(ch) ? ch : `%${hex.toUpperCase()}`;
+  });
+  return isPattern || fixed.startsWith('/') ? fixed : `/${fixed}`;
 }
 
 function patternToRegExp(pattern: string): RegExp {
@@ -63,11 +74,12 @@ function patternToRegExp(pattern: string): RegExp {
 }
 
 /** `pathAndQuery` is the URL path plus query string, for example "/design/landing-page". */
-export function isAllowed(rules: RobotsRules, pathAndQuery: string): boolean {
+export function isAllowed(rules: RobotsRules, rawPathAndQuery: string): boolean {
+  const pathAndQuery = normalizePath(rawPathAndQuery);
   let best: { allow: boolean; length: number } | undefined;
   for (const rule of rules.rules) {
     if (!rule.pattern) continue;
-    if (!patternToRegExp(rule.pattern).test(pathAndQuery)) continue;
+    if (!patternToRegExp(normalizePath(rule.pattern, true)).test(pathAndQuery)) continue;
     const length = rule.pattern.length;
     if (!best || length > best.length || (length === best.length && rule.allow)) {
       best = { allow: rule.allow, length };

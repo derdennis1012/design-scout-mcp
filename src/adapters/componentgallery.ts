@@ -1,6 +1,6 @@
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
-import { decodeEntities, normalizeName } from '../util.js';
+import { decodeEntities, evaluateContentSignals, matchSlugs } from '../util.js';
 
 const BASE = 'https://component.gallery';
 const MIN_INTERVAL_MS = 1500;
@@ -12,19 +12,8 @@ export function parseComponentIndex(html: string): string[] {
   return [...slugs];
 }
 
-export function matchSlugs(slugs: string[], query: string): string[] {
-  const q = normalizeName(query);
-  if (!q) return [];
-  const exact = slugs.filter((s) => normalizeName(s) === q);
-  if (exact.length) return exact;
-  return slugs.filter((s) => {
-    const n = normalizeName(s);
-    return n.includes(q) || q.includes(n);
-  });
-}
-
 /** Reads only the metadata attributes of the example list (name, link, design system, tech). */
-export function parseExamples(html: string, slug: string): InspirationItem[] {
+export function parseExamples(html: string, slug: string, signals = ''): InspirationItem[] {
   const items: InspirationItem[] = [];
   for (const m of html.matchAll(/<li\b[^>]*\bdata-component-url="([^"]+)"[^>]*>/g)) {
     const tag = m[0];
@@ -42,7 +31,7 @@ export function parseExamples(html: string, slug: string): InspirationItem[] {
       kind: 'components',
       title: `${system}: ${name}`,
       url,
-      attribution: `Listed on The Component Gallery (${BASE}/components/${slug}/). Link to the documentation of ${system}; content stays with its owners (Content-Signal: ai-train=no, use=reference).`,
+      attribution: `Listed on The Component Gallery (${BASE}/components/${slug}/). Link to the documentation of ${system}; content stays with its owners.${signals ? ` ${signals}.` : ''}`,
       tags: [...split(attr('data-tech')), ...split(attr('data-features'))],
       extra: { design_system: system, component: name, gallery_page: `${BASE}/components/${slug}/` },
     });
@@ -73,13 +62,14 @@ export const componentgallery: Adapter = {
     const opts = { respectRobots: true, minIntervalMs: MIN_INTERVAL_MS };
     const index = await ctx.http.getText(`${BASE}/components/`, opts);
     if (index.status !== 200) throw new SourceError(`component.gallery returned HTTP ${index.status}`, index.status);
+    const signals = evaluateContentSignals('component.gallery', index.signals);
     const slugs = matchSlugs(parseComponentIndex(index.text), params.query).slice(0, MAX_COMPONENTS);
     if (!slugs.length) return [];
     const out: InspirationItem[] = [];
     for (const slug of slugs) {
       const page = await ctx.http.getText(`${BASE}/components/${slug}/`, opts);
       if (page.status !== 200) throw new SourceError(`component.gallery returned HTTP ${page.status} for ${slug}`, page.status);
-      out.push(...parseExamples(page.text, slug));
+      out.push(...parseExamples(page.text, slug, signals));
     }
     return out.slice(0, params.limit);
   },

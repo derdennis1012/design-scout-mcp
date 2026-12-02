@@ -3,7 +3,7 @@ import { SourceError } from '../types.js';
 import { obj, str, strArray, truncate } from '../util.js';
 
 /**
- * Dribbble's Terms of Service (section 7) forbid scraping, so there is no search adapter.
+ * Dribbble's Terms of Service forbid scraping, so there is no search adapter.
  * Only a search deep link for the browser and the user's own shots via the official v2 API.
  */
 export function dribbbleSearchLink(query: string): { url: string; note: string } {
@@ -11,7 +11,7 @@ export function dribbbleSearchLink(query: string): { url: string; note: string }
   if (!term) throw new SourceError('query must not be empty');
   return {
     url: `https://dribbble.com/search/${encodeURIComponent(term)}`,
-    note: 'Open this link in a browser. Dribbble results are not fetched by this server (Dribbble ToS section 7 forbids scraping).',
+    note: 'Open this link in a browser. Dribbble results are not fetched by this server (the Dribbble Terms of Service forbid scraping).',
   };
 }
 

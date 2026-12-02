@@ -1,7 +1,11 @@
+import { createHash } from 'node:crypto';
 import { isAllowed, parseRobots, type RobotsRules } from './robots.js';
 import { SourceError, type HttpClient, type RequestOpts } from './types.js';
 
 export const CACHE_TTL_MS = 3 * 60 * 1000;
+export const ROBOTS_TTL_MS = 9 * 60 * 1000;
+export const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+export const MAX_REDIRECTS = 3;
 const CACHE_MAX_ENTRIES = 100;
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -10,22 +14,44 @@ export interface HttpOptions {
   fetchImpl?: typeof fetch;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
+  maxBytes?: number;
 }
 
-interface CacheEntry {
-  expires: number;
-  value: { status: number; text: string };
+type Reply = { status: number; text: string; signals?: Record<string, string> };
+
+async function readLimited(res: Response, maxBytes: number, host: string): Promise<string> {
+  const declared = Number(res.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    throw new SourceError(`response from ${host} is larger than ${maxBytes} bytes; not reading it`);
+  }
+  if (!res.body) return '';
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => undefined);
+      throw new SourceError(`response from ${host} is larger than ${maxBytes} bytes; stopped reading`);
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString('utf8');
 }
 
 /**
- * HTTP helper. The cache keeps API responses in memory for a few minutes and nothing else:
- * no disk, no image bytes. Per-host throttling and robots.txt checks apply to opted-in sources.
+ * HTTP helper. The cache keeps responses in memory for a few minutes and nothing else: no disk,
+ * no image bytes. Redirects are followed by hand (max 3, same host only), so every hop passes the
+ * robots.txt check and the per-host throttle again.
  */
 export function createHttp(options: HttpOptions): HttpClient {
   const fetchImpl = options.fetchImpl ?? fetch;
   const now = options.now ?? Date.now;
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
-  const cache = new Map<string, CacheEntry>();
+  const maxBytes = options.maxBytes ?? MAX_RESPONSE_BYTES;
+  const cache = new Map<string, { expires: number; value: Reply }>();
   const lastRequest = new Map<string, number>();
   const robots = new Map<string, { expires: number; rules: RobotsRules }>();
 
@@ -44,50 +70,84 @@ export function createHttp(options: HttpOptions): HttpClient {
     lastRequest.set(host, now());
   }
 
-  async function rawGet(url: string, headers: Record<string, string>): Promise<{ status: number; text: string }> {
-    const res = await fetchImpl(url, {
-      headers: { 'user-agent': options.userAgent, accept: 'application/json, text/html;q=0.9, */*;q=0.5', ...headers },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      redirect: 'follow',
-    });
-    return { status: res.status, text: await res.text() };
+  /** One request, redirects are returned as they are. */
+  async function once(url: URL, headers: Record<string, string>): Promise<{ status: number; location?: string; text: string }> {
+    let res: Response;
+    try {
+      res = await fetchImpl(url.toString(), {
+        headers: { 'user-agent': options.userAgent, accept: 'application/json, text/html;q=0.9, */*;q=0.5', ...headers },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        redirect: 'manual',
+      });
+    } catch (err) {
+      throw new SourceError(`request to ${url.host} failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    const location = res.status >= 300 && res.status < 400 ? (res.headers.get('location') ?? undefined) : undefined;
+    if (location) {
+      await res.body?.cancel().catch(() => undefined);
+      return { status: res.status, location, text: '' };
+    }
+    try {
+      return { status: res.status, text: await readLimited(res, maxBytes, url.host) };
+    } catch (err) {
+      if (err instanceof SourceError) throw err;
+      throw new SourceError(`reading the response from ${url.host} failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
   }
 
   async function checkRobots(url: URL, minIntervalMs: number | undefined): Promise<void> {
-    const origin = url.origin;
-    let entry = robots.get(origin);
+    let entry = robots.get(url.origin);
     if (!entry || entry.expires < now()) {
-      await throttle(url.host, minIntervalMs);
-      const res = await rawGet(`${origin}/robots.txt`, {});
-      // A missing robots.txt means no restrictions; a server error is treated as "do not crawl".
+      const res = await follow(new URL(`${url.origin}/robots.txt`), {}, { minIntervalMs });
+      // A missing robots.txt means no restrictions; a server error means we do not crawl.
       if (res.status >= 500) throw new SourceError(`robots.txt of ${url.host} is unavailable (HTTP ${res.status}); not fetching`);
       const rules = res.status === 200 ? parseRobots(res.text) : { rules: [], contentSignals: {} };
-      entry = { expires: now() + CACHE_TTL_MS * 3, rules };
-      robots.set(origin, entry);
+      entry = { expires: now() + ROBOTS_TTL_MS, rules };
+      robots.set(url.origin, entry);
     }
     if (!isAllowed(entry.rules, url.pathname + url.search)) {
       throw new SourceError(`robots.txt of ${url.host} disallows ${url.pathname}${url.search}; not fetching`);
     }
   }
 
-  async function get(url: string, opts: RequestOpts = {}): Promise<{ status: number; text: string }> {
+  async function follow(
+    start: URL,
+    headers: Record<string, string>,
+    opts: { minIntervalMs?: number; respectRobots?: boolean },
+  ): Promise<{ status: number; text: string }> {
+    let url = start;
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      if (opts.respectRobots) await checkRobots(url, opts.minIntervalMs);
+      await throttle(url.host, opts.minIntervalMs);
+      const res = await once(url, headers);
+      if (!res.location) return res;
+      let next: URL;
+      try {
+        next = new URL(res.location, url);
+      } catch {
+        throw new SourceError(`${url.host} sent an invalid redirect`);
+      }
+      if (next.host !== start.host || next.protocol !== 'https:') {
+        throw new SourceError(`${start.host} redirected to ${next.host}; redirects to other hosts are not followed`);
+      }
+      url = next;
+    }
+    throw new SourceError(`${start.host} redirected more than ${MAX_REDIRECTS} times`);
+  }
+
+  async function get(url: string, opts: RequestOpts = {}): Promise<Reply> {
     const parsed = new URL(url);
     const headers = opts.headers ?? {};
-    const key = url + '\n' + JSON.stringify(headers);
+    // The key is hashed so a token in the headers never sits in the map as readable text.
+    const key = createHash('sha256').update(url + '\n' + JSON.stringify(headers)).digest('hex');
     const useCache = opts.cache !== false;
     if (useCache) {
       const hit = cache.get(key);
       if (hit && hit.expires > now()) return hit.value;
     }
-    if (opts.respectRobots) await checkRobots(parsed, opts.minIntervalMs);
-    await throttle(parsed.host, opts.minIntervalMs);
-    let value: { status: number; text: string };
-    try {
-      value = await rawGet(url, headers);
-    } catch (err) {
-      throw new SourceError(`request to ${parsed.host} failed: ${err instanceof Error ? err.message : String(err)}`);
-    }
-    if (useCache && value.status >= 200 && value.status < 300) {
+    const res = await follow(parsed, headers, opts);
+    const value: Reply = { ...res, signals: opts.respectRobots ? robots.get(parsed.origin)?.rules.contentSignals : undefined };
+    if (useCache && res.status >= 200 && res.status < 300) {
       if (cache.size >= CACHE_MAX_ENTRIES) cache.delete(cache.keys().next().value as string);
       cache.set(key, { expires: now() + CACHE_TTL_MS, value });
     }

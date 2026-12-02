@@ -36,6 +36,7 @@ export function mapPhoto(raw: unknown): InspirationItem {
       width: p.width,
       height: p.height,
       likes: p.likes,
+      download_location: str(links.download_location),
     },
   };
 }
@@ -45,7 +46,7 @@ async function guard<T>(run: () => Promise<T>): Promise<T> {
     return await run();
   } catch (err) {
     if (err instanceof SourceError && err.status === 403) {
-      throw new SourceError('Unsplash rate limit reached (demo apps allow 50 requests per hour)', 403);
+      throw new SourceError('Unsplash answered 403: rate limit reached (demo apps allow 50 requests per hour) or the key lacks permission', 403);
     }
     throw err;
   }
@@ -87,16 +88,35 @@ export const unsplash: Adapter = {
 };
 
 /**
- * Unsplash API guideline: call the download endpoint when a photo is actually used.
- * Not cached on purpose, every call counts as one use.
+ * Unsplash API guideline: call the photo's download_location when a photo is actually used.
+ * Not cached on purpose, every call counts as one use. The location is checked to be an
+ * https://api.unsplash.com URL before the key is sent to it.
  */
-export async function trackUnsplashDownload(photoId: string, ctx: Context): Promise<{ tracked: true; photo_id: string }> {
+export async function trackUnsplashDownload(
+  photoId: string,
+  ctx: Context,
+  downloadLocation?: string,
+): Promise<{ tracked: true; photo_id: string }> {
   if (!ctx.config.unsplashAccessKey) throw new SourceError('UNSPLASH_ACCESS_KEY is not set.');
-  await guard(() =>
-    ctx.http.getJson(`${API}/photos/${encodeURIComponent(photoId)}/download`, {
-      headers: authHeaders(ctx),
-      cache: false,
-    }),
-  );
+  let location = downloadLocation;
+  if (!location) {
+    const photo = await guard(() =>
+      ctx.http.getJson<{ links?: { download_location?: string } }>(`${API}/photos/${encodeURIComponent(photoId)}`, {
+        headers: authHeaders(ctx),
+      }),
+    );
+    location = str(obj(obj(photo).links).download_location);
+  }
+  if (!location) throw new SourceError('Unsplash did not return a download_location for this photo');
+  let parsed: URL;
+  try {
+    parsed = new URL(location);
+  } catch {
+    throw new SourceError('download_location is not a valid URL');
+  }
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'api.unsplash.com') {
+    throw new SourceError('download_location must be an https://api.unsplash.com URL; refusing to send the key elsewhere');
+  }
+  await guard(() => ctx.http.getJson(parsed.toString(), { headers: authHeaders(ctx), cache: false }));
   return { tracked: true, photo_id: photoId };
 }

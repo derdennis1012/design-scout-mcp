@@ -54,7 +54,7 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json",
     "check": "npm run lint && npm test",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -64,7 +64,7 @@
     "test:live": "npm run build && DESIGN_SCOUT_LIVE=1 node --test dist/test/live/*.test.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.13.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -14,8 +14,11 @@ response time and no bug bounty. Supported versions: only the latest release.
 - Keys and tokens are read from environment variables only. They are never written to disk and never logged.
 - Each token is sent only to the host of its own source (Unsplash, Refero, Siteinspire, Are.na, Dribbble).
 - There is no telemetry and no hosted component. Search queries go to the sources you enabled.
-- Results are cached in memory for three minutes at most. The cache key contains request headers, so it can
-  hold a token in process memory only.
+- Responses are cached in memory for three minutes (robots.txt for nine) and never written to disk. The cache key is a
+  hash of URL and request headers, so a token is not kept in it as text.
+- Configured keys and tokens are removed from error messages before anything is returned to the client.
+- Redirects to other hosts are never followed, so a token cannot be sent to a different host. The Unsplash download
+  call is only made to `api.unsplash.com`.
 - Keys passed through your MCP client configuration are visible to that client. Use keys with the least scope
   (Are.na `read`, Dribbble `public`).
 

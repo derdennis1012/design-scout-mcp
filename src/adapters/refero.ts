@@ -136,11 +136,14 @@ export const refero: Adapter = {
     };
     const spec = call[type];
     if (!spec) throw new SourceError(`unknown type "${type}" for refero, use screen, flow or style`);
+    const valid = type === 'flow' ? /^\d{1,12}$/.test(id) : /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+    if (!valid) throw new SourceError(type === 'flow' ? 'a Refero flow id is a number' : `a Refero ${type} id is a UUID`);
     const remote = await ctx.openRemote(REFERO_URL, ctx.config.referoToken as string);
     try {
       const value = type === 'flow' ? Number(id) : id;
       const body = await callRemoteJson(remote, spec.tool, { [spec.arg]: value, response_format: 'json' });
-      return { ...spec.map(obj(body)), extra: { detail: body } };
+      const mapped = spec.map(obj(body));
+      return { ...mapped, extra: { ...mapped.extra, detail: body } };
     } finally {
       await remote.close();
     }

@@ -3,28 +3,30 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { SourceError, type RemoteMcp } from './types.js';
 
 /** Connects to a remote streamable-HTTP MCP server with a Bearer token. */
-export function connectRemote(clientVersion: string) {
+export const REMOTE_TIMEOUT_MS = 15_000;
+
+export function connectRemote(clientVersion: string, timeoutMs = REMOTE_TIMEOUT_MS) {
   return async function openRemote(url: string, token: string): Promise<RemoteMcp> {
     const client = new Client({ name: 'design-scout-mcp', version: clientVersion });
     const transport = new StreamableHTTPClientTransport(new URL(url), {
       requestInit: { headers: { authorization: `Bearer ${token}` } },
     });
     try {
-      await client.connect(transport);
+      await client.connect(transport, { timeout: timeoutMs });
     } catch (err) {
       await client.close().catch(() => undefined);
       throw new SourceError(`could not connect to ${new URL(url).host}: ${err instanceof Error ? err.message : String(err)}`);
     }
     return {
       async listTools() {
-        const res = await client.listTools();
+        const res = await client.listTools(undefined, { timeout: timeoutMs });
         return res.tools.map((t) => ({
           name: t.name,
           inputSchema: t.inputSchema as { properties?: Record<string, unknown>; required?: string[] },
         }));
       },
       async callTool(name, args) {
-        const res = await client.callTool({ name, arguments: args });
+        const res = await client.callTool({ name, arguments: args }, undefined, { timeout: timeoutMs });
         const content = Array.isArray(res.content) ? res.content : [];
         const text = content
           .filter((c): c is { type: 'text'; text: string } => c?.type === 'text' && typeof c.text === 'string')

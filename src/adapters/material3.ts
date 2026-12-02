@@ -1,6 +1,6 @@
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
-import { humanizeSlug, normalizeName } from '../util.js';
+import { evaluateContentSignals, humanizeSlug, matchSlugs } from '../util.js';
 
 const BASE = 'https://m3.material.io';
 const MAX_COMPONENTS = 3;
@@ -12,17 +12,6 @@ export function parseSitemap(xml: string): string[] {
     slugs.add(m[1] as string);
   }
   return [...slugs];
-}
-
-export function matchComponents(slugs: string[], query: string): string[] {
-  const q = normalizeName(query);
-  if (!q) return [];
-  const exact = slugs.filter((s) => normalizeName(s) === q);
-  if (exact.length) return exact;
-  return slugs.filter((s) => {
-    const n = normalizeName(s);
-    return n.includes(q) || q.includes(n);
-  });
 }
 
 export const material3: Adapter = {
@@ -47,7 +36,8 @@ export const material3: Adapter = {
   async search(params, ctx) {
     const res = await ctx.http.getText(`${BASE}/sitemap.xml`, { respectRobots: true, minIntervalMs: 1000 });
     if (res.status !== 200) throw new SourceError(`m3.material.io returned HTTP ${res.status}`, res.status);
-    return matchComponents(parseSitemap(res.text), params.query)
+    const signals = evaluateContentSignals('m3.material.io', res.signals);
+    return matchSlugs(parseSitemap(res.text), params.query)
       .slice(0, MAX_COMPONENTS)
       .map(
         (slug): InspirationItem => ({
@@ -55,7 +45,7 @@ export const material3: Adapter = {
           kind: 'components',
           title: `Material Design 3: ${humanizeSlug(slug)}`,
           url: `${BASE}/components/${slug}/overview`,
-          attribution: 'Material Design 3 documentation (https://m3.material.io), Google. Link only.',
+          attribution: `Material Design 3 documentation (https://m3.material.io), Google. Link only.${signals ? ` ${signals}.` : ''}`,
           tags: ['design system', 'material'],
           extra: {
             guidelines: `${BASE}/components/${slug}/guidelines`,

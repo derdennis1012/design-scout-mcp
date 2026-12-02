@@ -1,0 +1,213 @@
+import assert from 'node:assert/strict';
+import { createServer as createHttpServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { test } from 'node:test';
+import { trackUnsplashDownload } from '../src/adapters/unsplash.js';
+import { createHttp } from '../src/http.js';
+import { connectRemote } from '../src/remote.js';
+import { fanOut } from '../src/registry.js';
+import { componentgallery } from '../src/adapters/componentgallery.js';
+import { loadConfig } from '../src/config.js';
+import type { Adapter, InspirationItem } from '../src/types.js';
+import { evaluateContentSignals, redactSecrets, sanitizeItem } from '../src/util.js';
+import { fakeNet, fixture, makeCtx } from './helpers.js';
+
+const noSleep = async () => undefined;
+
+test('redirects on the same host are followed and checked against robots.txt again', async () => {
+  const net = fakeNet({
+    'https://a.test/robots.txt': { body: 'User-agent: *\nDisallow: /private\n' },
+    'https://a.test/old': { status: 301, body: '', headers: { location: '/new' } },
+    'https://a.test/new': { body: 'hello' },
+  });
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, sleep: noSleep });
+  assert.equal((await http.getText('https://a.test/old', { respectRobots: true })).text, 'hello');
+
+  const net2 = fakeNet({
+    'https://a.test/robots.txt': { body: 'User-agent: *\nDisallow: /private\n' },
+    'https://a.test/old': { status: 302, body: '', headers: { location: '/private/x' } },
+    'https://a.test/private': { body: 'secret' },
+  });
+  const http2 = createHttp({ userAgent: 'ua', fetchImpl: net2.fetchImpl, sleep: noSleep });
+  await assert.rejects(http2.getText('https://a.test/old', { respectRobots: true }), /disallows \/private/);
+  assert.equal(net2.calls.some((c) => c.url.includes('/private')), false);
+});
+
+test('redirects to another host are refused, and so are redirect chains longer than 3 hops', async () => {
+  const net = fakeNet({
+    'https://a.test/x': { status: 302, body: '', headers: { location: 'https://evil.test/y' } },
+    'https://evil.test/': { body: 'x' },
+    'https://a.test/h0': { status: 302, body: '', headers: { location: '/h1' } },
+    'https://a.test/h1': { status: 302, body: '', headers: { location: '/h2' } },
+    'https://a.test/h2': { status: 302, body: '', headers: { location: '/h3' } },
+    'https://a.test/h3': { status: 302, body: '', headers: { location: '/h4' } },
+    'https://a.test/h4': { body: 'end' },
+  });
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, sleep: noSleep });
+  await assert.rejects(http.getText('https://a.test/x', { headers: { authorization: 'Bearer t' } }), /redirected to evil\.test/);
+  assert.equal(net.calls.some((c) => c.url.startsWith('https://evil.test')), false);
+  await assert.rejects(http.getText('https://a.test/h0'), /more than 3 times/);
+});
+
+test('every redirect hop is throttled again', async () => {
+  const net = fakeNet({
+    'https://a.test/robots.txt': { body: '' },
+    'https://a.test/old': { status: 301, body: '', headers: { location: '/new' } },
+    'https://a.test/new': { body: 'ok' },
+  });
+  let t = 0;
+  const sleeps: number[] = [];
+  const http = createHttp({
+    userAgent: 'ua',
+    fetchImpl: net.fetchImpl,
+    now: () => t,
+    sleep: async (ms) => {
+      sleeps.push(ms);
+      t += ms;
+    },
+  });
+  await http.getText('https://a.test/old', { respectRobots: true, minIntervalMs: 1000, cache: false });
+  assert.equal(sleeps.length, 2);
+});
+
+test('responses larger than the limit are rejected, by header and while streaming', async () => {
+  const big = 'x'.repeat(5000);
+  const net = fakeNet({
+    'https://a.test/declared': { body: big, headers: { 'content-length': '5000' } },
+    'https://a.test/streamed': { body: big },
+    'https://a.test/small': { body: 'ok' },
+  });
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, maxBytes: 1000 });
+  await assert.rejects(http.getText('https://a.test/declared'), /larger than 1000/);
+  await assert.rejects(http.getText('https://a.test/streamed'), /larger than 1000/);
+  assert.equal((await http.getText('https://a.test/small')).text, 'ok');
+});
+
+test('robots.txt server errors and network errors stop the request with the host named', async () => {
+  const net = fakeNet({ 'https://a.test/robots.txt': { status: 503, body: '' }, 'https://a.test/page': { body: 'x' } });
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, sleep: noSleep });
+  await assert.rejects(http.getText('https://a.test/page', { respectRobots: true }), /robots\.txt of a\.test is unavailable \(HTTP 503\)/);
+  assert.equal(net.calls.some((c) => c.url.endsWith('/page')), false);
+
+  const failing = createHttp({
+    userAgent: 'ua',
+    fetchImpl: (async () => {
+      throw new Error('ECONNRESET');
+    }) as typeof fetch,
+    sleep: noSleep,
+  });
+  await assert.rejects(failing.getText('https://b.test/page', { respectRobots: true }), /request to b\.test failed: ECONNRESET/);
+});
+
+test('a source that exceeds its time budget is reported as timeout', async () => {
+  const slow: Adapter = {
+    id: 'slow',
+    name: 'slow',
+    kinds: ['websites'],
+    access: '',
+    env: [],
+    docs: '',
+    status: () => ({ id: 'slow', name: 'slow', kinds: ['websites'], access: '', env: [], docs: '', state: 'active' }),
+    search: () => new Promise<InspirationItem[]>(() => undefined),
+  };
+  const res = await fanOut({ query: 'x', kind: 'websites', limit: 3 }, makeCtx({}, fakeNet({})), undefined, [slow], 30);
+  assert.deepEqual(res.sources.slow, { ok: false, count: 0, error: 'timeout' });
+});
+
+test('remote MCP connect times out on a server that never answers', async () => {
+  const hang = createHttpServer(() => undefined);
+  await new Promise<void>((r) => hang.listen(0, '127.0.0.1', r));
+  try {
+    const url = `http://127.0.0.1:${(hang.address() as AddressInfo).port}/mcp`;
+    const started = Date.now();
+    await assert.rejects(connectRemote('0', 200)(url, 'tok'), /could not connect/);
+    assert.ok(Date.now() - started < 5000);
+  } finally {
+    hang.closeAllConnections();
+    await new Promise((r) => hang.close(r));
+  }
+});
+
+test('configured tokens never show up in results or error messages', async () => {
+  const secret = 'sk-live-very-secret-1234';
+  const bad: Adapter = {
+    id: 'leaky',
+    name: 'leaky',
+    kinds: ['websites'],
+    access: '',
+    env: [],
+    docs: '',
+    status: () => ({ id: 'leaky', name: 'leaky', kinds: ['websites'], access: '', env: [], docs: '', state: 'active' }),
+    search: async () => {
+      throw new Error(`upstream said: bad key ${secret}`);
+    },
+  };
+  const ctx = makeCtx({ UNSPLASH_ACCESS_KEY: secret, REFERO_TOKEN: 'refero-token-9876' }, fakeNet({}));
+  const res = await fanOut({ query: 'x', kind: 'websites', limit: 3 }, ctx, undefined, [bad]);
+  assert.ok(!JSON.stringify(res).includes(secret));
+  assert.match(res.sources.leaky!.error!, /\[redacted\]/);
+  assert.equal(redactSecrets('a refero-token-9876 b', loadConfig({ REFERO_TOKEN: 'refero-token-9876' } as NodeJS.ProcessEnv)), 'a [redacted] b');
+});
+
+test('a successful Unsplash search result does not contain the access key', async () => {
+  const { unsplash } = await import('../src/adapters/unsplash.js');
+  const net = fakeNet({ 'https://api.unsplash.com/search/photos': { body: fixture('unsplash-search.json') } });
+  const items = await unsplash.search!({ query: 'x', kind: 'images', limit: 5 }, makeCtx({ UNSPLASH_ACCESS_KEY: 'key-abcdef-1' }, net));
+  assert.ok(!JSON.stringify(items).includes('key-abcdef-1'));
+});
+
+test('Unsplash tracking uses links.download_location and enforces the api.unsplash.com host', async () => {
+  const net = fakeNet({
+    'https://api.unsplash.com/photos/abc/download?ixid=1': { body: '{}' },
+    'https://api.unsplash.com/photos/abc': {
+      body: JSON.stringify({ links: { download_location: 'https://api.unsplash.com/photos/abc/download?ixid=1' } }),
+    },
+    'https://evil.test/': { body: '{}' },
+  });
+  const ctx = makeCtx({ UNSPLASH_ACCESS_KEY: 'k' }, net);
+  await trackUnsplashDownload('abc', ctx);
+  assert.equal(net.calls.at(-1)!.url, 'https://api.unsplash.com/photos/abc/download?ixid=1');
+  assert.equal(net.calls.at(-1)!.headers.authorization, 'Client-ID k');
+  await assert.rejects(trackUnsplashDownload('abc', ctx, 'https://evil.test/download'), /api\.unsplash\.com/);
+  await assert.rejects(trackUnsplashDownload('abc', ctx, 'http://api.unsplash.com/x'), /api\.unsplash\.com/);
+  assert.equal(net.calls.some((c) => c.url.startsWith('https://evil.test')), false);
+});
+
+test('content signals come from robots.txt and a prohibition stops the source', async () => {
+  assert.equal(evaluateContentSignals('x.test', { search: 'yes', 'ai-train': 'no', use: 'reference' }), 'Content-Signal: search=yes, ai-train=no, use=reference');
+  assert.equal(evaluateContentSignals('x.test', undefined), '');
+  assert.throws(() => evaluateContentSignals('x.test', { search: 'no' }), /search=no/);
+  assert.throws(() => evaluateContentSignals('x.test', { 'ai-input': 'no' }), /ai-input=no/);
+
+  const index = fixture('componentgallery-index.html');
+  const page = fixture('componentgallery-datepicker.html');
+  const ok = fakeNet({
+    'https://component.gallery/robots.txt': { body: 'User-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n' },
+    'https://component.gallery/components/datepicker/': { body: page },
+    'https://component.gallery/components/': { body: index },
+  });
+  const items = await componentgallery.search!({ query: 'date picker', kind: 'components', limit: 3 }, makeCtx({}, ok));
+  assert.match(items[0]!.attribution, /Content-Signal: search=yes, ai-train=no, use=reference/);
+
+  const denied = fakeNet({
+    'https://component.gallery/robots.txt': { body: 'User-agent: *\nContent-Signal: search=yes,ai-input=no\nAllow: /\n' },
+    'https://component.gallery/components/': { body: index },
+  });
+  await assert.rejects(componentgallery.search!({ query: 'date picker', kind: 'components', limit: 3 }, makeCtx({}, denied)), /ai-input=no/);
+  assert.equal(denied.calls.some((c) => c.url.includes('/datepicker')), false);
+});
+
+test('only http(s) URLs are passed on', () => {
+  const base: InspirationItem = { source: 's', kind: 'websites', title: 't', url: 'https://ok.test/', attribution: 'a', tags: [] };
+  assert.equal(sanitizeItem({ ...base, url: 'javascript:alert(1)' }), undefined);
+  assert.equal(sanitizeItem({ ...base, url: 'data:text/html,x' }), undefined);
+  const item = sanitizeItem({
+    ...base,
+    image_url: 'javascript:x',
+    thumbnail_url: 'https://img.test/a.png',
+    extra: { live_site: 'file:///etc/passwd', nested: { u: 'data:x', ok: 'https://ok.test/' }, text: 'Login: step 1' },
+  })!;
+  assert.equal(item.image_url, undefined);
+  assert.equal(item.thumbnail_url, 'https://img.test/a.png');
+  assert.deepEqual(item.extra, { nested: { ok: 'https://ok.test/' }, text: 'Login: step 1' });
+});

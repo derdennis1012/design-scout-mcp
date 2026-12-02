@@ -63,7 +63,7 @@ export interface Adapter {
   env: string[];
   docs: string;
   status(ctx: Context): SourceStatus;
-  /** Only called when status().state is "active". */
+  /** Only called when status().state is "active". Rejects with a SourceError; the caller reports it per source. */
   search?(params: SearchParams, ctx: Context): Promise<InspirationItem[]>;
   getItem?(id: string, ctx: Context, options?: { type?: string }): Promise<InspirationItem | Record<string, unknown>>;
 }
@@ -86,7 +86,7 @@ export interface Config {
 
 export interface HttpClient {
   getJson<T = unknown>(url: string, opts?: RequestOpts): Promise<T>;
-  getText(url: string, opts?: RequestOpts): Promise<{ status: number; text: string }>;
+  getText(url: string, opts?: RequestOpts): Promise<{ status: number; text: string; signals?: Record<string, string> }>;
 }
 
 export interface RequestOpts {

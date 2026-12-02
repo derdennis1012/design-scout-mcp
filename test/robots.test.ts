@@ -40,3 +40,21 @@ test('content signals of the * group are exposed', () => {
   const rules = parseRobots('User-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n');
   assert.deepEqual(rules.contentSignals, { search: 'yes', 'ai-train': 'no', use: 'reference' });
 });
+
+test('user-agent matching is exact, not a substring', () => {
+  const rules = parseRobots('User-agent: design\nDisallow: /\n\nUser-agent: *\nAllow: /\n');
+  assert.equal(isAllowed(rules, '/x'), true);
+});
+
+test('empty user-agent lines are ignored', () => {
+  const rules = parseRobots('User-agent:\nDisallow: /secret\n\nUser-agent: *\nDisallow: /other\n');
+  assert.equal(isAllowed(rules, '/secret'), true);
+  assert.equal(isAllowed(rules, '/other'), false);
+});
+
+test('percent escapes and missing leading slash are normalized', () => {
+  const rules = parseRobots('User-agent: *\nDisallow: /a%2fb\nDisallow: /~user\n');
+  assert.equal(isAllowed(rules, '/a%2Fb'), false);
+  assert.equal(isAllowed(rules, '/%7Euser/x'), false);
+  assert.equal(isAllowed(rules, 'a%2fb'), false);
+});

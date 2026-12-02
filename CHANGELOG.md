@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Redirects are followed by hand (3 hops, same host), responses are limited to 2 MB, robots.txt failures name the host.
+- Per-source time budget of 20 s in `search_inspiration`, 15 s for remote MCP calls.
+- Content signals are read from robots.txt at runtime; `search=no` and `ai-input=no` stop a source.
+- `track_image_use` uses the photo's `download_location` and only calls `api.unsplash.com`.
+- Only `http(s)` URLs are passed on; results carry a third-party content notice; secrets are removed from errors.
+- Land-book returns an empty result for queries without section or category keyword.
+- robots.txt matching: exact user-agent token, empty agents ignored, paths normalized.
+- Release and CodeQL workflows added.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added
