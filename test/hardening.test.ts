@@ -102,7 +102,8 @@ test('robots.txt server errors and network errors stop the request with the host
 test('a source that exceeds its time budget is reported as timeout', async () => {
   const slow = stubAdapter('slow', { search: () => new Promise<InspirationItem[]>(() => undefined) });
   const res = await fanOut({ query: 'x', kind: 'websites', limit: 3 }, makeCtx({}, fakeNet({})), undefined, [slow], 30);
-  assert.deepEqual(res.sources.slow, { ok: false, count: 0, error: 'timeout' });
+  assert.equal(res.sources.slow?.ok, false);
+  assert.match(res.sources.slow?.error ?? '', /^slow timed out after 30 ms \(.*rate limiter/);
 });
 
 test('remote MCP connect times out on a server that never answers', async () => {

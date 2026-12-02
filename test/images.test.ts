@@ -150,7 +150,7 @@ test('pixabay: results are cached for 24 hours in memory, other adapters keep th
   let clock = 1_000_000;
   const net = fakeNet({ 'https://pixabay.com/api/': { body: fixture('pixabay-search.json') }, 'https://api.pexels.com/': { body: fixture('pexels-search.json') } });
   const ctx: Context = {
-    ...makeCtx({ PIXABAY_API_KEY: 'k1234', PEXELS_API_KEY: 'k5678' }, net),
+    ...makeCtx({ PIXABAY_API_KEY: 'k1234-pixabay-key', PEXELS_API_KEY: 'k5678' }, net),
     http: createHttp({ userAgent: 't', fetchImpl: net.fetchImpl, now: () => clock, sleep: async () => undefined }),
   };
   await pixabay.search!(p('flower'), ctx);
@@ -169,10 +169,10 @@ test('pixabay: results are cached for 24 hours in memory, other adapters keep th
 test('pixabay: disabled without key, error answers and unexpected shape', async () => {
   assert.equal(pixabay.status(makeCtx({}, fakeNet({}))).state, 'disabled');
   const limited = fakeNet({ 'https://pixabay.com/api/': { status: 429, body: 'API rate limit exceeded', headers: { 'retry-after': '40' } } });
-  await assert.rejects(pixabay.search!(p('x'), makeCtx({ PIXABAY_API_KEY: 'k1234' }, limited)), /Retry-After: 40/);
+  await assert.rejects(pixabay.search!(p('x'), makeCtx({ PIXABAY_API_KEY: 'k1234-pixabay-key' }, limited)), /Retry-After: 40/);
   const shape = fakeNet({ 'https://pixabay.com/api/': { body: '{"total":0}' } });
-  await assert.rejects(pixabay.search!(p('x'), makeCtx({ PIXABAY_API_KEY: 'k1234' }, shape)), /unexpected answer/);
-  const key = fakeNet({ 'https://pixabay.com/api/': { status: 400, body: '[ERROR 400] "k1234" is not valid' } });
-  const res = await fanOut(p('x'), makeCtx({ PIXABAY_API_KEY: 'k1234' }, key), ['pixabay']);
-  assert.ok(!JSON.stringify(res).includes('k1234'), 'the key never shows up in an error report');
+  await assert.rejects(pixabay.search!(p('x'), makeCtx({ PIXABAY_API_KEY: 'k1234-pixabay-key' }, shape)), /unexpected answer/);
+  const key = fakeNet({ 'https://pixabay.com/api/': { status: 400, body: '[ERROR 400] "k1234-pixabay-key" is not valid' } });
+  const res = await fanOut(p('x'), makeCtx({ PIXABAY_API_KEY: 'k1234-pixabay-key' }, key), ['pixabay']);
+  assert.ok(!JSON.stringify(res).includes('k1234-pixabay-key'), 'the key never shows up in an error report');
 });

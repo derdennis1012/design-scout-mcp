@@ -134,7 +134,7 @@ export async function fanOut(
       let timer: NodeJS.Timeout | undefined;
       try {
         const timeout = new Promise<never>((_, reject) => {
-          timer = setTimeout(() => reject(new Error('timeout')), timeoutMs);
+          timer = setTimeout(() => reject(new Error(`${adapter.id} timed out after ${timeoutMs >= 1000 ? `${timeoutMs / 1000} s` : `${timeoutMs} ms`} (the source was slow, or the request waited in its rate limiter behind other calls)`)), timeoutMs);
         });
         const items = await Promise.race([(adapter.search as NonNullable<Adapter['search']>)(params, ctx), timeout]);
         const filtered = items.filter((i) => (params.kind === 'any' ? ANY_KINDS.includes(i.kind) : i.kind === params.kind));
