@@ -1,6 +1,7 @@
 import { baseStatus } from '../adapter.js';
 import type { Adapter, Context, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
+import { SAFE_ID } from '../names.js';
 import { obj, str, truncate } from '../util.js';
 
 const API = 'https://api.are.na/v3';
@@ -73,7 +74,7 @@ export const arena: Adapter = {
 
 /** Contents of one public channel, for example "arena-influences". Works without a token. */
 export async function arenaChannelContents(slug: string, limit: number, ctx: Context): Promise<InspirationItem[]> {
-  if (!/^[A-Za-z0-9_-]+$/.test(slug)) throw new SourceError('channel must be a slug or numeric id, not a URL');
+  if (!SAFE_ID.test(slug)) throw new SourceError('channel must be a slug or numeric id (letters, digits, - and _, at most 64 characters), not a URL');
   const url = `${API}/channels/${encodeURIComponent(slug)}/contents?per=${Math.min(limit, 50)}`;
   const body = obj(await ctx.http.getJson(url, { headers: headers(ctx) }));
   const data = Array.isArray(body.data) ? body.data : [];

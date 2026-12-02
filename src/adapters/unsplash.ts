@@ -1,5 +1,6 @@
 import { baseStatus } from '../adapter.js';
 import { SourceError, type Adapter, type Context, type InspirationItem, type SearchParams } from '../types.js';
+import { SAFE_ID } from '../names.js';
 import { obj, str, withUtm } from '../util.js';
 
 const API = 'https://api.unsplash.com';
@@ -40,6 +41,11 @@ export function mapPhoto(raw: unknown): InspirationItem {
       download_location: str(links.download_location),
     },
   };
+}
+
+/** Unsplash photo ids are short, plain strings. Anything else never goes into a request path. */
+function checkPhotoId(id: string): void {
+  if (!SAFE_ID.test(id)) throw new SourceError('the photo id must be a plain Unsplash id (letters, digits, - and _, at most 64 characters)');
 }
 
 async function guard<T>(run: () => Promise<T>): Promise<T> {
@@ -87,6 +93,7 @@ export const unsplash: Adapter = {
     return (body.results ?? []).map(mapPhoto);
   },
   async getItem(id, ctx) {
+    checkPhotoId(id);
     const photo = await guard(() =>
       ctx.http.getJson(`${API}/photos/${encodeURIComponent(id)}`, { headers: authHeaders(ctx) }),
     );
@@ -105,6 +112,7 @@ export async function trackUnsplashDownload(
   downloadLocation?: string,
 ): Promise<{ tracked: true; photo_id: string }> {
   if (!ctx.config.unsplashAccessKey) throw new SourceError('UNSPLASH_ACCESS_KEY is not set.');
+  checkPhotoId(photoId);
   let location = downloadLocation;
   if (!location) {
     const photo = await guard(() =>
@@ -121,8 +129,11 @@ export async function trackUnsplashDownload(
   } catch {
     throw new SourceError('download_location is not a valid URL');
   }
-  if (parsed.protocol !== 'https:' || parsed.hostname !== 'api.unsplash.com') {
+  if (parsed.protocol !== 'https:' || parsed.hostname !== 'api.unsplash.com' || parsed.port || parsed.username || parsed.password) {
     throw new SourceError('download_location must be an https://api.unsplash.com URL; refusing to send the key elsewhere');
+  }
+  if (!/^\/photos\/[A-Za-z0-9_-]{1,64}\/download$/.test(parsed.pathname)) {
+    throw new SourceError('download_location must point to /photos/<id>/download on api.unsplash.com; refusing to send the key to another path');
   }
   await guard(() => ctx.http.getJson(parsed.toString(), { headers: authHeaders(ctx), cache: false }));
   return { tracked: true, photo_id: photoId };

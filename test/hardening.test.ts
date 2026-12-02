@@ -205,3 +205,22 @@ test('redaction skips short values and also catches the URL-encoded form of secr
   assert.equal(redactSecrets(`url ?key=${encodeURIComponent(secret)} and ${secret}`, cfg), 'url ?key=[redacted] and [redacted]');
   assert.equal(redactSecrets('exactly8', env({ ARENA_TOKEN: 'exactly8' })), '[redacted]');
 });
+
+test('ids that go into a URL path must be plain ids, and the Unsplash download call only reaches /photos/<id>/download', async () => {
+  const { arenaChannelContents } = await import('../src/adapters/arena.js');
+  const { unsplash } = await import('../src/adapters/unsplash.js');
+  const net = fakeNet({ 'https://api.unsplash.com/': { body: '{"links":{"download_location":"https://api.unsplash.com/photos/abc/download?ixid=1"}}' }, 'https://api.are.na/': { body: '{"data":[]}' } });
+  const ctx = makeCtx({ UNSPLASH_ACCESS_KEY: 'unsplash-key-0123456789' }, net);
+  const longId = 'a'.repeat(65);
+  for (const id of ['../me', 'a/b', 'a?x=1', 'a b', 'a%2Fb', longId, '']) {
+    await assert.rejects(unsplash.getItem!(id, ctx), /id/i, `unsplash ${id}`);
+    await assert.rejects(trackUnsplashDownload(id, ctx), /id/i, `track ${id}`);
+    await assert.rejects(arenaChannelContents(id, 5, ctx), /slug|id/i, `arena ${id}`);
+  }
+  for (const location of ['https://api.unsplash.com/me', 'https://api.unsplash.com/photos/abc', 'https://api.unsplash.com/photos/../me/download', 'https://api.unsplash.com/photos/a/b/download', 'https://api.unsplash.com/users/abc/download']) {
+    await assert.rejects(trackUnsplashDownload('abc', ctx, location), /download_location/, location);
+  }
+  assert.equal(net.calls.length, 0, 'nothing was requested');
+  await trackUnsplashDownload('abc', ctx, 'https://api.unsplash.com/photos/abc/download?ixid=1');
+  assert.equal(net.calls.length, 1);
+});
