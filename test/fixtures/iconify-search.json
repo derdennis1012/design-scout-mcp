@@ -1,0 +1,76 @@
+{
+  "icons": [
+    "tabler:arrow-up",
+    "lucide:arrow-up",
+    "lucide:bow-arrow",
+    "tabler:arrow-back",
+    "tabler:arrow-down"
+  ],
+  "total": 32,
+  "limit": 32,
+  "start": 0,
+  "collections": {
+    "tabler": {
+      "name": "Tabler Icons",
+      "total": 6898,
+      "version": "3.55.0",
+      "author": {
+        "name": "Paweł Kuna",
+        "url": "https://github.com/tabler/tabler-icons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE"
+      },
+      "samples": [
+        "alien",
+        "device-desktop",
+        "photo",
+        "chevron-right",
+        "check"
+      ],
+      "height": 24,
+      "category": "UI 24px",
+      "tags": [
+        "Precise Shapes",
+        "Has Padding",
+        "Uses Stroke"
+      ],
+      "palette": false
+    },
+    "lucide": {
+      "name": "Lucide",
+      "total": 2170,
+      "author": {
+        "name": "Lucide Contributors",
+        "url": "https://github.com/lucide-icons/lucide"
+      },
+      "license": {
+        "title": "ISC",
+        "spdx": "ISC",
+        "url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE"
+      },
+      "samples": [
+        "circle-check",
+        "award",
+        "house",
+        "check",
+        "mountain"
+      ],
+      "height": 24,
+      "category": "UI 24px",
+      "tags": [
+        "Precise Shapes",
+        "Has Padding",
+        "Uses Stroke"
+      ],
+      "palette": false
+    }
+  },
+  "request": {
+    "query": "arrow",
+    "limit": "6",
+    "prefixes": "lucide,tabler,simple-icons"
+  }
+}

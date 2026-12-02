@@ -1,0 +1,472 @@
+{
+  "familyMetadataList": [
+    {
+      "family": "Inter",
+      "displayName": null,
+      "category": "Sans Serif",
+      "stroke": "Sans Serif",
+      "size": 891586,
+      "subsets": [
+        "menu",
+        "cyrillic",
+        "cyrillic-ext",
+        "greek",
+        "greek-ext"
+      ],
+      "fonts": {
+        "100": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "200": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "300": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "400": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "500": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "600": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "700": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "800": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "900": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "100i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "200i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "300i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "400i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "500i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "600i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "700i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "800i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        },
+        "900i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.2099609375
+        }
+      },
+      "axes": [
+        {
+          "tag": "opsz",
+          "min": 14,
+          "max": 32,
+          "defaultValue": 14
+        },
+        {
+          "tag": "wght",
+          "min": 100,
+          "max": 900,
+          "defaultValue": 400
+        }
+      ],
+      "designers": [
+        "Rasmus Andersson"
+      ],
+      "lastModified": "2025-09-10",
+      "dateAdded": "2020-01-24",
+      "popularity": 5,
+      "trending": 1086,
+      "defaultSort": 8,
+      "androidFragment": null,
+      "isNoto": false,
+      "colorCapabilities": [],
+      "primaryScript": "",
+      "primaryLanguage": "",
+      "isOpenSource": true,
+      "isBrandFont": false
+    },
+    {
+      "family": "Playfair Display",
+      "displayName": null,
+      "category": "Serif",
+      "stroke": "Serif",
+      "size": 289706,
+      "subsets": [
+        "menu",
+        "cyrillic",
+        "latin",
+        "latin-ext",
+        "vietnamese"
+      ],
+      "fonts": {
+        "400": {
+          "thickness": 4,
+          "slant": 1,
+          "width": 7,
+          "lineHeight": 1.333
+        },
+        "500": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.333
+        },
+        "600": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.333
+        },
+        "700": {
+          "thickness": 6,
+          "slant": 1,
+          "width": 7,
+          "lineHeight": 1.333
+        },
+        "800": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.333
+        },
+        "900": {
+          "thickness": 7,
+          "slant": 1,
+          "width": 7,
+          "lineHeight": 1.333
+        },
+        "400i": {
+          "thickness": 4,
+          "slant": 5,
+          "width": 7,
+          "lineHeight": 1.333
+        },
+        "500i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.333
+        },
+        "600i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.333
+        },
+        "700i": {
+          "thickness": 6,
+          "slant": 5,
+          "width": 7,
+          "lineHeight": 1.333
+        },
+        "800i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.333
+        },
+        "900i": {
+          "thickness": 7,
+          "slant": 5,
+          "width": 7,
+          "lineHeight": 1.333
+        }
+      },
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 400,
+          "max": 900,
+          "defaultValue": 400
+        }
+      ],
+      "designers": [
+        "Claus Eggers Sørensen"
+      ],
+      "lastModified": "2025-09-11",
+      "dateAdded": "2011-11-16",
+      "popularity": 22,
+      "trending": 751,
+      "defaultSort": 23,
+      "androidFragment": null,
+      "isNoto": false,
+      "colorCapabilities": [],
+      "primaryScript": "",
+      "primaryLanguage": "",
+      "isOpenSource": true,
+      "isBrandFont": false
+    },
+    {
+      "family": "Roboto Mono",
+      "displayName": null,
+      "category": "Monospace",
+      "stroke": null,
+      "size": 190246,
+      "subsets": [
+        "menu",
+        "cyrillic",
+        "cyrillic-ext",
+        "greek",
+        "latin"
+      ],
+      "fonts": {
+        "100": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "200": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "300": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "400": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "500": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "600": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "700": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "100i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "200i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "300i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "400i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "500i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "600i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        },
+        "700i": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.31884765625
+        }
+      },
+      "axes": [
+        {
+          "tag": "wght",
+          "min": 100,
+          "max": 700,
+          "defaultValue": 400
+        }
+      ],
+      "designers": [
+        "Christian Robertson"
+      ],
+      "lastModified": "2026-05-05",
+      "dateAdded": "2025-05-12",
+      "popularity": 18,
+      "trending": 1659,
+      "defaultSort": 19,
+      "androidFragment": null,
+      "isNoto": false,
+      "colorCapabilities": [],
+      "primaryScript": "",
+      "primaryLanguage": "",
+      "isOpenSource": true,
+      "isBrandFont": false
+    },
+    {
+      "family": "ABeeZee",
+      "displayName": null,
+      "category": "Sans Serif",
+      "stroke": "Sans Serif",
+      "size": 46514,
+      "subsets": [
+        "menu",
+        "latin",
+        "latin-ext"
+      ],
+      "fonts": {
+        "400": {
+          "thickness": 5,
+          "slant": 1,
+          "width": 7,
+          "lineHeight": 1.182
+        },
+        "400i": {
+          "thickness": 5,
+          "slant": 4,
+          "width": 7,
+          "lineHeight": 1.182
+        }
+      },
+      "axes": [],
+      "designers": [
+        "Anja Meiners"
+      ],
+      "lastModified": "2025-09-08",
+      "dateAdded": "2012-09-30",
+      "popularity": 189,
+      "trending": 1090,
+      "defaultSort": 197,
+      "androidFragment": null,
+      "isNoto": false,
+      "colorCapabilities": [],
+      "primaryScript": "",
+      "primaryLanguage": "",
+      "isOpenSource": true,
+      "isBrandFont": false
+    },
+    {
+      "family": "ADLaM Display",
+      "displayName": null,
+      "category": "Display",
+      "stroke": null,
+      "size": 97228,
+      "subsets": [
+        "menu",
+        "adlam",
+        "latin",
+        "latin-ext"
+      ],
+      "fonts": {
+        "400": {
+          "thickness": null,
+          "slant": null,
+          "width": null,
+          "lineHeight": 1.3046875
+        }
+      },
+      "axes": [],
+      "designers": [
+        "Mark Jamra",
+        "Neil Patel",
+        "Andrew Footit"
+      ],
+      "lastModified": "2025-05-30",
+      "dateAdded": "2023-08-14",
+      "popularity": 717,
+      "trending": 512,
+      "defaultSort": 714,
+      "androidFragment": null,
+      "isNoto": false,
+      "colorCapabilities": [],
+      "primaryScript": "Adlm",
+      "primaryLanguage": "",
+      "isOpenSource": true,
+      "isBrandFont": false
+    }
+  ]
+}

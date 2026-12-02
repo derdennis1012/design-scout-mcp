@@ -1,0 +1,144 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { fontshare } from '../src/adapters/fontshare.js';
+import { fontsource } from '../src/adapters/fontsource.js';
+import { googlefonts } from '../src/adapters/googlefonts.js';
+import { checkSvg, getIconSvg, iconify } from '../src/adapters/iconify.js';
+import type { SearchParams } from '../src/types.js';
+import { fakeNet, fixture, makeCtx } from './helpers.js';
+
+const p = (query: string, kind: SearchParams['kind'], limit = 10, extra: Partial<SearchParams> = {}): SearchParams => ({ query, kind, limit, ...extra });
+const ROBOTS = { 'https://api.iconify.design/robots.txt': { body: 'User-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n' } };
+
+test('iconify: maps icon ids, license, author and links, and cuts to the limit', async () => {
+  const net = fakeNet({ ...ROBOTS, 'https://api.iconify.design/search': { body: fixture('iconify-search.json') } });
+  const items = await iconify.search!(p('arrow', 'icons', 3, { prefixes: ['lucide', 'tabler', 'bad prefix!'] }), makeCtx({}, net));
+  assert.equal(items.length, 3);
+  const first = items[0]!;
+  assert.equal(first.kind, 'icons');
+  assert.equal(first.id, 'tabler:arrow-up');
+  assert.equal(first.url, 'https://icon-sets.iconify.design/tabler/arrow-up/');
+  assert.equal(first.image_url, 'https://api.iconify.design/tabler/arrow-up.svg');
+  assert.match(first.attribution, /Tabler Icons by Paweł Kuna \(https:\/\/github.com\/tabler\/tabler-icons\), license MIT \(https:\/\/github.com\/tabler\/tabler-icons\/blob\/master\/LICENSE\)/);
+  assert.match(first.attribution, /Content-Signal: search=yes/);
+  assert.deepEqual((first.extra?.license as Record<string, string>).spdx, 'MIT');
+  const call = net.calls.find((c) => c.url.includes('/search'))!;
+  assert.match(call.url, /prefixes=lucide%2Ctabler/);
+  assert.doesNotMatch(call.url, /bad/);
+  assert.match(call.url, /limit=32/);
+});
+
+test('iconify: logo sets carry a trademark notice', async () => {
+  const net = fakeNet({ ...ROBOTS, 'https://api.iconify.design/search': { body: fixture('iconify-search-brand.json') } });
+  const items = await iconify.search!(p('github', 'icons'), makeCtx({}, net));
+  assert.ok(items.length > 0);
+  for (const i of items) {
+    assert.equal(i.extra?.brand_logo, true);
+    assert.match(i.attribution, /trademark/);
+    assert.match(i.attribution, /CC0-1\.0/);
+    assert.ok(i.tags.includes('brand-logo'));
+  }
+});
+
+test('iconify: get_icon_svg returns SVG with license, refuses bad ids and active content', async () => {
+  const net = fakeNet({
+    ...ROBOTS,
+    'https://api.iconify.design/lucide/arrow-right.svg': { body: fixture('iconify-icon.svg') },
+    'https://api.iconify.design/lucide/evil.svg': { body: '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>' },
+    'https://api.iconify.design/lucide/missing.svg': { status: 404, body: '404' },
+    'https://api.iconify.design/collection': { body: fixture('iconify-collection.json') },
+  });
+  const ctx = makeCtx({}, net);
+  const icon = await getIconSvg('lucide:arrow-right', ctx);
+  assert.match(icon.svg, /^<svg /);
+  assert.equal(icon.license.spdx, 'ISC');
+  assert.match(icon.attribution, /Lucide Contributors/);
+  assert.equal(icon.brand_notice, undefined);
+  await assert.rejects(getIconSvg('lucide:evil', ctx), /active content/);
+  await assert.rejects(getIconSvg('lucide:missing', ctx), /does not exist/);
+  await assert.rejects(getIconSvg('../etc/passwd', ctx), /must look like/);
+  await assert.rejects(getIconSvg('lucide:a/../b', ctx), /must look like/);
+  assert.throws(() => checkSvg('<html></html>'), /not an SVG/);
+  assert.throws(() => checkSvg('<svg onload="x()"></svg>'), /active content/);
+});
+
+test('iconify: honors Content-Signal search=no and reports Retry-After on 429', async () => {
+  const no = fakeNet({ 'https://api.iconify.design/robots.txt': { body: 'User-agent: *\nContent-Signal: search=no\n' } });
+  await assert.rejects(iconify.search!(p('x', 'icons'), makeCtx({}, no)), /search=no/);
+  const limited = fakeNet({ ...ROBOTS, 'https://api.iconify.design/search': { status: 429, body: 'slow down', headers: { 'retry-after': '17' } } });
+  await assert.rejects(iconify.search!(p('x', 'icons'), makeCtx({}, limited)), /HTTP 429.*Retry-After: 17/);
+});
+
+test('fontsource: matches family, id and category, builds npm package and keeps the license', async () => {
+  const net = fakeNet({ 'https://api.fontsource.org/v1/fonts': { body: fixture('fontsource-fonts.json') } });
+  const ctx = makeCtx({}, net);
+  const inter = await fontsource.search!(p('inter', 'fonts'), ctx);
+  assert.deepEqual(inter.map((i) => i.id), ['inter']);
+  assert.equal(inter[0]!.extra?.npm, '@fontsource/inter');
+  assert.equal(inter[0]!.extra?.license, 'OFL-1.1');
+  assert.match(inter[0]!.attribution, /OFL-1\.1/);
+  assert.equal(inter[0]!.url, 'https://fontsource.org/fonts/inter');
+  const serif = await fontsource.search!(p('playfair', 'fonts', 10, { category: 'serif' }), ctx);
+  assert.equal(serif.length, 1);
+  assert.deepEqual(await fontsource.search!(p('playfair', 'fonts', 10, { category: 'sans-serif' }), ctx), []);
+  const mono = await fontsource.search!(p('mono', 'fonts', 10, { category: 'monospace' }), ctx);
+  assert.deepEqual(mono.map((i) => i.id), ['roboto-mono']);
+  assert.deepEqual(await fontsource.search!(p('does not exist', 'fonts'), ctx), []);
+});
+
+test('google fonts: maps the metadata file, strips the XSSI prefix and links the specimen', async () => {
+  const net = fakeNet({
+    'https://fonts.google.com/robots.txt': { body: 'User-agent: *\nDisallow: /license/\n' },
+    'https://fonts.google.com/metadata/fonts': { body: `)]}'\n${fixture('googlefonts-metadata.json')}` },
+  });
+  const items = await googlefonts.search!(p('playfair', 'fonts'), makeCtx({}, net));
+  assert.equal(items.length, 1);
+  assert.equal(items[0]!.url, 'https://fonts.google.com/specimen/Playfair+Display');
+  assert.deepEqual((items[0]!.extra?.weights as number[]).slice(0, 2), [400, 500]);
+  assert.match(items[0]!.attribution, /OFL-1\.1/);
+  assert.equal(items[0]!.extra?.category, 'Serif');
+});
+
+test('google fonts: the 2.7 MB metadata passes only because of the endpoint-specific size limit', async () => {
+  const big = JSON.stringify({ familyMetadataList: [{ family: 'Inter', category: 'Sans Serif' }], pad: 'x'.repeat(2_800_000) });
+  const net = fakeNet({
+    'https://fonts.google.com/robots.txt': { body: '' },
+    'https://fonts.google.com/metadata/fonts': { body: big },
+  });
+  const items = await googlefonts.search!(p('inter', 'fonts'), makeCtx({}, net));
+  assert.equal(items.length, 1);
+  // The same file through the default limit is refused.
+  const ctx = makeCtx({}, net);
+  await assert.rejects(ctx.http.getText('https://fonts.google.com/metadata/fonts', { respectRobots: true }), /larger than/);
+});
+
+test('google fonts: a changed or broken undocumented file gives a clear error', async () => {
+  const robots = { 'https://fonts.google.com/robots.txt': { body: '' } };
+  const shape = fakeNet({ ...robots, 'https://fonts.google.com/metadata/fonts': { body: '{"families":[]}' } });
+  await assert.rejects(googlefonts.search!(p('x', 'fonts'), makeCtx({}, shape)), /unexpected shape.*Fontsource/);
+  const broken = fakeNet({ ...robots, 'https://fonts.google.com/metadata/fonts': { body: '<html>nope' } });
+  await assert.rejects(googlefonts.search!(p('x', 'fonts'), makeCtx({}, broken)), /not JSON/);
+  const gone = fakeNet({ ...robots, 'https://fonts.google.com/metadata/fonts': { status: 404, body: 'gone' } });
+  await assert.rejects(googlefonts.search!(p('x', 'fonts'), makeCtx({}, gone)), /HTTP 404/);
+});
+
+test('fontshare: maps designers, license type and link, applies the category filter', async () => {
+  const net = fakeNet({ 'https://api.fontshare.com/v2/fonts': { body: fixture('fontshare-search.json') } });
+  const ctx = makeCtx({}, net);
+  const items = await fontshare.search!(p('satoshi', 'fonts'), ctx);
+  assert.equal(items.length, 1);
+  const f = items[0]!;
+  assert.equal(f.url, 'https://www.fontshare.com/fonts/satoshi');
+  assert.equal(f.extra?.license_type, 'itf_ffl');
+  assert.match(f.attribution, /itf_ffl/);
+  assert.match(net.calls[0]!.url, /\?q=satoshi/);
+  assert.equal((await fontshare.search!(p('satoshi', 'fonts', 10, { category: 'serif' }), ctx)).length, 0);
+  assert.equal((await fontshare.search!(p('satoshi', 'fonts', 10, { category: 'sans-serif' }), ctx)).length, 1);
+});
+
+test('fontshare and fontsource: unexpected answers are errors, not silent empties', async () => {
+  const shape = fakeNet({ 'https://api.fontshare.com/v2/fonts': { body: '{"nope":1}' } });
+  await assert.rejects(fontshare.search!(p('x', 'fonts'), makeCtx({}, shape)), /unexpected answer/);
+  const list = fakeNet({ 'https://api.fontsource.org/v1/fonts': { body: '{"status":404}' } });
+  await assert.rejects(fontsource.search!(p('x', 'fonts'), makeCtx({}, list)), /unexpected list/);
+});

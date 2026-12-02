@@ -1,0 +1,177 @@
+{
+  "count": 1,
+  "has_more": false,
+  "fonts": [
+    {
+      "id": "20e9fcdc-1e41-4559-a43d-1ede0adc8896",
+      "name": "Satoshi",
+      "version": "1.0",
+      "script": "latin",
+      "category": "Sans",
+      "is_new": false,
+      "inserted_at": "2021-03-12T20:49:05Z",
+      "publisher": {
+        "id": "9abfaf87-6501-455f-8f74-9204db247290",
+        "links": [
+          {
+            "name": "GitHub",
+            "url": null
+          },
+          {
+            "name": "Website",
+            "url": "http://www.indiantypefoundry.com/"
+          },
+          {
+            "name": "Twitter",
+            "url": null
+          }
+        ],
+        "name": "Indian Type Foundry",
+        "email": null,
+        "bio": "Indian Type Foundry (ITF) creates retail and custom multilingual fonts for print and digital media. Started in 2009 by Satya Rajpurohit and Peter Bil’"
+      },
+      "designers": [
+        {
+          "links": [
+            {
+              "name": "Twitter",
+              "url": "https://twitter.com/Deni Anggara"
+            }
+          ],
+          "name": "Deni Anggara",
+          "bio": "Deni Anggara's bio Bio"
+        }
+      ],
+      "font_tags": [
+        {
+          "name": "Branding"
+        },
+        {
+          "name": "Logos"
+        },
+        {
+          "name": "Magazines"
+        }
+      ],
+      "trials_enabled": true,
+      "native_name": null,
+      "is_shortlisted": null,
+      "is_hot": true,
+      "is_top": true,
+      "views": 108818,
+      "views_recent": 10519,
+      "slug": "satoshi",
+      "display_publisher_as_designer": true,
+      "license_type": "itf_ffl",
+      "show_latin_metrics": true,
+      "axes": [
+        {
+          "name": "wght",
+          "property": "wght",
+          "range_left": 300,
+          "range_right": 900,
+          "range_default": 540
+        }
+      ],
+      "styles": [
+        {
+          "default": false,
+          "id": "74ea4f7a-0afa-47d6-bcc8-57a3a6d9cee6",
+          "file": "//cdn.fontshare.com/wf/D7WD5OXZFWQ5T76HSPWAC7MNKAJXE2YG/LUGNSPO5YC34ABNB2O6K7AFDSOJZT56V/WNDVG7O66ENLOD43GS7FBUCC4KMT5OM2",
+          "weight": {
+            "label": "Light",
+            "name": "Light",
+            "number": 300,
+            "weight": 300,
+            "native_name": null
+          },
+          "properties": {
+            "ascending_leading": 1010,
+            "body_height": null,
+            "cap_height": 710,
+            "descending_leading": -203,
+            "max_char_width": 1739,
+            "x_height": 480,
+            "y_max": 1010,
+            "y_min": -240
+          },
+          "is_variable": false,
+          "is_italic": false
+        },
+        {
+          "default": false,
+          "id": "5cd80048-d120-4367-be51-e1ed207eaa62",
+          "file": "//cdn.fontshare.com/wf/BRQAKSEW34X5RMZXKNWSVNXMNXSLSG6X/DOBF42XRXCZ2WDWJNNFFNBHBHYFWLRQD/MVBFGLEMN2LQF4RKXAFO4YZFKXTEZ7FQ",
+          "weight": {
+            "label": "Light Italic",
+            "name": "LightItalic",
+            "number": 301,
+            "weight": 300,
+            "native_name": null
+          },
+          "properties": {
+            "ascending_leading": 1010,
+            "body_height": null,
+            "cap_height": 710,
+            "descending_leading": -202,
+            "max_char_width": 1811,
+            "x_height": 480,
+            "y_max": 1010,
+            "y_min": -240
+          },
+          "is_variable": false,
+          "is_italic": true
+        },
+        {
+          "default": false,
+          "id": "f76802dd-00eb-4073-b8bd-95c3827a1b55",
+          "file": "//cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY",
+          "weight": {
+            "label": "Regular",
+            "name": "Regular",
+            "number": 400,
+            "weight": 400,
+            "native_name": null
+          },
+          "properties": {
+            "ascending_leading": 1010,
+            "body_height": null,
+            "cap_height": 716,
+            "descending_leading": -211,
+            "max_char_width": 1739,
+            "x_height": 484,
+            "y_max": 1026,
+            "y_min": -240
+          },
+          "is_variable": false,
+          "is_italic": false
+        },
+        {
+          "default": false,
+          "id": "fc9c23a3-8fb2-4224-b63b-12c6c4bd1ce8",
+          "file": "//cdn.fontshare.com/wf/MPIFA4B3XXRNY2MJDGP6GOOOAF6EOCLO/W5E4ZFYPJ3V6JKMBGHB6YMITK6EWS2XA/QOMBWPST76ICDYF6WOBS7SQ7RBT67QW2",
+          "weight": {
+            "label": "Italic",
+            "name": "Italic",
+            "number": 401,
+            "weight": 400,
+            "native_name": null
+          },
+          "properties": {
+            "ascending_leading": 1010,
+            "body_height": null,
+            "cap_height": 716,
+            "descending_leading": -210,
+            "max_char_width": 1811,
+            "x_height": 484,
+            "y_max": 1024,
+            "y_min": -240
+          },
+          "is_variable": false,
+          "is_italic": true
+        }
+      ]
+    }
+  ],
+  "count_total": 100
+}
