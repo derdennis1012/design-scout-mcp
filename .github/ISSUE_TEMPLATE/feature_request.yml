@@ -1,0 +1,11 @@
+name: New source or feature
+description: Suggest a source or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: For a new source, link its official API or MCP and its terms. Sources that forbid automated access cannot be added.
+    validations:
+      required: true

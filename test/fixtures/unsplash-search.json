@@ -1,0 +1,34 @@
+{
+  "total": 133,
+  "total_pages": 7,
+  "results": [
+    {
+      "id": "Dwu85P9SOIk",
+      "description": "Minimal desk with a laptop",
+      "alt_description": "white laptop on a wooden desk",
+      "color": "#262626",
+      "width": 5472,
+      "height": 3648,
+      "likes": 12,
+      "urls": {
+        "raw": "https://images.unsplash.com/photo-1?ixid=abc",
+        "regular": "https://images.unsplash.com/photo-1?ixid=abc&w=1080",
+        "small": "https://images.unsplash.com/photo-1?ixid=abc&w=400"
+      },
+      "links": {
+        "html": "https://unsplash.com/photos/Dwu85P9SOIk",
+        "download_location": "https://api.unsplash.com/photos/Dwu85P9SOIk/download?ixid=abc"
+      },
+      "user": { "name": "Jane Doe", "links": { "html": "https://unsplash.com/@janedoe" } },
+      "tags": [{ "title": "desk" }, { "title": "minimal" }]
+    },
+    {
+      "id": "x2",
+      "description": null,
+      "alt_description": null,
+      "urls": { "regular": "https://images.unsplash.com/photo-2", "small": "https://images.unsplash.com/photo-2s" },
+      "links": { "html": "https://unsplash.com/photos/x2" },
+      "user": { "name": "Max Mustermann", "links": { "html": "https://unsplash.com/@max" } }
+    }
+  ]
+}

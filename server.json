@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.derdennis1012/design-scout-mcp",
+  "title": "Design Scout MCP",
+  "description": "Search design inspiration (screens, websites, components, photos) across several sources with attribution.",
+  "repository": {
+    "url": "https://github.com/derdennis1012/design-scout-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "design-scout-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "UNSPLASH_ACCESS_KEY", "description": "Unsplash API access key (photos).", "isRequired": false, "isSecret": true },
+        { "name": "REFERO_TOKEN", "description": "Refero MCP Bearer token (paid Refero plan).", "isRequired": false, "isSecret": true },
+        { "name": "SITEINSPIRE_TOKEN", "description": "Siteinspire MCP OAuth access token (free account).", "isRequired": false, "isSecret": true },
+        { "name": "ARENA_TOKEN", "description": "Are.na personal access token (search needs Premium).", "isRequired": false, "isSecret": true },
+        { "name": "DRIBBBLE_ACCESS_TOKEN", "description": "Dribbble API v2 token for your own shots.", "isRequired": false, "isSecret": true },
+        { "name": "ONEPAGELOVE_API_KEY", "description": "One Page Love API key. No effect until their API is documented.", "isRequired": false, "isSecret": true },
+        { "name": "DESIGN_SCOUT_ENABLE_LANDBOOK", "description": "Set to 1 to enable the Land-book adapter (category and section pages, robots.txt respected).", "isRequired": false, "isSecret": false }
+      ]
+    }
+  ]
+}

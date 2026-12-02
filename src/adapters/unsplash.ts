@@ -1,0 +1,102 @@
+import { SourceError, type Adapter, type Context, type InspirationItem, type SearchParams } from '../types.js';
+import { obj, str, withUtm } from '../util.js';
+
+const API = 'https://api.unsplash.com';
+
+function authHeaders(ctx: Context): Record<string, string> {
+  return { authorization: `Client-ID ${ctx.config.unsplashAccessKey}`, 'accept-version': 'v1' };
+}
+
+export function mapPhoto(raw: unknown): InspirationItem {
+  const p = obj(raw);
+  const urls = obj(p.urls);
+  const links = obj(p.links);
+  const user = obj(p.user);
+  const userLinks = obj(user.links);
+  const photographer = str(user.name) ?? 'Unknown photographer';
+  const photoPage = str(links.html) ? withUtm(str(links.html) as string) : 'https://unsplash.com/';
+  const profile = str(userLinks.html) ? withUtm(str(userLinks.html) as string) : 'https://unsplash.com/';
+  const tags = Array.isArray(p.tags)
+    ? p.tags.map((t) => str(obj(t).title)).filter((t): t is string => Boolean(t))
+    : [];
+  return {
+    source: 'unsplash',
+    kind: 'images',
+    id: str(p.id),
+    title: str(p.description) ?? str(p.alt_description) ?? 'Untitled photo',
+    url: photoPage,
+    image_url: str(urls.regular),
+    thumbnail_url: str(urls.small),
+    attribution: `Photo by ${photographer} (${profile}) on Unsplash (${withUtm('https://unsplash.com/')})`,
+    tags,
+    extra: {
+      photographer,
+      photographer_url: profile,
+      color: str(p.color),
+      width: p.width,
+      height: p.height,
+      likes: p.likes,
+    },
+  };
+}
+
+async function guard<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (err) {
+    if (err instanceof SourceError && err.status === 403) {
+      throw new SourceError('Unsplash rate limit reached (demo apps allow 50 requests per hour)', 403);
+    }
+    throw err;
+  }
+}
+
+export const unsplash: Adapter = {
+  id: 'unsplash',
+  name: 'Unsplash',
+  kinds: ['images'],
+  access: 'Official API (key)',
+  env: ['UNSPLASH_ACCESS_KEY'],
+  docs: 'https://unsplash.com/documentation',
+  status(ctx) {
+    const base = { id: this.id, name: this.name, kinds: this.kinds, access: this.access, env: this.env, docs: this.docs };
+    return ctx.config.unsplashAccessKey
+      ? { ...base, state: 'active' }
+      : {
+          ...base,
+          state: 'disabled',
+          reason: 'UNSPLASH_ACCESS_KEY is not set.',
+          setup: 'Create a free application at https://unsplash.com/oauth/applications and set its Access Key.',
+        };
+  },
+  async search(params: SearchParams, ctx) {
+    const url = new URL(`${API}/search/photos`);
+    url.searchParams.set('query', params.query);
+    url.searchParams.set('per_page', String(Math.min(params.limit, 30)));
+    if (params.orientation) url.searchParams.set('orientation', params.orientation);
+    if (params.color) url.searchParams.set('color', params.color);
+    const body = await guard(() => ctx.http.getJson<{ results?: unknown[] }>(url.toString(), { headers: authHeaders(ctx) }));
+    return (body.results ?? []).map(mapPhoto);
+  },
+  async getItem(id, ctx) {
+    const photo = await guard(() =>
+      ctx.http.getJson(`${API}/photos/${encodeURIComponent(id)}`, { headers: authHeaders(ctx) }),
+    );
+    return mapPhoto(photo);
+  },
+};
+
+/**
+ * Unsplash API guideline: call the download endpoint when a photo is actually used.
+ * Not cached on purpose, every call counts as one use.
+ */
+export async function trackUnsplashDownload(photoId: string, ctx: Context): Promise<{ tracked: true; photo_id: string }> {
+  if (!ctx.config.unsplashAccessKey) throw new SourceError('UNSPLASH_ACCESS_KEY is not set.');
+  await guard(() =>
+    ctx.http.getJson(`${API}/photos/${encodeURIComponent(photoId)}/download`, {
+      headers: authHeaders(ctx),
+      cache: false,
+    }),
+  );
+  return { tracked: true, photo_id: photoId };
+}

@@ -1,0 +1,18 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the tool call and the `sources` part of the result. Never paste keys or tokens.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and Node.js
+      placeholder: design-scout-mcp 0.1.0, Node 22
+    validations:
+      required: true

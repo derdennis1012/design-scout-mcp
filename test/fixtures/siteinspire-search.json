@@ -1,0 +1,14 @@
+{
+  "websites": [
+    {
+      "id": 1234,
+      "title": "Studio Example",
+      "url": "https://www.siteinspire.com/websites/1234-studio-example",
+      "websiteUrl": "https://studio.example",
+      "description": "Portfolio of a small studio.",
+      "categories": [{ "name": "Portfolio" }, { "name": "Typography" }],
+      "screenshotUrl": "https://cdn.siteinspire.example/1234.jpg"
+    },
+    { "id": 1, "note": "no title or url, must be skipped" }
+  ]
+}

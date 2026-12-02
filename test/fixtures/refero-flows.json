@@ -1,0 +1,15 @@
+{
+  "pagination": { "count": 1, "page": 1, "next_page": null, "total_count": 1, "total_pages": 1 },
+  "records": [
+    {
+      "id": 11201,
+      "platform": "web",
+      "name": "Subscription cancellation and feedback path",
+      "screens_count": 9,
+      "refero_url": "https://refero.design/flows/11201",
+      "description": "Happy path: A signed-in user opens Account > Subscription & Billing.",
+      "steps": ["Account subscription overview", "Subscription detail", "Cancellation confirmation interstitial"],
+      "site": { "id": 868, "domain": "washingtonpost.com", "name": "The Washington Post" }
+    }
+  ]
+}

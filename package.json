@@ -1,0 +1,78 @@
+{
+  "name": "design-scout-mcp",
+  "mcpName": "io.github.derdennis1012/design-scout-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for design inspiration: search screens, websites, components and images across Unsplash, Refero, Siteinspire, Are.na and more, with source and attribution on every result",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "design",
+    "design-inspiration",
+    "ui-design",
+    "web-design",
+    "unsplash",
+    "refero",
+    "siteinspire",
+    "are-na",
+    "component-gallery",
+    "claude",
+    "claude-code",
+    "cursor",
+    "chatgpt",
+    "ai-agent",
+    "llm",
+    "unofficial"
+  ],
+  "license": "MIT",
+  "author": "Dennis Bölling",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/derdennis1012/design-scout-mcp.git"
+  },
+  "homepage": "https://github.com/derdennis1012/design-scout-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/derdennis1012/design-scout-mcp/issues"
+  },
+  "type": "module",
+  "main": "./dist/src/server.js",
+  "types": "./dist/src/server.d.ts",
+  "bin": {
+    "design-scout-mcp": "dist/src/index.js"
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "npm run lint && npm test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "mcp": "node dist/src/index.js",
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "test:live": "npm run build && DESIGN_SCOUT_LIVE=1 node --test dist/test/live/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.13.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.40.0"
+  }
+}

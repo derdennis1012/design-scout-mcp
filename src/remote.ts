@@ -1,0 +1,55 @@
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { SourceError, type RemoteMcp } from './types.js';
+
+/** Connects to a remote streamable-HTTP MCP server with a Bearer token. */
+export function connectRemote(clientVersion: string) {
+  return async function openRemote(url: string, token: string): Promise<RemoteMcp> {
+    const client = new Client({ name: 'design-scout-mcp', version: clientVersion });
+    const transport = new StreamableHTTPClientTransport(new URL(url), {
+      requestInit: { headers: { authorization: `Bearer ${token}` } },
+    });
+    try {
+      await client.connect(transport);
+    } catch (err) {
+      await client.close().catch(() => undefined);
+      throw new SourceError(`could not connect to ${new URL(url).host}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    return {
+      async listTools() {
+        const res = await client.listTools();
+        return res.tools.map((t) => ({
+          name: t.name,
+          inputSchema: t.inputSchema as { properties?: Record<string, unknown>; required?: string[] },
+        }));
+      },
+      async callTool(name, args) {
+        const res = await client.callTool({ name, arguments: args });
+        const content = Array.isArray(res.content) ? res.content : [];
+        const text = content
+          .filter((c): c is { type: 'text'; text: string } => c?.type === 'text' && typeof c.text === 'string')
+          .map((c) => c.text)
+          .join('\n');
+        return { isError: Boolean(res.isError), text };
+      },
+      async close() {
+        await client.close().catch(() => undefined);
+      },
+    };
+  };
+}
+
+/** Runs one tool call on a remote MCP server and returns the parsed JSON text. */
+export async function callRemoteJson(
+  remote: RemoteMcp,
+  tool: string,
+  args: Record<string, unknown>,
+): Promise<unknown> {
+  const res = await remote.callTool(tool, args);
+  if (res.isError) throw new SourceError(`${tool} failed: ${res.text.slice(0, 300)}`);
+  try {
+    return JSON.parse(res.text);
+  } catch {
+    throw new SourceError(`${tool} returned text that is not JSON`);
+  }
+}

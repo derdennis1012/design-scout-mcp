@@ -1,0 +1,17 @@
+{
+  "pagination": { "count": 1, "page": 1, "next_page": null, "total_count": 1, "total_pages": 1 },
+  "records": [
+    {
+      "uuid": "20c61554-3c93-4848-aeb1-e3c1ba62d99d",
+      "platform": "web",
+      "thumbnail_url": "https://images.refero.design/screenshots/a-thumb.png",
+      "page_url": "https://lu.ma/pricing",
+      "refero_url": "https://refero.design/pages/20c61554-3c93-4848-aeb1-e3c1ba62d99d",
+      "site": { "id": 400, "domain": "lu.ma", "name": "Luma", "categories": ["Social Networking"] },
+      "page_types": ["Paywall & Subscription"],
+      "ux_patterns": ["Product Features"],
+      "ui_elements": ["Table", "Button", "Switch & Toggle"],
+      "content": { "description": "The screen presents a pricing page with an annual and monthly toggle." }
+    }
+  ]
+}

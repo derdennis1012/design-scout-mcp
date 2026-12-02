@@ -1,0 +1,14 @@
+{
+  "pagination": { "count": 1, "page": 1, "next_page": null, "total_count": 1, "total_pages": 1 },
+  "records": [
+    {
+      "id": 400,
+      "name": "Luma",
+      "description": "Luma is all you need to host a memorable event.",
+      "domain": "lu.ma",
+      "refero_url": "https://refero.design/websites/400",
+      "categories": ["Social Networking", "Entertainment"],
+      "background_url": "https://images.refero.design/bg.png"
+    }
+  ]
+}
