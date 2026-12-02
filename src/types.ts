@@ -85,6 +85,8 @@ export interface SourceStatus {
   license: string;
   terms: string;
   rate_limits: string;
+  /** Present when the source is experimental: why it may fail. */
+  experimental?: string;
   reason?: string;
   setup?: string;
   docs?: string;
@@ -107,6 +109,8 @@ export interface AdapterMeta {
   license: string;
   /** Limits of the source and how this server stays below them. */
   rateLimits: string;
+  /** Set when the source is known to work only sometimes. States why. Shown in the status and the docs. */
+  experimental?: string;
 }
 
 export interface Adapter extends AdapterMeta {

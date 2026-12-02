@@ -20,7 +20,7 @@ Results always carry the source, the original link and an attribution line. Add 
 | Lazyweb (`lazyweb`) | screens | token | `LAZYWEB_TOKEN` | [docs](https://www.lazyweb.com/agents/agent-access) |
 | Siteinspire (`siteinspire`) | websites | OAuth token | `SITEINSPIRE_TOKEN` | [docs](https://www.siteinspire.com/llms.txt) |
 | One Page Love (`onepagelove`) | websites | not available | `ONEPAGELOVE_API_KEY` | [docs](https://onepagelove.com/api) |
-| Land-book (`landbook`) | websites, screens | no key | `DESIGN_SCOUT_ENABLE_LANDBOOK` | [docs](https://land-book.com/llms.txt) |
+| Land-book (`landbook`) | websites, screens | no key (experimental) | `DESIGN_SCOUT_ENABLE_LANDBOOK` | [docs](https://land-book.com/llms.txt) |
 | Mobbin (`mobbin`) | screens, flows | own MCP server | - | [docs](https://mobbin.com/mcp.md) |
 | The Component Gallery (`component.gallery`) | components | no key | - | [docs](https://component.gallery) |
 | Material Design 3 (`material3`) | components, design-systems | no key | - | [docs](https://m3.material.io) |
@@ -192,6 +192,7 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 ### Land-book (`landbook`)
 
 - **Kinds:** websites, screens
+- **Experimental:** Land-book sits behind a Cloudflare bot challenge that blocks most non-browser clients (HTTP 403). Expect errors; the challenge is reported and never bypassed. Use the website in a browser if this fails.
 - **Access:** no key. HTML category and section pages only (opt-in, robots.txt respected, 1 request per 2 s)
 - **Configuration:** `DESIGN_SCOUT_ENABLE_LANDBOOK` (not secret): Set to 1 to enable the Land-book adapter (category and section pages, robots.txt respected).
 - **License and content:** Designs belong to the respective site owners and studios; title, link and thumbnail only. Opt-in.

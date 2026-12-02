@@ -42,7 +42,7 @@ what to set up.
 | Lazyweb (`lazyweb`) | screens | token | `LAZYWEB_TOKEN` | [docs](https://www.lazyweb.com/agents/agent-access) |
 | Siteinspire (`siteinspire`) | websites | OAuth token | `SITEINSPIRE_TOKEN` | [docs](https://www.siteinspire.com/llms.txt) |
 | One Page Love (`onepagelove`) | websites | not available | `ONEPAGELOVE_API_KEY` | [docs](https://onepagelove.com/api) |
-| Land-book (`landbook`) | websites, screens | no key | `DESIGN_SCOUT_ENABLE_LANDBOOK` | [docs](https://land-book.com/llms.txt) |
+| Land-book (`landbook`) | websites, screens | no key (experimental) | `DESIGN_SCOUT_ENABLE_LANDBOOK` | [docs](https://land-book.com/llms.txt) |
 | Mobbin (`mobbin`) | screens, flows | own MCP server | - | [docs](https://mobbin.com/mcp.md) |
 | The Component Gallery (`component.gallery`) | components | no key | - | [docs](https://component.gallery) |
 | Material Design 3 (`material3`) | components, design-systems | no key | - | [docs](https://m3.material.io) |

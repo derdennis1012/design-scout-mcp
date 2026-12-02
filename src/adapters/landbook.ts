@@ -79,6 +79,7 @@ export const landbook: Adapter = {
   terms: 'https://land-book.com/terms',
   license: 'Designs belong to the respective site owners and studios; title, link and thumbnail only. Opt-in.',
   rateLimits: '1 request per 2 s; bot challenges are reported, never bypassed.',
+  experimental: 'Land-book sits behind a Cloudflare bot challenge that blocks most non-browser clients (HTTP 403). Expect errors; the challenge is reported and never bypassed. Use the website in a browser if this fails.',
   docs: 'https://land-book.com/llms.txt',
   status(ctx) {
     const base = baseStatus(this);

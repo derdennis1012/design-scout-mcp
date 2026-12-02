@@ -113,3 +113,11 @@ test('an empty font or palette search explains what the sources can match', asyn
   const icons = await fanOut({ query: 'zzz', kind: 'icons', limit: 5 }, ctx, undefined, [none('i', 'icons')]);
   assert.equal(icons.hint, undefined);
 });
+
+test('Land-book is marked experimental in its status, other sources are not', () => {
+  const ctx = makeCtx({ DESIGN_SCOUT_ENABLE_LANDBOOK: '1' }, fakeNet({}));
+  const status = listSources(ctx);
+  assert.match(status.find((s) => s.id === 'landbook')?.experimental ?? '', /Cloudflare/);
+  assert.deepEqual(status.filter((s) => s.experimental).map((s) => s.id), ['landbook']);
+  assert.equal(status.find((s) => s.id === 'landbook')?.state, 'active', 'stays opt-in and usable');
+});

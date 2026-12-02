@@ -40,7 +40,7 @@ const link = (url, label) => `[${label}](${url})`;
 const envNames = (a) => (a.envVars.length ? a.envVars.map((v) => `\`${v.name}\``).join(', ') : '');
 
 function sourcesTable() {
-  const rows = ADAPTERS.map((a) => `| ${a.name} (\`${a.id}\`) | ${a.kinds.join(', ')} | ${ACCESS_LABEL[a.access]} | ${envNames(a) || '-'} | ${link(a.docs, 'docs')} |`);
+  const rows = ADAPTERS.map((a) => `| ${a.name} (\`${a.id}\`) | ${a.kinds.join(', ')} | ${ACCESS_LABEL[a.access]}${a.experimental ? ' (experimental)' : ''} | ${envNames(a) || '-'} | ${link(a.docs, 'docs')} |`);
   return ['| Source | Kinds | Access | Configuration | Links |', '| --- | --- | --- | --- | --- |', ...rows].join('\n');
 }
 
@@ -87,6 +87,7 @@ function sourcesDoc() {
     out.push(`### ${a.name} (\`${a.id}\`)`);
     out.push('');
     out.push(`- **Kinds:** ${a.kinds.join(', ')}`);
+    if (a.experimental) out.push(`- **Experimental:** ${a.experimental}`);
     out.push(`- **Access:** ${ACCESS_LABEL[a.access]}. ${a.accessNote}`);
     out.push(`- **Configuration:** ${a.envVars.length ? a.envVars.map((v) => `\`${v.name}\` (${v.secret ? 'secret' : 'not secret'}): ${v.description}`).join('; ') : 'none'}`);
     out.push(`- **License and content:** ${a.license}`);

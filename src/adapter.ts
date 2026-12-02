@@ -13,6 +13,7 @@ export function baseStatus(a: AdapterMeta): Omit<SourceStatus, 'state'> {
     terms: a.terms,
     rate_limits: a.rateLimits,
     docs: a.docs,
+    ...(a.experimental ? { experimental: a.experimental } : {}),
   };
 }
 
