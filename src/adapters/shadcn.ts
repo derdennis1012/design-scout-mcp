@@ -1,7 +1,7 @@
 import { activeStatus } from '../adapter.js';
 import { SourceError, type Adapter, type Context, type InspirationItem } from '../types.js';
 import { ITEM_NAME, REGISTRY_NAME } from '../names.js';
-import { evaluateContentSignals, matchesAll, obj, parseJsonReply, queryTokens, str, strArray, truncate } from '../util.js';
+import { MAX_TITLE, evaluateContentSignals, matchesAll, obj, parseJsonReply, queryTokens, str, strArray, truncate } from '../util.js';
 
 const BASE = 'https://ui.shadcn.com';
 /** Style of the registry items that get_code_component returns. */
@@ -31,7 +31,15 @@ export interface CodeComponentResult {
   files: Array<{ path: string; type?: string; content: string }>;
   install: string;
   origin: string;
+  /** Code from a third-party registry is not verified by anyone here. */
+  trust: 'first-party-registry' | 'unverified-third-party-code';
+  review?: string;
+  /** True when the files were cut to MAX_CODE_CHARS in total. */
+  truncated: boolean;
 }
+
+/** Upper bound for the file contents of one component, in characters. */
+export const MAX_CODE_CHARS = 200_000;
 
 async function getJson<T>(ctx: Context, url: string): Promise<{ body: T; signals: string }> {
   const res = await ctx.http.getText(url, OPTS);
@@ -112,7 +120,7 @@ export function mapForeignItem(entry: RegistryEntry, raw: unknown): InspirationI
     source: 'shadcn',
     kind: 'code-components',
     id: `${entry.name}/${name}`,
-    title: str(c.title) ?? name,
+    title: truncate(str(c.title) ?? name, MAX_TITLE) ?? name,
     url: entry.homepage ?? 'https://ui.shadcn.com/docs/directory',
     attribution: `Item of the third-party registry ${entry.name}${entry.homepage ? ` (${entry.homepage})` : ''}, listed in the official shadcn registry directory. License: see the registry; not verified here.`,
     tags: [entry.name, str(c.type)?.replace('registry:', '')].filter((t): t is string => Boolean(t)),
@@ -192,21 +200,34 @@ export const shadcn: Adapter = {
 export function toResult(source: string, license: string, origin: string, install: string, raw: unknown): CodeComponentResult {
   const c = obj(raw);
   const files = Array.isArray(c.files) ? c.files : [];
+  let budget = MAX_CODE_CHARS;
+  let truncated = false;
+  const kept: CodeComponentResult['files'] = [];
+  for (const f of files) {
+    const path = str(obj(f).path);
+    if (!path) continue;
+    const content = typeof obj(f).content === 'string' ? (obj(f).content as string) : '';
+    if (content.length > budget) truncated = true;
+    kept.push({ path, type: str(obj(f).type), content: content.slice(0, budget) });
+    budget -= Math.min(content.length, budget);
+  }
+  const foreign = source.startsWith('shadcn:');
   return {
     source,
     name: str(c.name) ?? '',
-    title: str(c.title),
+    title: truncate(str(c.title), MAX_TITLE),
     description: truncate(str(c.description), 600),
     type: str(c.type),
     license,
     dependencies: strArray(c.dependencies),
     dev_dependencies: strArray(c.devDependencies),
     registry_dependencies: strArray(c.registryDependencies),
-    files: files
-      .map((f) => ({ path: str(obj(f).path) ?? '', type: str(obj(f).type), content: typeof obj(f).content === 'string' ? (obj(f).content as string) : '' }))
-      .filter((f) => f.path),
+    files: kept,
     install,
     origin,
+    trust: foreign ? 'unverified-third-party-code' : 'first-party-registry',
+    ...(foreign ? { review: 'Code from a third-party registry that nobody here has checked: review before installing. Read every file, the dependencies and the install command first.' } : {}),
+    truncated,
   };
 }
 

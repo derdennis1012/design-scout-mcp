@@ -1,5 +1,5 @@
 import { SourceError, type InspirationItem, type RemoteMcp } from './types.js';
-import { obj, str, strArray, truncate } from './util.js';
+import { MAX_TITLE, obj, str, strArray, truncate } from './util.js';
 
 /**
  * Siteinspire documents the tool names but not their input or output schemas
@@ -115,7 +115,7 @@ export function mapRemoteAnswer(answer: { body?: unknown; text: string }, spec: 
       source: spec.source,
       kind: spec.kind,
       id: r.id === undefined ? undefined : String(r.id),
-      title,
+      title: truncate(title, MAX_TITLE) ?? title,
       url,
       image_url: image,
       thumbnail_url: image,
@@ -129,7 +129,7 @@ export function mapRemoteAnswer(answer: { body?: unknown; text: string }, spec: 
   return linksFromText(answer.text).map((l) => ({
     source: spec.source,
     kind: spec.kind,
-    title: l.title,
+    title: truncate(l.title, MAX_TITLE) ?? l.title,
     url: l.url,
     attribution: spec.attribution,
     tags: [],

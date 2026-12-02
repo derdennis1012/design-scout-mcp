@@ -96,12 +96,18 @@ function cleanDeep(value: unknown): unknown {
   return value;
 }
 
+export const MAX_TITLE = 200;
+const MAX_TAGS = 20;
+const MAX_TAG = 80;
+
 /** Only http(s) URLs pass. Returns undefined for items without a usable page URL. */
 export function sanitizeItem(item: InspirationItem): InspirationItem | undefined {
   const url = cleanUrl(item.url);
   if (!url) return undefined;
   return {
     ...item,
+    title: truncate(item.title, MAX_TITLE) ?? '',
+    tags: item.tags.slice(0, MAX_TAGS).map((t) => truncate(t, MAX_TAG) ?? '').filter(Boolean),
     url,
     image_url: cleanUrl(item.image_url),
     thumbnail_url: cleanUrl(item.thumbnail_url),
@@ -192,4 +198,10 @@ export function ccFlags(license: string | undefined): { nonCommercial: boolean; 
 export function httpUrl(value: unknown): string | undefined {
   const v = str(value);
   return v && /^https?:\/\//i.test(v) ? v : undefined;
+}
+
+/** Returns the value unchanged when its JSON form fits, otherwise a note and the beginning of the JSON text. */
+export function capJson(value: unknown, maxChars: number): unknown {
+  const text = JSON.stringify(value) ?? '';
+  return text.length <= maxChars ? value : { truncated: true, original_chars: text.length, text: text.slice(0, maxChars) };
 }

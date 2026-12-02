@@ -10,7 +10,7 @@ import { componentgallery } from '../src/adapters/componentgallery.js';
 import { loadConfig } from '../src/config.js';
 import type { InspirationItem } from '../src/types.js';
 import { evaluateContentSignals, redactSecrets, sanitizeItem } from '../src/util.js';
-import { fakeNet, fixture, makeCtx, stubAdapter } from './helpers.js';
+import { fakeNet, fakeRemote, fixture, makeCtx, stubAdapter } from './helpers.js';
 
 const noSleep = async () => undefined;
 
@@ -223,4 +223,42 @@ test('ids that go into a URL path must be plain ids, and the Unsplash download c
   assert.equal(net.calls.length, 0, 'nothing was requested');
   await trackUnsplashDownload('abc', ctx, 'https://api.unsplash.com/photos/abc/download?ixid=1');
   assert.equal(net.calls.length, 1);
+});
+
+test('third-party code is marked unverified, capped in total and titles are capped everywhere', async () => {
+  const { getShadcnComponent, mapForeignItem } = await import('../src/adapters/shadcn.js');
+  const { mapRemoteAnswer } = await import('../src/remote-map.js');
+  const { THIRD_PARTY_NOTICE } = await import('../src/registry.js');
+  const { refero } = await import('../src/adapters/refero.js');
+  const open = (host: string) => ({ [`https://${host}/robots.txt`]: { body: 'User-agent: *\nAllow: /\n' } });
+  const big = { name: 'huge', files: [1, 2, 3].map((n) => ({ path: `f${n}.tsx`, content: 'x'.repeat(120_000) })) };
+  const net = fakeNet({
+    ...open('ui.shadcn.com'),
+    ...open('good.example'),
+    'https://ui.shadcn.com/r/registries.json': { body: JSON.stringify([{ name: '@good', url: 'https://good.example/r/{name}.json' }]) },
+    'https://good.example/r/huge.json': { body: JSON.stringify(big) },
+    'https://ui.shadcn.com/r/styles/new-york-v4/huge.json': { body: JSON.stringify(big) },
+  });
+  const ctx = makeCtx({}, net);
+  const foreign = await getShadcnComponent('huge', '@good', ctx);
+  assert.equal(foreign.trust, 'unverified-third-party-code');
+  assert.match(foreign.review ?? '', /review before installing/i);
+  assert.equal(foreign.truncated, true);
+  assert.ok(foreign.files.reduce((n, f) => n + f.content.length, 0) <= 200_000);
+  const own = await getShadcnComponent('huge', undefined, ctx);
+  assert.equal(own.trust, 'first-party-registry');
+  assert.equal(own.review, undefined);
+  assert.equal(own.truncated, true, 'the cap applies to every registry');
+  const longTitle = 'T'.repeat(500);
+  const entry = { name: '@good', url: 'https://good.example/r/{name}.json' };
+  assert.ok(mapForeignItem(entry, { name: 'card', title: longTitle })!.title.length <= 200);
+  const remote = mapRemoteAnswer({ body: [{ title: longTitle, url: 'https://x.example/a' }], text: '' }, { source: 's', kind: 'websites', attribution: 'a' });
+  assert.ok(remote[0]!.title.length <= 200);
+  assert.ok(sanitizeItem({ source: 's', kind: 'websites', title: longTitle, url: 'https://x.example', attribution: 'a', tags: Array(50).fill('t'.repeat(300)) })!.title.length <= 200);
+  assert.ok(sanitizeItem({ source: 's', kind: 'websites', title: 't', url: 'https://x.example', attribution: 'a', tags: Array(50).fill('t'.repeat(300)) })!.tags.length <= 20);
+  assert.match(THIRD_PARTY_NOTICE, /code, dependencies, install commands and error texts/);
+  const screen = { uuid: '20c61554-3c93-4848-aeb1-e3c1ba62d99d', filler: 'y'.repeat(100_000) };
+  const fake = fakeRemote({ refero_get_screen: () => ({ text: JSON.stringify(screen) }) });
+  const item = (await refero.getItem!(screen.uuid, makeCtx({ REFERO_TOKEN: 'refero-token-0123456789' }, fakeNet({}), fake.remote), { type: 'screen' })) as { extra: { detail: unknown } };
+  assert.ok(JSON.stringify(item.extra.detail).length <= 20_500, 'detail is capped');
 });

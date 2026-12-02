@@ -2,7 +2,7 @@ import { baseStatus } from '../adapter.js';
 import { callRemoteJson } from '../remote.js';
 import type { Adapter, InspirationItem, Kind, SearchParams } from '../types.js';
 import { SourceError } from '../types.js';
-import { obj, str, strArray, truncate } from '../util.js';
+import { capJson, obj, str, strArray, truncate } from '../util.js';
 
 export const REFERO_URL = 'https://api.refero.design/mcp';
 const ATTRIBUTION = 'Via Refero (https://refero.design). Screenshots belong to the respective product owners.';
@@ -92,6 +92,9 @@ const TOOL_BY_KIND: Partial<Record<Kind, { tool: string; map: (r: Record<string,
   styles: { tool: 'refero_search_styles', map: mapStyle, needsPlatform: false },
 };
 
+/** Upper bound for the raw detail answer of get_item, in characters of JSON. */
+const MAX_DETAIL_CHARS = 20_000;
+
 export const refero: Adapter = {
   id: 'refero',
   name: 'Refero',
@@ -150,7 +153,7 @@ export const refero: Adapter = {
       const value = type === 'flow' ? Number(id) : id;
       const body = await callRemoteJson(remote, spec.tool, { [spec.arg]: value, response_format: 'json' });
       const mapped = spec.map(obj(body));
-      return { ...mapped, extra: { ...mapped.extra, detail: body } };
+      return { ...mapped, extra: { ...mapped.extra, detail: capJson(body, MAX_DETAIL_CHARS) } };
     } finally {
       await remote.close();
     }
