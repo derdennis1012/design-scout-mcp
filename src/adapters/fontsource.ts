@@ -1,6 +1,7 @@
 import { activeStatus } from '../adapter.js';
 import type { Adapter, InspirationItem, SearchParams } from '../types.js';
 import { SourceError } from '../types.js';
+import { FONT_ID } from '../names.js';
 import { styleQuery } from '../font-styles.js';
 import { matchesAll, obj, parseJsonReply, queryTokens, str, strArray } from '../util.js';
 
@@ -40,7 +41,7 @@ export function mapFont(raw: unknown): InspirationItem | undefined {
   const f = obj(raw);
   const id = str(f.id);
   const family = str(f.family);
-  if (!id || !family) return undefined;
+  if (!id || !family || !FONT_ID.test(id)) return undefined;
   const license = str(f.license) ?? 'unknown';
   const weights = Array.isArray(f.weights) ? f.weights.filter((w): w is number => typeof w === 'number') : [];
   return {

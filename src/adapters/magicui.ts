@@ -1,7 +1,8 @@
 import { activeStatus } from '../adapter.js';
 import { SourceError, type Adapter, type Context, type InspirationItem } from '../types.js';
 import { evaluateContentSignals, matchesAll, obj, parseJsonReply, queryTokens, str, strArray, truncate } from '../util.js';
-import { ITEM_NAME, toResult, type CodeComponentResult } from './shadcn.js';
+import { ITEM_NAME } from '../names.js';
+import { toResult, type CodeComponentResult } from './shadcn.js';
 
 const BASE = 'https://magicui.design';
 const OPTS = { respectRobots: true, minIntervalMs: 500 };
@@ -11,7 +12,7 @@ export function mapMagicItem(raw: unknown): InspirationItem | undefined {
   const name = str(c.name);
   const type = str(c.type);
   // Only components: the registry also lists the base style, helper libs and demo examples.
-  if (!name || type !== 'registry:ui') return undefined;
+  if (!name || type !== 'registry:ui' || !ITEM_NAME.test(name)) return undefined;
   return {
     source: 'magicui',
     kind: 'code-components',

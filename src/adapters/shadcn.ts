@@ -1,5 +1,6 @@
 import { activeStatus } from '../adapter.js';
 import { SourceError, type Adapter, type Context, type InspirationItem } from '../types.js';
+import { ITEM_NAME, REGISTRY_NAME } from '../names.js';
 import { evaluateContentSignals, matchesAll, obj, parseJsonReply, queryTokens, str, strArray, truncate } from '../util.js';
 
 const BASE = 'https://ui.shadcn.com';
@@ -8,7 +9,7 @@ export const SHADCN_STYLE = 'new-york-v4';
 const MIN_INTERVAL_MS = 500;
 const MAX_REGISTRIES_IN_SEARCH = 3;
 const OPTS = { respectRobots: true, minIntervalMs: MIN_INTERVAL_MS };
-export const ITEM_NAME = /^[a-z0-9][a-z0-9._-]{0,99}$/i;
+export { ITEM_NAME };
 
 export interface RegistryEntry {
   name: string;
@@ -48,7 +49,7 @@ export async function loadDirectory(ctx: Context): Promise<RegistryEntry[]> {
       const e = obj(raw);
       const name = str(e.name);
       const url = str(e.url);
-      if (!name || !url || !name.startsWith('@') || !url.startsWith('https://') || !url.includes('{name}')) return undefined;
+      if (!name || !url || !REGISTRY_NAME.test(name) || !url.startsWith('https://') || !url.includes('{name}')) return undefined;
       return { name, homepage: str(e.homepage), url, description: str(e.description) };
     })
     .filter((e): e is RegistryEntry => Boolean(e));
@@ -82,7 +83,7 @@ function installFor(name: string): string {
 export function mapCoreItem(raw: unknown): InspirationItem | undefined {
   const c = obj(raw);
   const name = str(c.name);
-  if (!name) return undefined;
+  if (!name || !ITEM_NAME.test(name)) return undefined;
   const links = obj(obj(obj(c.meta).links));
   const docs = str(obj(links.radix).docs) ?? str(obj(links.base).docs) ?? `${BASE}/docs/components/${name}`;
   return {
@@ -106,7 +107,7 @@ export function mapCoreItem(raw: unknown): InspirationItem | undefined {
 export function mapForeignItem(entry: RegistryEntry, raw: unknown): InspirationItem | undefined {
   const c = obj(raw);
   const name = str(c.name);
-  if (!name) return undefined;
+  if (!name || !ITEM_NAME.test(name)) return undefined;
   return {
     source: 'shadcn',
     kind: 'code-components',

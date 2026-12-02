@@ -1,5 +1,6 @@
 import { activeStatus } from '../adapter.js';
 import { SourceError, type Adapter, type InspirationItem } from '../types.js';
+import { ITEM_NAME } from '../names.js';
 import { evaluateContentSignals, matchesAll, obj, parseJsonReply, queryTokens, str, strArray, truncate } from '../util.js';
 
 const API = 'https://ui.aceternity.com/api/components';
@@ -13,8 +14,9 @@ function categoriesOf(map: Record<string, unknown>, name: string): string[] {
 export function mapAceternity(raw: unknown, group: string, categoryMap: Record<string, unknown>): InspirationItem | undefined {
   const c = obj(raw);
   const name = str(c.name);
-  if (!name) return undefined;
-  const install = str(c.installCommand) ?? `npx shadcn@latest add @aceternity/${name}`;
+  if (!name || !ITEM_NAME.test(name)) return undefined;
+  // The install command is built here; an installCommand in the index is never passed on.
+  const install = `npx shadcn@latest add @aceternity/${name}`;
   return {
     source: 'aceternity',
     kind: 'code-components',

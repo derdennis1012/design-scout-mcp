@@ -1,6 +1,7 @@
 import { activeStatus } from '../adapter.js';
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
+import { FONT_ID } from '../names.js';
 import { evaluateContentSignals, obj, parseJsonReply, str, strArray } from '../util.js';
 import { pickFonts } from './fontsource.js';
 
@@ -16,6 +17,7 @@ export function mapFamily(raw: unknown): InspirationItem | undefined {
   const weights = Object.keys(obj(f.fonts)).filter((k) => /^\d+$/.test(k)).map(Number);
   const italic = Object.keys(obj(f.fonts)).some((k) => k.endsWith('i'));
   const category = str(f.category);
+  const slug = family.toLowerCase().replace(/\s+/g, '-');
   return {
     source: 'googlefonts',
     kind: 'fonts',
@@ -33,7 +35,7 @@ export function mapFamily(raw: unknown): InspirationItem | undefined {
       axes: Array.isArray(f.axes) ? f.axes.map((a) => str(obj(a).tag)).filter(Boolean) : [],
       date_added: str(f.dateAdded),
       popularity: typeof f.popularity === 'number' ? f.popularity : undefined,
-      npm_alternative: `@fontsource/${family.toLowerCase().replace(/\s+/g, '-')}`,
+      npm_alternative: FONT_ID.test(slug) ? `@fontsource/${slug}` : undefined,
     },
   };
 }
