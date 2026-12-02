@@ -1,0 +1,367 @@
+{
+  "tool": "list_sources",
+  "arguments": {},
+  "isError": false,
+  "ms": 1,
+  "result": {
+    "sources": [
+      {
+        "id": "unsplash",
+        "name": "Unsplash",
+        "kinds": [
+          "images"
+        ],
+        "access": "key",
+        "env": [
+          "UNSPLASH_ACCESS_KEY"
+        ],
+        "state": "disabled",
+        "reason": "UNSPLASH_ACCESS_KEY is not set.",
+        "setup": "Create a free application at https://unsplash.com/oauth/applications and set its Access Key."
+      },
+      {
+        "id": "pexels",
+        "name": "Pexels",
+        "kinds": [
+          "images"
+        ],
+        "access": "key",
+        "env": [
+          "PEXELS_API_KEY"
+        ],
+        "state": "disabled",
+        "reason": "PEXELS_API_KEY is not set.",
+        "setup": "Request a free API key at https://www.pexels.com/api/ and set PEXELS_API_KEY."
+      },
+      {
+        "id": "pixabay",
+        "name": "Pixabay",
+        "kinds": [
+          "images"
+        ],
+        "access": "key",
+        "env": [
+          "PIXABAY_API_KEY"
+        ],
+        "state": "disabled",
+        "reason": "PIXABAY_API_KEY is not set.",
+        "setup": "Create a free account, then copy your key from https://pixabay.com/api/docs/ and set PIXABAY_API_KEY."
+      },
+      {
+        "id": "openverse",
+        "name": "Openverse",
+        "kinds": [
+          "images"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "wikimedia",
+        "name": "Wikimedia Commons",
+        "kinds": [
+          "images"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "arena",
+        "name": "Are.na",
+        "kinds": [
+          "images"
+        ],
+        "access": "token",
+        "env": [
+          "ARENA_TOKEN"
+        ],
+        "state": "disabled",
+        "reason": "ARENA_TOKEN is not set. The Are.na search endpoint requires authentication and a Premium subscription. Reading a known channel (tool arena_channel_contents) works without a token.",
+        "setup": "Create a personal access token at https://www.are.na/settings/personal-access-tokens and set ARENA_TOKEN."
+      },
+      {
+        "id": "dribbble",
+        "name": "Dribbble",
+        "kinds": [
+          "images"
+        ],
+        "access": "link-only",
+        "env": [
+          "DRIBBBLE_ACCESS_TOKEN"
+        ],
+        "state": "link-only",
+        "reason": "Not part of search_inspiration. Use dribbble_search_link to open a search in the browser. dribbble_my_shots needs DRIBBBLE_ACCESS_TOKEN."
+      },
+      {
+        "id": "refero",
+        "name": "Refero",
+        "kinds": [
+          "screens",
+          "flows",
+          "websites",
+          "styles"
+        ],
+        "access": "token",
+        "env": [
+          "REFERO_TOKEN"
+        ],
+        "state": "disabled",
+        "reason": "REFERO_TOKEN is not set. Refero MCP needs a paid Refero plan (Pro, Team or Lifetime).",
+        "setup": "Create a token at https://refero.design/mcp and set REFERO_TOKEN."
+      },
+      {
+        "id": "lazyweb",
+        "name": "Lazyweb",
+        "kinds": [
+          "screens"
+        ],
+        "access": "token",
+        "env": [
+          "LAZYWEB_TOKEN"
+        ],
+        "state": "disabled",
+        "reason": "LAZYWEB_TOKEN is not set.",
+        "setup": "Get a token from your Lazyweb account (see https://www.lazyweb.com/agents/agent-access) and set LAZYWEB_TOKEN."
+      },
+      {
+        "id": "siteinspire",
+        "name": "Siteinspire",
+        "kinds": [
+          "websites"
+        ],
+        "access": "oauth",
+        "env": [
+          "SITEINSPIRE_TOKEN"
+        ],
+        "state": "disabled",
+        "reason": "SITEINSPIRE_TOKEN is not set. Siteinspire MCP requires signing in with a free Siteinspire account (OAuth). The /api/ REST endpoints are disallowed in robots.txt for crawlers and are not used.",
+        "setup": "Set SITEINSPIRE_TOKEN to an OAuth access token of your free account, or add https://www.siteinspire.com/api/mcp to your MCP client directly and let it handle the sign-in."
+      },
+      {
+        "id": "onepagelove",
+        "name": "One Page Love",
+        "kinds": [
+          "websites"
+        ],
+        "access": "unavailable",
+        "env": [
+          "ONEPAGELOVE_API_KEY"
+        ],
+        "state": "unavailable",
+        "reason": "API in beta, key required. The public documentation is not available yet, so this source is not searched.",
+        "setup": "Sign up for the beta notification at https://onepagelove.com/api. This adapter will be implemented from the published docs."
+      },
+      {
+        "id": "landbook",
+        "name": "Land-book",
+        "kinds": [
+          "websites",
+          "screens"
+        ],
+        "access": "keyless",
+        "env": [
+          "DESIGN_SCOUT_ENABLE_LANDBOOK"
+        ],
+        "experimental": "Land-book sits behind a Cloudflare bot challenge that blocks most non-browser clients (HTTP 403). Expect errors; the challenge is reported and never bypassed. Use the website in a browser if this fails.",
+        "state": "active",
+        "reason": "Only category and section pages are read: the query must contain a section or category keyword such as \"hero\", \"pricing\" or \"landing page\", otherwise nothing is requested. Land-book serves a bot challenge to many non-browser clients; in that case the source reports an error and is not bypassed."
+      },
+      {
+        "id": "mobbin",
+        "name": "Mobbin",
+        "kinds": [
+          "screens",
+          "flows"
+        ],
+        "access": "external",
+        "env": [],
+        "state": "external",
+        "reason": "Mobbin provides an official MCP server, so it is not rebuilt here.",
+        "setup": "Claude Code: claude mcp add --transport http mobbin https://api.mobbin.com/mcp . Other clients: add the URL https://api.mobbin.com/mcp as a remote MCP server and sign in with your Mobbin account. Tools: search_screens, search_flows, search_sections."
+      },
+      {
+        "id": "component.gallery",
+        "name": "The Component Gallery",
+        "kinds": [
+          "components"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active",
+        "reason": "Reference source: returns title, link and short metadata of design system examples, never their content."
+      },
+      {
+        "id": "material3",
+        "name": "Material Design 3",
+        "kinds": [
+          "components",
+          "design-systems"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active",
+        "reason": "Reference source: returns links to the official guideline pages, no page content."
+      },
+      {
+        "id": "design-system-docs",
+        "name": "Design system docs (llms.txt)",
+        "kinds": [
+          "design-systems"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "adele",
+        "name": "UXPin Adele directory",
+        "kinds": [
+          "design-systems"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "figma",
+        "name": "Figma (your team library)",
+        "kinds": [
+          "components",
+          "styles"
+        ],
+        "access": "token",
+        "env": [
+          "FIGMA_TOKEN",
+          "FIGMA_TEAM_ID"
+        ],
+        "state": "disabled",
+        "reason": "FIGMA_TOKEN is not set.",
+        "setup": "Create a personal access token in your Figma account settings and set FIGMA_TOKEN (and FIGMA_TEAM_ID for team search)."
+      },
+      {
+        "id": "shadcn",
+        "name": "shadcn/ui and registries",
+        "kinds": [
+          "code-components"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "magicui",
+        "name": "Magic UI",
+        "kinds": [
+          "code-components"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "aceternity",
+        "name": "Aceternity UI",
+        "kinds": [
+          "code-components"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "21st",
+        "name": "21st.dev",
+        "kinds": [
+          "code-components",
+          "icons"
+        ],
+        "access": "key",
+        "env": [
+          "TWENTYFIRST_API_KEY"
+        ],
+        "state": "disabled",
+        "reason": "TWENTYFIRST_API_KEY is not set.",
+        "setup": "Create an API key at https://21st.dev/mcp and set TWENTYFIRST_API_KEY."
+      },
+      {
+        "id": "iconify",
+        "name": "Iconify",
+        "kinds": [
+          "icons"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "fontsource",
+        "name": "Fontsource",
+        "kinds": [
+          "fonts"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "googlefonts",
+        "name": "Google Fonts",
+        "kinds": [
+          "fonts"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active",
+        "reason": "Uses an undocumented endpoint. A failure here is reported per source; Fontsource covers the same fonts."
+      },
+      {
+        "id": "fontshare",
+        "name": "Fontshare",
+        "kinds": [
+          "fonts"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active"
+      },
+      {
+        "id": "lospec",
+        "name": "Lospec Palette List",
+        "kinds": [
+          "palettes"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active",
+        "reason": "Get-by-name only: the query has to be the name of a palette."
+      },
+      {
+        "id": "local-palettes",
+        "name": "Local palette generator",
+        "kinds": [
+          "palettes"
+        ],
+        "access": "keyless",
+        "env": [],
+        "state": "active",
+        "reason": "Needs a hex color in the query, for example \"#3366ff\"."
+      },
+      {
+        "id": "colormind",
+        "name": "Colormind",
+        "kinds": [
+          "palettes"
+        ],
+        "access": "keyless",
+        "env": [
+          "DESIGN_SCOUT_ENABLE_COLORMIND"
+        ],
+        "state": "disabled",
+        "reason": "Opt-in. Colormind is only for non-commercial use.",
+        "setup": "Set DESIGN_SCOUT_ENABLE_COLORMIND=1 to enable."
+      }
+    ]
+  }
+}

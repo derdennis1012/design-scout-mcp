@@ -1,0 +1,83 @@
+{
+  "tool": "generate_palette",
+  "arguments": {
+    "color": "#3d5afe",
+    "scheme": "analogous",
+    "contrast_with": "#ffffff"
+  },
+  "isError": false,
+  "ms": 1,
+  "result": {
+    "base": "#3d5afe",
+    "schemes": {
+      "analogous": [
+        {
+          "hex": "#3dbafe",
+          "contrast_on_white": {
+            "ratio": 2.18,
+            "aa_normal": false,
+            "aa_large": false,
+            "aaa_normal": false,
+            "aaa_large": false
+          },
+          "contrast_on_black": {
+            "ratio": 9.65,
+            "aa_normal": true,
+            "aa_large": true,
+            "aaa_normal": true,
+            "aaa_large": true
+          },
+          "best_text_color": "#000000"
+        },
+        {
+          "hex": "#3d5afe",
+          "contrast_on_white": {
+            "ratio": 5.13,
+            "aa_normal": true,
+            "aa_large": true,
+            "aaa_normal": false,
+            "aaa_large": true
+          },
+          "contrast_on_black": {
+            "ratio": 4.09,
+            "aa_normal": false,
+            "aa_large": true,
+            "aaa_normal": false,
+            "aaa_large": false
+          },
+          "best_text_color": "#ffffff"
+        },
+        {
+          "hex": "#813dfe",
+          "contrast_on_white": {
+            "ratio": 5.21,
+            "aa_normal": true,
+            "aa_large": true,
+            "aaa_normal": false,
+            "aaa_large": true
+          },
+          "contrast_on_black": {
+            "ratio": 4.03,
+            "aa_normal": false,
+            "aa_large": true,
+            "aaa_normal": false,
+            "aaa_large": false
+          },
+          "best_text_color": "#ffffff"
+        }
+      ]
+    },
+    "contrast": {
+      "between": [
+        "#3d5afe",
+        "#ffffff"
+      ],
+      "ratio": 5.13,
+      "aa_normal": true,
+      "aa_large": true,
+      "aaa_normal": false,
+      "aaa_large": true
+    },
+    "note": "Computed locally. WCAG thresholds: 4.5 (AA text), 3 (AA large text), 7 (AAA text)."
+  }
+}
