@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project aims to follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reaches 1.0.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-02
 
 ### Added
 
@@ -45,9 +45,7 @@ All notable changes to this project are documented here. The format follows
   the source and the reason.
 - Remix Icon (`ri`) is no longer flagged as a brand logo set.
 
-## [0.2.0] - 2026-12-02
-
-### Added
+### Added (sources and tools)
 
 - New kinds: `icons`, `fonts`, `palettes`, `code-components`, `design-systems`. `search_inspiration` with `kind: "any"` still
   covers the original six kinds; the new kinds are requested explicitly.
@@ -68,7 +66,7 @@ All notable changes to this project are documented here. The format follows
 - Tests for every adapter with recorded fixtures, error cases (401, 403, 429, timeout, broken JSON, empty), palette math
   against WCAG reference values and the Adele snapshot.
 
-### Changed
+### Changed (architecture)
 
 - `SourceStatus` has `access` as a type (`keyless`, `key`, `token`, `oauth`, `link-only`, `external`, `unavailable`) and
   the former description as `access_note`, plus `license`, `terms` and `rate_limits`.
