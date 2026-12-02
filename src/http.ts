@@ -78,16 +78,11 @@ export function createHttp(options: HttpOptions): HttpClient {
   async function throttle(host: string, minIntervalMs: number | undefined): Promise<void> {
     if (!minIntervalMs) return;
     const last = lastRequest.get(host);
-    if (last !== undefined) {
-      const wait = last + minIntervalMs - now();
-      if (wait > 0) {
-        // Reserve the slot first so parallel calls queue up instead of racing.
-        lastRequest.set(host, last + minIntervalMs);
-        await sleep(wait);
-        return;
-      }
-    }
-    lastRequest.set(host, now());
+    // Reserve the slot first so parallel calls queue up instead of racing.
+    const slot = last === undefined ? now() : Math.max(now(), last + minIntervalMs);
+    lastRequest.set(host, slot);
+    // A timer can fire a few ms early (Node schedules it from a cached loop time), so check the clock again.
+    for (let tries = 0, wait = slot - now(); wait > 0 && tries < 3; tries++, wait = slot - now()) await sleep(wait);
   }
 
   /** One request, redirects are returned as they are. */

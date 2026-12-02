@@ -55,3 +55,25 @@ test('HTTP errors become source errors with the status', async () => {
   const net = fakeNet({ 'https://a.test/x': { status: 401, body: 'nope' } });
   await assert.rejects(createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl }).getJson('https://a.test/x'), /HTTP 401/);
 });
+
+test('throttle keeps the full interval when a timer fires early', async () => {
+  // Node timers run off a cached loop time and can fire a few ms early after busy work.
+  let t = 1000;
+  const starts: number[] = [];
+  const fetchImpl = (async () => {
+    starts.push(t);
+    return new Response('x');
+  }) as typeof fetch;
+  const http = createHttp({
+    userAgent: 'ua',
+    fetchImpl,
+    now: () => t,
+    sleep: async (ms) => {
+      t += ms > 100 ? ms - 40 : ms;
+    },
+  });
+  for (const n of [1, 2, 3]) await http.getText(`https://a.test/${n}`, { minIntervalMs: 1500, cache: false });
+  const gaps = starts.slice(1).map((s, i) => s - (starts[i] as number));
+  assert.equal(gaps.length, 2);
+  assert.ok(gaps.every((g) => g >= 1500), `gaps were ${gaps.join(', ')} ms`);
+});
