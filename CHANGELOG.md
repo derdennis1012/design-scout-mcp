@@ -11,7 +11,8 @@ All notable changes to this project are documented here. The format follows
 - `npm run test:e2e`: drives the built server over stdio like an agent (every tool, edge cases, missing and fake keys, parallel
   calls) and installs the packed tarball into a temporary directory to start the binary. `DESIGN_SCOUT_LIVE=1` adds about
   120 requests against the real sources, measures throttle gaps and checks a sample of result URLs.
-- `list_sources` accepts `compact: true` (about a third of the size: no license, terms, rate limit and docs text).
+- `list_sources` is short by default (about a third of the size). `detailed: true` adds license, terms, rate limits, docs and
+  access notes; `source: "<id>"` returns one source with all details.
 - Empty font and palette searches carry a `hint` that says what those sources can match.
 
 ### Changed

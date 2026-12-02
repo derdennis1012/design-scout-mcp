@@ -171,14 +171,14 @@ test('over-long queries and identifiers are rejected before any request is made'
   assert.equal(ok.isError ?? false, false, '200 characters are still fine');
 });
 
-test('tool answers are compact JSON and list_sources has a short form', async () => {
+test('tool answers are compact JSON; list_sources is short by default and detailed on request', async () => {
   const { client } = await connect({}, {});
-  const full = (await client.callTool({ name: 'list_sources', arguments: {} })).content as Array<{ text: string }>;
-  const short = (await client.callTool({ name: 'list_sources', arguments: { compact: true } })).content as Array<{ text: string }>;
-  const fullText = full[0]!.text;
-  const shortText = short[0]!.text;
+  const text = async (args: Record<string, unknown>) => ((await client.callTool({ name: 'list_sources', arguments: args })).content as Array<{ text: string }>)[0]!.text;
+  const shortText = await text({});
+  const fullText = await text({ detailed: true });
   assert.ok(!fullText.includes('\n'), 'no pretty-print whitespace');
-  assert.ok(shortText.length < fullText.length / 2, `short list is ${shortText.length} characters`);
+  assert.ok(shortText.length < fullText.length / 2, `default list is ${shortText.length} characters, detailed ${fullText.length}`);
+  assert.ok(shortText.length < 10_000);
   const rows = JSON.parse(shortText).sources as Array<Record<string, unknown>>;
   assert.equal(rows.length, ADAPTERS.length);
   for (const row of rows) {
@@ -186,4 +186,10 @@ test('tool answers are compact JSON and list_sources has a short form', async ()
     assert.ok(row.id && row.state && Array.isArray(row.kinds));
   }
   assert.ok(rows.some((r) => r.state === 'disabled' && r.reason && r.setup), 'disabled sources keep reason and setup');
+  const one = JSON.parse(await text({ source: 'iconify' })).sources as Array<Record<string, unknown>>;
+  assert.equal(one.length, 1);
+  assert.ok(one[0]!.license && one[0]!.rate_limits && one[0]!.terms, 'a single source comes with all details');
+  const unknown = await client.callTool({ name: 'list_sources', arguments: { source: 'nope' } });
+  assert.equal(unknown.isError, true);
+  assert.match((unknown.content as Array<{ text: string }>)[0]!.text, /unknown source id.*iconify/);
 });

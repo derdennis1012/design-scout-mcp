@@ -43,10 +43,12 @@ async function offline() {
   const ls = await call('list_sources', {});
   const sources = ls.data?.sources ?? [];
   R.check('list_sources lists at least 29 sources', sources.length >= 29, `got ${sources.length}`);
-  R.note(`list_sources full: ${ls.chars} chars (~${tokens(ls.chars)} tokens)`);
+  R.check('list_sources default stays far below the warning size', ls.chars < OUTPUT_WARN_CHARS / 2, `${ls.chars} chars`);
   R.check('list_sources has no pretty-print whitespace', !ls.text.includes('\n'));
-  const lsShort = await call('list_sources', { compact: true });
-  R.check('list_sources compact stays far below the warning size', lsShort.chars < OUTPUT_WARN_CHARS / 2, `${lsShort.chars} chars`);
+  const lsFull = await call('list_sources', { detailed: true });
+  R.note(`list_sources detailed: ${lsFull.chars} chars (~${tokens(lsFull.chars)} tokens)`);
+  const lsOne = await call('list_sources', { source: 'iconify' });
+  R.check('list_sources source=iconify returns one detailed entry', lsOne.data?.sources?.length === 1 && lsOne.data.sources[0].license, lsOne.text.slice(0, 120));
   for (const src of sources.filter((x) => x.state === 'disabled')) {
     R.check(`disabled source ${src.id} explains how to enable it`, Boolean(src.reason && (src.setup || src.env?.length)), JSON.stringify(src.reason));
   }

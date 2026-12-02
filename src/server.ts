@@ -16,7 +16,7 @@ import type { Context, InspirationItem, SearchKind, SearchParams } from './types
 
 const MAX_LIMIT = 30;
 const MAX_QUERY = 200;
-/** Fields of list_sources that compact=true leaves out. */
+/** Fields of list_sources that only the detailed form contains. */
 const LONG_FIELDS = ['license', 'terms', 'rate_limits', 'docs', 'access_note'];
 
 const limit = z.number().int().min(1).max(MAX_LIMIT).default(10).describe('Maximum number of results (1-30).');
@@ -50,16 +50,23 @@ export function createServer(ctx: Context): McpServer {
     {
       title: 'List inspiration sources',
       description:
-        'Shows every design inspiration source with its status (active, disabled, unavailable, link-only, external), what it provides, which environment variable configures it and how to set it up. Call this first if a search returns nothing. The full list is about 6000 tokens: pass compact=true to leave out license, terms, rate limits and docs.',
-      inputSchema: { compact: z.boolean().default(false).describe('Short form: id, name, state, kinds, access, env, reason and setup only.') },
+        'Shows every design inspiration source with its status (active, disabled, unavailable, link-only, external), what it provides, which environment variable configures it and how to set it up. Call this first if a search returns nothing. The default list is short (id, name, state, kinds, access, env, reason, setup). Pass detailed=true to add license, terms, rate limits, docs and access notes of every source (about 6000 tokens), or source="<id>" for the full entry of one source.',
+      inputSchema: {
+        detailed: z.boolean().default(false).describe('Add license, terms, rate limits, docs and access notes to every source.'),
+        source: z.string().max(60).optional().describe('Source id: returns only this source, with all details.'),
+      },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    async (args) =>
-      json({
-        sources: listSources(ctx).map((src) =>
-          args.compact ? Object.fromEntries(Object.entries(src).filter(([key]) => !LONG_FIELDS.includes(key))) : src,
-        ),
-      }),
+    async (args) => {
+      const all = listSources(ctx);
+      if (args.source) {
+        const one = all.find((src) => src.id === args.source);
+        return one ? json({ sources: [one] }) : failure(new Error(`unknown source id "${args.source}". Known ids: ${all.map((src) => src.id).join(', ')}`));
+      }
+      return json({
+        sources: all.map((src) => (args.detailed ? src : Object.fromEntries(Object.entries(src).filter(([key]) => !LONG_FIELDS.includes(key))))),
+      });
+    },
   );
 
   server.registerTool(

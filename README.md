@@ -106,7 +106,7 @@ Notes on individual sources:
 
 | Tool | What it does |
 |---|---|
-| `list_sources` | Status of every source: access type, license notes, terms, rate limits, required variables, setup hints |
+| `list_sources` | Status of every source: state, kinds, access type, required variables, setup hints. `detailed: true` adds license notes, terms, rate limits and docs; `source: "<id>"` returns one source with all details |
 | `search_inspiration` | Parallel search over all active sources. `query`, `kind`, `sources`, `limit`, `platform`. `kind: "any"` covers screens, flows, websites, components, images and styles; ask for `icons`, `fonts`, `palettes`, `code-components` or `design-systems` explicitly |
 | `search_images` | Photos and images: Openverse, Wikimedia Commons, Unsplash, Pexels, Pixabay, Are.na. Filters `orientation`, `color`, `commercial` |
 | `search_icons` | Icons from 200+ open-source sets through Iconify. Filter `prefixes` (for example `["lucide"]`) |
