@@ -27,6 +27,7 @@ import { siteinspire } from './adapters/siteinspire.js';
 import { twentyfirst } from './adapters/twentyfirst.js';
 import { unsplash } from './adapters/unsplash.js';
 import { wikimedia } from './adapters/wikimedia.js';
+import { findHexInText } from './palette.js';
 import { redactSecrets, sanitizeItem } from './util.js';
 import { ANY_KINDS, type Adapter, type Context, type InspirationItem, type SearchKind, type SearchParams, type SourceStatus } from './types.js';
 
@@ -89,6 +90,18 @@ export interface SearchResult {
   results: InspirationItem[];
   sources: Record<string, SourceReport>;
   skipped: Array<{ id: string; state: string; reason?: string }>;
+  /** Only set when nothing was found and the sources match in a way the agent may not expect. */
+  hint?: string;
+}
+
+function emptyHint(params: SearchParams): string | undefined {
+  if (params.kind === 'fonts') {
+    return 'Font search matches family names and categories only, not style words such as "geometric" or "friendly". Search a family name (for example "poppins" or "montserrat") or browse with the category option.';
+  }
+  if (params.kind === 'palettes' && !findHexInText(params.query)) {
+    return 'Lospec finds a palette only by its exact name (for example "pico-8"). For colors, put a hex value such as #3366ff in the query or use generate_palette.';
+  }
+  return undefined;
 }
 
 /** Fans out to all matching active adapters in parallel. A failing source never fails the call. */
@@ -159,5 +172,6 @@ export async function fanOut(
     if (!added) break;
   }
 
-  return { notice: THIRD_PARTY_NOTICE, query: params.query, kind: params.kind, results, sources, skipped };
+  const hint = results.length || Object.values(sources).some((s) => !s.ok) ? undefined : emptyHint(params);
+  return { notice: THIRD_PARTY_NOTICE, query: params.query, kind: params.kind, results, sources, skipped, ...(hint ? { hint } : {}) };
 }

@@ -98,3 +98,18 @@ test('list_sources covers every planned source with an honest state', () => {
     colormind: 'disabled',
   });
 });
+
+test('an empty font or palette search explains what the sources can match', async () => {
+  const none = (id: string, kind: InspirationItem['kind']) => adapter(id, { kinds: [kind], async search() { return []; } });
+  const ctx = makeCtx({}, fakeNet({}));
+  const fonts = await fanOut({ query: 'geometric sans', kind: 'fonts', limit: 5 }, ctx, undefined, [none('f', 'fonts')]);
+  assert.match(fonts.hint ?? '', /family name/);
+  const palettes = await fanOut({ query: 'sunset warm', kind: 'palettes', limit: 5 }, ctx, undefined, [none('p', 'palettes')]);
+  assert.match(palettes.hint ?? '', /hex/);
+  const hexSeed = await fanOut({ query: '#3366ff', kind: 'palettes', limit: 5 }, ctx, undefined, [none('p', 'palettes')]);
+  assert.equal(hexSeed.hint, undefined);
+  const found = await fanOut({ query: 'inter', kind: 'fonts', limit: 5 }, ctx, undefined, [adapter('f', { kinds: ['fonts'], async search() { return [item('f', 1, 'fonts')]; } })]);
+  assert.equal(found.hint, undefined, 'no hint when there are results');
+  const icons = await fanOut({ query: 'zzz', kind: 'icons', limit: 5 }, ctx, undefined, [none('i', 'icons')]);
+  assert.equal(icons.hint, undefined);
+});
