@@ -58,3 +58,22 @@ test('percent escapes and missing leading slash are normalized', () => {
   assert.equal(isAllowed(rules, '/%7Euser/x'), false);
   assert.equal(isAllowed(rules, 'a%2fb'), false);
 });
+
+test('a pattern with many wildcards is matched in linear time', () => {
+  const rules = parseRobots(`User-agent: *\nDisallow: ${'*a'.repeat(30)}b$\nAllow: /ok\n`);
+  const path = '/' + 'a'.repeat(1000);
+  const started = performance.now();
+  assert.equal(isAllowed(rules, path), true);
+  assert.ok(performance.now() - started < 50, 'no catastrophic backtracking');
+});
+
+test('wildcard and end anchor still follow RFC 9309', () => {
+  const rules = parseRobots('User-agent: *\nDisallow: /*.json$\nDisallow: /private*/x\nDisallow: /a*b*c\n');
+  assert.equal(isAllowed(rules, '/data.json'), false);
+  assert.equal(isAllowed(rules, '/data.json?x=1'), true);
+  assert.equal(isAllowed(rules, '/data.jsonx'), true);
+  assert.equal(isAllowed(rules, '/private-area/x'), false);
+  assert.equal(isAllowed(rules, '/private-area/y'), true);
+  assert.equal(isAllowed(rules, '/a-1-b-2-c-3'), false);
+  assert.equal(isAllowed(rules, '/a-1-c-2-b'), true);
+});

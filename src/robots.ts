@@ -66,11 +66,25 @@ export function normalizePath(path: string, isPattern = false): string {
   return isPattern || fixed.startsWith('/') ? fixed : `/${fixed}`;
 }
 
-function patternToRegExp(pattern: string): RegExp {
+/**
+ * Matches a robots.txt pattern ("*" is any run of characters, a trailing "$" anchors the end) without a
+ * regular expression, so a hostile pattern such as "*a*a*a*a*b" cannot make the match take exponential time.
+ */
+export function matchesPattern(pattern: string, path: string): boolean {
   const anchored = pattern.endsWith('$');
-  const body = anchored ? pattern.slice(0, -1) : pattern;
-  const escaped = body.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
-  return new RegExp('^' + escaped + (anchored ? '$' : ''));
+  const parts = (anchored ? pattern.slice(0, -1) : pattern).split('*');
+  const first = parts[0] as string;
+  if (parts.length === 1) return anchored ? path === first : path.startsWith(first);
+  if (!path.startsWith(first)) return false;
+  let pos = first.length;
+  for (const part of parts.slice(1, -1)) {
+    const at = path.indexOf(part, pos);
+    if (at < 0) return false;
+    pos = at + part.length;
+  }
+  const last = parts[parts.length - 1] as string;
+  if (anchored) return path.length - last.length >= pos && path.endsWith(last);
+  return path.indexOf(last, pos) >= 0;
 }
 
 /** `pathAndQuery` is the URL path plus query string, for example "/design/landing-page". */
@@ -79,7 +93,7 @@ export function isAllowed(rules: RobotsRules, rawPathAndQuery: string): boolean 
   let best: { allow: boolean; length: number } | undefined;
   for (const rule of rules.rules) {
     if (!rule.pattern) continue;
-    if (!patternToRegExp(normalizePath(rule.pattern, true)).test(pathAndQuery)) continue;
+    if (!matchesPattern(normalizePath(rule.pattern, true), pathAndQuery)) continue;
     const length = rule.pattern.length;
     if (!best || length > best.length || (length === best.length && rule.allow)) {
       best = { allow: rule.allow, length };
