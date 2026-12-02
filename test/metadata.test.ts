@@ -58,3 +58,26 @@ test('docs/SOURCES.md mentions every registered source and every excluded one', 
   for (const a of ADAPTERS) assert.ok(doc.includes(`\`${a.id}\``), `${a.id} is missing in docs/SOURCES.md (run npm run docs:sources)`);
   for (const e of EXCLUDED_SOURCES) assert.ok(doc.includes(e.name), e.name);
 });
+
+test('workflows pin every action to a commit, the publish job is locked down', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  const files = readdirSync(dir).filter((f) => f.endsWith('.yml'));
+  assert.ok(files.length >= 4);
+  for (const file of files) {
+    const text = readFileSync(new URL(file, dir), 'utf8');
+    for (const m of text.matchAll(/^\s*-?\s*uses:\s*(\S+)(.*)$/gm)) {
+      assert.match(m[1] as string, /@[0-9a-f]{40}$/, `${file}: ${m[1]} is not pinned to a commit`);
+      assert.match(m[2] as string, /# v\d+\.\d+\.\d+/, `${file}: ${m[1]} lacks the version comment`);
+    }
+    for (const m of text.matchAll(/uses: actions\/checkout@\S+[^\n]*\n(\s+with:\n(?:\s+\S.*\n)*)?/g)) {
+      assert.match(m[1] ?? '', /persist-credentials: false/, `${file}: checkout keeps credentials`);
+    }
+  }
+  const release = readFileSync(new URL('release.yml', dir), 'utf8');
+  const publish = release.slice(release.indexOf('npm-publish:'));
+  assert.doesNotMatch(publish, /cache: npm/);
+  assert.match(publish, /npm install -g npm@\d+\.\d+\.\d+\n/);
+  assert.doesNotMatch(release, /npm@latest/);
+  assert.match(publish, /npm ci --ignore-scripts/);
+});
