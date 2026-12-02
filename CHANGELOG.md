@@ -6,7 +6,36 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
+### Added
+
+- New kinds: `icons`, `fonts`, `palettes`, `code-components`, `design-systems`. `search_inspiration` with `kind: "any"` still
+  covers the original six kinds; the new kinds are requested explicitly.
+- New tools: `search_icons`, `get_icon_svg`, `search_fonts`, `search_palettes`, `generate_palette`, `search_code_components`,
+  `get_code_component`, `search_design_systems`, `figma_file_components`. `search_images` got a `commercial` filter.
+- Key-free sources: Iconify, Fontsource, Google Fonts (metadata), Fontshare, Openverse, Wikimedia Commons, shadcn/ui (with
+  the official registry directory and third-party registries), Magic UI, Aceternity UI (metadata only), design system docs
+  from Carbon, Atlassian, Ant Design, Base UI, Chakra UI, Mantine and HeroUI (`llms.txt`), UXPin Adele (embedded snapshot),
+  Lospec (palette by name), local color schemes with WCAG contrast. Material 3 is also listed as a design system.
+- Sources with a key or token: Pexels, Pixabay (24-hour in-memory cache as its API requires), Lazyweb and 21st.dev
+  (remote MCP, schemas read at runtime), Figma team library and files. Colormind as opt-in (non-commercial only).
+- Adapter metadata (`access`, `envVars`, `license`, `terms`, `rateLimits`) on every adapter; `list_sources` returns it.
+  `docs/SOURCES.md`, the README source and configuration tables and the `server.json` variable list are generated from it
+  (`npm run docs:sources`, checked in CI).
+- `docs/ADDING_A_SOURCE.md`, an adapter template, `scripts/record-fixture.mjs`, `scripts/update-adele.mjs`,
+  `scripts/stdio-smoke.mjs`, an issue template for new sources and a nightly live check workflow that only reports.
+- HTTP layer: `postJson`, per-request `maxBytes` (hard maximum 8 MB) and `cacheTtlMs`, `Retry-After` on 429 answers.
+- Tests for every adapter with recorded fixtures, error cases (401, 403, 429, timeout, broken JSON, empty), palette math
+  against WCAG reference values and the Adele snapshot.
+
 ### Changed
+
+- `SourceStatus` has `access` as a type (`keyless`, `key`, `token`, `oauth`, `link-only`, `external`, `unavailable`) and
+  the former description as `access_note`, plus `license`, `terms` and `rate_limits`.
+- CI runs on Node 20, 22 and 24 with build, lint, tests and the docs check.
+
+### Hardening (made after 0.1.0, before the new sources)
 
 - Redirects are followed by hand (3 hops, same host), responses are limited to 2 MB, robots.txt failures name the host.
 - Per-source time budget of 20 s in `search_inspiration`, 15 s for remote MCP calls.

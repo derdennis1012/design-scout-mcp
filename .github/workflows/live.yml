@@ -1,0 +1,59 @@
+name: Live source checks
+
+# One real request per key-free source. This workflow only reports: it never changes the repository.
+# Failures open or update one issue labelled "live-check" (sources change their APIs now and then).
+# It uses no secrets: key-based sources are not part of it.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: live-checks
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run live tests
+        id: live
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npm run test:live 2>&1 | tee live.log
+      - name: Report failures as an issue
+        if: steps.live.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          failed="$(grep -E '^[[:space:]]*(✖|not ok)' live.log | head -20 || true)"
+          body="The live check failed on $(date -u +%F) (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}).
+
+          \`\`\`
+          ${failed:-see the run log}
+          \`\`\`
+
+          A source may have changed its API, be rate limiting this runner, or be down. Check the log before changing code."
+          gh label create live-check --color BFD4F2 --description "Automatic live source check" 2>/dev/null || true
+          existing="$(gh issue list --label live-check --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --label live-check --title "Live source check failed" --body "$body"
+          fi
+      - name: Fail the run when the live check failed
+        if: steps.live.outcome == 'failure'
+        run: exit 1

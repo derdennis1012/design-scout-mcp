@@ -7,7 +7,9 @@ Thanks for helping. Issues and pull requests are welcome. By taking part you agr
 
 ## Ground rules for new sources
 
-A source is an adapter in `src/adapters/`. Before adding one:
+A source is an adapter in `src/adapters/`. The step by step guide and the checklist (terms of service, robots.txt,
+content license, rate limits) are in [docs/ADDING_A_SOURCE.md](docs/ADDING_A_SOURCE.md); the template is
+`src/adapters/_template.ts`. In short, before adding one:
 
 1. Use the official API or MCP if there is one. Read its terms and `robots.txt`.
 2. No scraping where the terms forbid it. If a source cannot be used legitimately, add a status entry that says so.
@@ -23,11 +25,17 @@ src/
   index.ts        stdio entry (bin)
   server.ts       MCP tools
   registry.ts     adapter list and parallel fan-out
-  http.ts         fetch helper: cache, throttle, robots.txt
+  adapter.ts      status helpers for adapters
+  http.ts         fetch helper: cache, throttle, robots.txt, size limits
   robots.ts       robots.txt parser
-  remote.ts       client for remote MCP sources
-  adapters/       one file per source
-test/             offline tests, fixtures in test/fixtures, optional live smoke test in test/live
+  remote.ts       client for remote MCP sources (remote-map.ts: tolerant answer mapping)
+  palette.ts      local color math (schemes, WCAG contrast)
+  excluded.ts     sources that were considered and not added
+  adapters/       one file per source, with its metadata (docs are generated from it)
+data/             embedded Adele design system snapshot (scripts/update-adele.mjs)
+docs/             SOURCES.md (generated) and ADDING_A_SOURCE.md
+scripts/          docs generator, fixture recorder, Adele updater, stdio smoke test
+test/             offline tests, fixtures in test/fixtures, live checks in test/live
 ```
 
 ## Setup
@@ -39,8 +47,12 @@ Node.js 20 or newer (`.nvmrc` pins the development version).
 | `npm run build` | Compiles TypeScript to `dist/` |
 | `npm test` | Builds and runs the offline tests (no network, no keys) |
 | `npm run lint` | ESLint |
-| `npm run check` | Lint and tests, as CI does |
-| `npm run test:live` | Optional smoke test against key-free sources (`DESIGN_SCOUT_LIVE=1`) |
+| `npm run check` | Lint, tests and the docs check, as CI does |
+| `npm run docs:sources` | Regenerates `docs/SOURCES.md`, the README tables and `server.json` variables from the adapter metadata. CI fails when they are stale (`npm run docs:check`) |
+| `npm run test:live` | Optional: one real request per key-free source (`DESIGN_SCOUT_LIVE=1`). Also runs nightly in CI (`live.yml`), which only reports |
+| `npm run smoke:stdio` | Starts the built server over stdio and calls every tool once |
+| `node scripts/record-fixture.mjs <url> <name>` | Records and trims a real response as a fixture |
 
-Adapter tests use fixtures. Record them from public, key-free responses or write them by hand from the
-official documentation, and say which in `test/fixtures/README.md`.
+Adapter tests use fixtures. Record them from public, key-free responses with `scripts/record-fixture.mjs` (URL and date
+are tracked), or write them by hand from the official documentation when a key is needed, and say so in
+`test/fixtures/README.md`.

@@ -2,28 +2,35 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.derdennis1012/design-scout-mcp",
   "title": "Design Scout MCP",
-  "description": "Search design inspiration (screens, websites, components, photos) across several sources with attribution.",
+  "description": "Design inspiration, icons, fonts, palettes, code components and design systems from 25+ sources.",
   "repository": {
     "url": "https://github.com/derdennis1012/design-scout-mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "design-scout-mcp",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "runtimeHint": "npx",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         { "name": "UNSPLASH_ACCESS_KEY", "description": "Unsplash API access key (photos).", "isRequired": false, "isSecret": true },
+        { "name": "PEXELS_API_KEY", "description": "Pexels API key (free, photos).", "isRequired": false, "isSecret": true },
+        { "name": "PIXABAY_API_KEY", "description": "Pixabay API key (free, photos, illustrations, vectors).", "isRequired": false, "isSecret": true },
+        { "name": "ARENA_TOKEN", "description": "Are.na personal access token (search needs Premium; public channels work without).", "isRequired": false, "isSecret": true },
+        { "name": "DRIBBBLE_ACCESS_TOKEN", "description": "Dribbble API v2 token (scope public) for your own shots.", "isRequired": false, "isSecret": true },
         { "name": "REFERO_TOKEN", "description": "Refero MCP Bearer token (paid Refero plan).", "isRequired": false, "isSecret": true },
+        { "name": "LAZYWEB_TOKEN", "description": "Lazyweb MCP token (Bearer).", "isRequired": false, "isSecret": true },
         { "name": "SITEINSPIRE_TOKEN", "description": "Siteinspire MCP OAuth access token (free account).", "isRequired": false, "isSecret": true },
-        { "name": "ARENA_TOKEN", "description": "Are.na personal access token (search needs Premium).", "isRequired": false, "isSecret": true },
-        { "name": "DRIBBBLE_ACCESS_TOKEN", "description": "Dribbble API v2 token for your own shots.", "isRequired": false, "isSecret": true },
         { "name": "ONEPAGELOVE_API_KEY", "description": "One Page Love API key. No effect until their API is documented.", "isRequired": false, "isSecret": true },
-        { "name": "DESIGN_SCOUT_ENABLE_LANDBOOK", "description": "Set to 1 to enable the Land-book adapter (category and section pages, robots.txt respected).", "isRequired": false, "isSecret": false }
+        { "name": "DESIGN_SCOUT_ENABLE_LANDBOOK", "description": "Set to 1 to enable the Land-book adapter (category and section pages, robots.txt respected).", "isRequired": false, "isSecret": false },
+        { "name": "FIGMA_TOKEN", "description": "Figma personal access token (scopes library_content:read and file_content:read).", "isRequired": false, "isSecret": true },
+        { "name": "FIGMA_TEAM_ID", "description": "Figma team id whose published library is searched (the number in figma.com/files/team/<id>).", "isRequired": false, "isSecret": false },
+        { "name": "TWENTYFIRST_API_KEY", "description": "21st.dev API key (https://21st.dev/mcp).", "isRequired": false, "isSecret": true },
+        { "name": "DESIGN_SCOUT_ENABLE_COLORMIND", "description": "Set to 1 to enable Colormind palette generation. Colormind is for non-commercial use only.", "isRequired": false, "isSecret": false }
       ]
     }
   ]

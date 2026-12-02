@@ -1,0 +1,64 @@
+name: New source request
+description: Suggest a design source (API, MCP server, registry or dataset) to add
+labels: [new-source]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. Sources that forbid automated access, or that need scraping, cannot be added as searchable sources. Please fill in what you know; see [docs/ADDING_A_SOURCE.md](../blob/main/docs/ADDING_A_SOURCE.md) for the checklist. **Never post keys or tokens.**
+  - type: input
+    id: name
+    attributes:
+      label: Source name and website
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What does it provide?
+      multiple: true
+      options: [screens, flows, websites, components, images, styles, icons, fonts, palettes, code-components, design-systems]
+    validations:
+      required: true
+  - type: input
+    id: api
+    attributes:
+      label: Official API, MCP server or documented feed
+      description: Link to the documentation. Endpoint URLs you verified are welcome.
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: Terms of service or API terms
+      description: Link, plus one line on whether automated access and showing results with attribution are allowed.
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access
+      options: [no key needed, free API key, paid key, OAuth sign-in, unknown]
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: License of the content and attribution rules
+      description: For example CC BY per item, "free with credit", or unclear.
+  - type: textarea
+    id: robots
+    attributes:
+      label: robots.txt and rate limits
+      description: What does robots.txt of the host say (and Content-Signal)? Which rate limits are documented?
+  - type: textarea
+    id: example
+    attributes:
+      label: Example request and a short sample answer
+      description: One request and a trimmed response (no keys). It helps to write a fixture.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I can open a pull request for this source

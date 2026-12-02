@@ -1,0 +1,116 @@
+{
+  "aceternity-components.json": {
+    "url": "https://ui.aceternity.com/api/components",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "colormind-result.json": {
+    "url": "https://colormind.io/api/ (POST)",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": false
+  },
+  "fontshare-search.json": {
+    "url": "https://api.fontshare.com/v2/fonts?q=satoshi",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "fontsource-fonts.json": {
+    "url": "https://api.fontsource.org/v1/fonts",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "foreign-registry.json": {
+    "url": "https://animate-ui.com/r/registry.json",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "googlefonts-metadata.json": {
+    "url": "https://fonts.google.com/metadata/fonts",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "iconify-collection.json": {
+    "url": "https://api.iconify.design/collection?prefix=lucide&info=true",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "iconify-icon.svg": {
+    "url": "https://api.iconify.design/lucide/arrow-right.svg",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": false
+  },
+  "iconify-search-brand.json": {
+    "url": "https://api.iconify.design/search?query=github&limit=4&prefixes=simple-icons",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": false
+  },
+  "iconify-search.json": {
+    "url": "https://api.iconify.design/search?query=arrow&limit=6&prefixes=lucide,tabler,simple-icons",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "lospec-pico-8.json": {
+    "url": "https://lospec.com/palette-list/pico-8.json",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": false
+  },
+  "magicui-marquee.json": {
+    "url": "https://magicui.design/r/marquee.json",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": false
+  },
+  "magicui-registry.json": {
+    "url": "https://magicui.design/r/registry.json",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "openverse-images-mixed.json": {
+    "url": "https://api.openverse.org/v1/images/?q=sunset&page_size=3",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": false
+  },
+  "openverse-images.json": {
+    "url": "https://api.openverse.org/v1/images/?q=sunset&page_size=6&license_type=commercial",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "shadcn-button.json": {
+    "url": "https://ui.shadcn.com/r/styles/new-york-v4/button.json",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": false
+  },
+  "shadcn-index.json": {
+    "url": "https://ui.shadcn.com/r/index.json",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "shadcn-registries.json": {
+    "url": "https://ui.shadcn.com/r/registries.json",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "wikimedia-search.json": {
+    "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=sunset%20filetype:bitmap%7Cdrawing&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=300&maxlag=5",
+    "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": false
+  }
+}
