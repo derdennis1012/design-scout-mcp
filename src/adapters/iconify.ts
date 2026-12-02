@@ -8,7 +8,7 @@ const MIN_INTERVAL_MS = 300;
 const ICON_ID = /^([a-z0-9]+(?:-[a-z0-9]+)*):([a-z0-9]+(?:[-_][a-z0-9]+)*)$/;
 
 /** Icon sets that are logos of companies or products. Their marks are trademarks, whatever the file license says. */
-const BRAND_SETS = new Set(['simple-icons', 'logos', 'cib', 'fa-brands', 'fa6-brands', 'fa7-brands', 'devicon', 'devicon-plain', 'skill-icons', 'vscode-icons', 'file-icons', 'brandico', 'entypo-social', 'ri', 'mdi-brand']);
+const BRAND_SETS = new Set(['simple-icons', 'logos', 'cib', 'fa-brands', 'fa6-brands', 'fa7-brands', 'devicon', 'devicon-plain', 'skill-icons', 'vscode-icons', 'file-icons', 'brandico', 'entypo-social', 'mdi-brand']);
 export const BRAND_NOTICE =
   'This set contains brand logos. The icon file license (for example CC0) does not grant rights to the trademark: use the logo only to refer to the brand and follow its brand guidelines.';
 

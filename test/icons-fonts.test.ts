@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { fontshare } from '../src/adapters/fontshare.js';
 import { fontsource } from '../src/adapters/fontsource.js';
 import { googlefonts } from '../src/adapters/googlefonts.js';
-import { checkSvg, getIconSvg, iconify } from '../src/adapters/iconify.js';
+import { checkSvg, getIconSvg, iconify, isBrandSet } from '../src/adapters/iconify.js';
 import type { SearchParams } from '../src/types.js';
 import { fakeNet, fixture, makeCtx } from './helpers.js';
 
@@ -141,4 +141,10 @@ test('fontshare and fontsource: unexpected answers are errors, not silent emptie
   await assert.rejects(fontshare.search!(p('x', 'fonts'), makeCtx({}, shape)), /unexpected answer/);
   const list = fakeNet({ 'https://api.fontsource.org/v1/fonts': { body: '{"status":404}' } });
   await assert.rejects(fontsource.search!(p('x', 'fonts'), makeCtx({}, list)), /unexpected list/);
+});
+
+test('generic icon sets are not flagged as brand logos, logo sets are', () => {
+  for (const prefix of ['ri', 'lucide', 'tabler', 'ph', 'mdi', 'heroicons']) assert.equal(isBrandSet(prefix), false, prefix);
+  for (const prefix of ['simple-icons', 'logos', 'fa-brands', 'devicon']) assert.equal(isBrandSet(prefix), true, prefix);
+  assert.equal(isBrandSet('some-set', 'Logos'), true);
 });
