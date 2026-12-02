@@ -170,3 +170,20 @@ test('over-long queries and identifiers are rejected before any request is made'
   const ok = await client.callTool({ name: 'dribbble_search_link', arguments: { query: 'a'.repeat(200) } });
   assert.equal(ok.isError ?? false, false, '200 characters are still fine');
 });
+
+test('tool answers are compact JSON and list_sources has a short form', async () => {
+  const { client } = await connect({}, {});
+  const full = (await client.callTool({ name: 'list_sources', arguments: {} })).content as Array<{ text: string }>;
+  const short = (await client.callTool({ name: 'list_sources', arguments: { compact: true } })).content as Array<{ text: string }>;
+  const fullText = full[0]!.text;
+  const shortText = short[0]!.text;
+  assert.ok(!fullText.includes('\n'), 'no pretty-print whitespace');
+  assert.ok(shortText.length < fullText.length / 2, `short list is ${shortText.length} characters`);
+  const rows = JSON.parse(shortText).sources as Array<Record<string, unknown>>;
+  assert.equal(rows.length, ADAPTERS.length);
+  for (const row of rows) {
+    assert.deepEqual(Object.keys(row).filter((k) => ['license', 'terms', 'rate_limits', 'docs', 'access_note'].includes(k)), []);
+    assert.ok(row.id && row.state && Array.isArray(row.kinds));
+  }
+  assert.ok(rows.some((r) => r.state === 'disabled' && r.reason && r.setup), 'disabled sources keep reason and setup');
+});
