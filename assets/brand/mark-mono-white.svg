@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Design Scout MCP"><title>Design Scout MCP</title>
+  <g fill="#FFFFFF">
+    <rect x="10" y="10" width="19" height="19" rx="4" opacity=".96"/>
+    <rect x="33" y="10" width="21" height="12" rx="3.5" opacity=".5"/>
+    <rect x="10" y="33" width="12" height="21" rx="3.5" opacity=".5"/>
+  </g>
+  <circle cx="38.5" cy="38.5" r="11" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <rect x="33.5" y="33.5" width="10" height="10" rx="2.8" fill="#FFFFFF"/>
+  <path d="M46.6 46.6 L54 54" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/></svg>

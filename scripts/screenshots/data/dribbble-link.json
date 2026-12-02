@@ -1,0 +1,12 @@
+{
+  "tool": "dribbble_search_link",
+  "arguments": {
+    "query": "fintech dashboard"
+  },
+  "isError": false,
+  "ms": 0,
+  "result": {
+    "url": "https://dribbble.com/search/fintech%20dashboard",
+    "note": "Open this link in a browser. Dribbble results are not fetched by this server (the Dribbble Terms of Service forbid scraping)."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "design-scout-mcp-media",
+  "private": true,
+  "type": "module",
+  "description": "Renders the brand assets and the README/website screenshots from real tool output. Not part of the npm package.",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "brand": "node brand.mjs",
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/bricolage-grotesque": "^5.2.0",
+    "@fontsource/geist-mono": "^5.2.0",
+    "@fontsource/hanken-grotesk": "^5.2.0",
+    "opentype.js": "^2.0.0",
+    "playwright": "^1.59.0",
+    "sharp": "^0.34.0"
+  }
+}
