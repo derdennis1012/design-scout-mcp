@@ -262,3 +262,42 @@ test('third-party code is marked unverified, capped in total and titles are capp
   const item = (await refero.getItem!(screen.uuid, makeCtx({ REFERO_TOKEN: 'refero-token-0123456789' }, fakeNet({}), fake.remote), { type: 'screen' })) as { extra: { detail: unknown } };
   assert.ok(JSON.stringify(item.extra.detail).length <= 20_500, 'detail is capped');
 });
+
+test('the SDK floor is at least 1.32.2', async () => {
+  const { readFileSync } = await import('node:fs');
+  const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { dependencies: Record<string, string> };
+  const [major, minor, patch] = (pkg.dependencies['@modelcontextprotocol/sdk'] ?? '').replace(/^\D+/, '').split('.').map(Number) as [number, number, number];
+  assert.ok(major > 1 || (major === 1 && (minor > 32 || (minor === 32 && patch >= 2))), String(pkg.dependencies['@modelcontextprotocol/sdk']));
+});
+
+test('the remote MCP client does not follow a redirect to another host and never sends the token there', async () => {
+  const seen: Array<{ url?: string; authorization?: string }> = [];
+  const target = createHttpServer((req, res) => {
+    seen.push({ url: req.url, authorization: req.headers.authorization });
+    res.statusCode = 200;
+    res.end('{}');
+  });
+  await new Promise<void>((r) => target.listen(0, '127.0.0.1', r));
+  const targetUrl = `http://127.0.0.1:${(target.address() as AddressInfo).port}/mcp`;
+  const origin = createHttpServer((_req, res) => {
+    res.statusCode = 307;
+    res.setHeader('location', targetUrl);
+    res.end();
+  });
+  await new Promise<void>((r) => origin.listen(0, '127.0.0.1', r));
+  try {
+    const url = `http://127.0.0.1:${(origin.address() as AddressInfo).port}/mcp`;
+    await assert.rejects(connectRemote('0', 2000)(url, 'secret-token-0123456789'), /could not connect.*redirect/i);
+    assert.deepEqual(seen, [], 'the redirect target received nothing');
+  } finally {
+    target.closeAllConnections();
+    origin.closeAllConnections();
+    await Promise.all([new Promise((r) => target.close(r)), new Promise((r) => origin.close(r))]);
+  }
+});
+
+test('remote answers are cut to a fixed size after they arrive', async () => {
+  const { limitRemoteText, MAX_REMOTE_TEXT_CHARS } = await import('../src/remote.js');
+  assert.equal(limitRemoteText('abc'), 'abc');
+  assert.equal(limitRemoteText('x'.repeat(MAX_REMOTE_TEXT_CHARS + 10)).length, MAX_REMOTE_TEXT_CHARS);
+});
