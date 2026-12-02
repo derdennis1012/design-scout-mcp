@@ -22,6 +22,21 @@ All notable changes to this project are documented here. The format follows
 - Tool answers are compact JSON instead of pretty-printed (about 40 percent fewer characters).
 - Queries are limited to 200 characters, ids to 100 and `sources` to 40 entries. Longer input is a validation error.
 
+### Security
+
+- Install commands are built only from names that match strict patterns (registry, item, font, npm); a foreign
+  `installCommand` is ignored and entries with other names are dropped.
+- robots.txt patterns are matched without a regular expression (eight wildcards used to block the event loop for 24 s).
+- `get_code_component`: `trust` field, `review before installing` notice for third-party registries, file contents capped at
+  200 000 characters in total (`truncated`). Titles, tags and the Refero detail are capped; the third-party notice names code,
+  dependencies, install commands and error texts.
+- Third-party registry hosts that resolve to private, loopback or link-local addresses are refused.
+- Icon SVGs: character references, `style`, `use`, `image`, animation elements and external links are refused.
+- The remote MCP client follows no redirects; remote answers are cut at 1 000 000 characters. SDK floor is `^1.32.2`.
+- Secrets are redacted from successful answers as well. Photo ids, channel slugs and the Unsplash download path are validated.
+- The response cache is capped at 50 MB; host maps are bounded. Workflows pin actions to commits, the publish job uses a
+  fixed npm version and `npm ci --ignore-scripts`.
+
 ### Fixed
 
 - Throttle: the interval is measured between actual departures and re-checked after the sleep. Timers that fired early had
