@@ -7,3 +7,5 @@ coverage/
 .DS_Store
 *.bak*
 .omc/
+scripts/screenshots/node_modules/
+scripts/screenshots/.tmp/

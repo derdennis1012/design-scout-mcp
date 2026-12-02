@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Scout MCP: design assets for AI agents, with the license attached</title>
+  <meta name="description" content="An MCP server that lets AI agents search icons, fonts, color palettes, code components, design systems, photos and UI inspiration across <!--@N_SOURCES--> sources. Runs locally. Every result names its source and license.">
+  <link rel="canonical" href="<!--@SITE_URL-->">
+  <link rel="icon" href="/design-scout-mcp/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0A2226">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design Scout MCP">
+  <meta property="og:description" content="Search icons, fonts, palettes, components, design systems and photos from your AI agent. <!--@N_SOURCES--> sources, license and attribution on every result.">
+  <meta property="og:url" content="<!--@SITE_URL-->">
+  <meta property="og:image" content="<!--@SITE_URL-->img/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Design Scout MCP","applicationCategory":"DeveloperApplication","operatingSystem":"Any with Node.js 20 or newer","license":"https://opensource.org/license/mit","url":"<!--@SITE_URL-->","codeRepository":"<!--@REPO_URL-->","softwareVersion":"<!--@VERSION-->","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Design Scout MCP, top of page">
+        <img src="/design-scout-mcp/img/mark.svg" alt="" width="34" height="34">
+        <span>Design Scout <b>MCP</b></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#output">Output</a>
+        <a href="#sources">Sources</a>
+        <a href="#tools">Tools</a>
+        <a href="#install">Install</a>
+        <a href="#trust">Safety</a>
+        <a class="nav-gh" href="<!--@REPO_URL-->" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow rise" style="--d:0">MCP server · MIT · unofficial · v<!--@VERSION--></p>
+          <h1 class="rise" style="--d:1">Design assets for AI agents. License attached.</h1>
+          <p class="lede rise" style="--d:2">Your agent searches icons, fonts, palettes, code components, design systems, photos and UI screens in <!--@N_SOURCES--> sources, from one server on your own machine. Every result names where it came from and what you may do with it.</p>
+          <div class="install rise" style="--d:3">
+            <div class="code code-dark"><pre><code><span class="prompt" aria-hidden="true">$</span> claude mcp add design-scout -- npx -y design-scout-mcp</code></pre><!--@COPY_INSTALL--></div>
+            <p class="install-note">Other clients: <a href="#install">Claude Desktop, Cursor, VS Code, Windsurf</a>. No key needed for the first call.</p>
+          </div>
+          <dl class="stats rise" style="--d:4">
+            <div><dt>sources</dt><dd><!--@N_SOURCES--></dd></div>
+            <div><dt>tools</dt><dd><!--@N_TOOLS--></dd></div>
+            <div><dt>work without a key</dt><dd><!--@N_KEYFREE--></dd></div>
+          </dl>
+        </div>
+        <figure class="hero-shot rise" style="--d:2">
+          <img class="shot-back" src="/design-scout-mcp/img/tool-call.png" width="2000" height="2122" alt="A search_icons call over stdio and the start of its JSON answer: source, original URL, attribution and license fields for the Lucide shopping-cart icon. Real output of the built server.">
+          <img class="shot-front" src="/design-scout-mcp/img/palette.png" width="1800" height="786" alt="Three triadic palette swatches for #12939e with their WCAG contrast on white, computed by generate_palette." loading="eager">
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="output" aria-labelledby="output-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow dark">Real output</p>
+          <h2 id="output-h">What comes back</h2>
+          <p>Icons, photos, fonts, a palette, component code and design system pages from one session. Recorded from the live sources without any API key. The tool name and arguments sit above each result, thumbnails are hotlinked from their owners.</p>
+        </div>
+        <figure class="board">
+          <img src="/design-scout-mcp/img/overview.png" width="2025" height="1809" alt="Real results of six searches rendered side by side: shopping cart icons from Lucide, Tabler and Phosphor, coworking office photos from Openverse and Wikimedia Commons with license and creator, grotesk fonts from Fontsource, Google Fonts and Fontshare, a triadic palette with contrast ratios, button components from shadcn/ui, Magic UI and Aceternity, and date picker pages from design system documentation." loading="lazy">
+          <figcaption>Rendered from the recorded answers of <code>search_icons</code>, <code>search_images</code>, <code>search_fonts</code>, <code>generate_palette</code>, <code>search_code_components</code> and <code>search_design_systems</code>. Re-create it with <code>scripts/screenshots</code>.</figcaption>
+        </figure>
+        <ol class="facts">
+          <li><span class="num">01</span><h3>One schema</h3><p>Every source answers in the same shape: source, original URL, thumbnail, attribution, tags, and the license fields where the source states them.</p></li>
+          <li><span class="num">02</span><h3>Failures stay local</h3><p>A source that is down, rate-limited or closed to robots is reported next to the results, with the reason. The call still succeeds.</p></li>
+          <li><span class="num">03</span><h3>Nothing is stored</h3><p>Answers live in memory for three minutes. Images are hotlinked and never downloaded. No database, no telemetry, no hosted service.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sources" id="sources" aria-labelledby="sources-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow dark">Sources</p>
+          <h2 id="sources-h"><!--@N_SOURCES--> sources, grouped by what they give you</h2>
+          <p>A source with a key stays disabled until you set it; <code>list_sources</code> says which. A source can appear under several kinds. Generated from the adapter metadata.</p>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li class="src-free"><i aria-hidden="true"></i>works without a key</li>
+          <li class="src-key"><i aria-hidden="true"></i>needs your key, token or sign-in</li>
+          <li class="src-opt"><i aria-hidden="true"></i>opt-in by variable</li>
+          <li class="src-other"><i aria-hidden="true"></i>links, own MCP server or not available</li>
+        </ul>
+        <div class="kinds">
+<!--@SOURCES-->
+        </div>
+        <p class="more">Per-source license notes, terms and rate limits, and the <!--@N_EXCLUDED--> sources that were considered and not added, are in <a href="<!--@DOCS_URL-->SOURCES.md">docs/SOURCES.md</a>.</p>
+      </div>
+    </section>
+
+    <section class="tools" id="tools" aria-labelledby="tools-h">
+      <div class="wrap tools-grid">
+        <div class="sec-head">
+          <p class="eyebrow dark">Tools</p>
+          <h2 id="tools-h"><!--@N_TOOLS--> tools</h2>
+          <p>One search tool per kind, plus tools that fetch a single icon, component or item. All are read-only except <code>track_image_use</code>, which reports a download to Unsplash as its API guidelines require.</p>
+          <p><a class="textlink" href="<!--@DOCS_URL-->tools.md">Parameters and a real answer for each tool</a></p>
+        </div>
+        <ul class="tool-list">
+<!--@TOOLS-->
+        </ul>
+      </div>
+    </section>
+
+    <section class="band install-sec" id="install" aria-labelledby="install-h">
+      <div class="wrap install-grid">
+        <div class="sec-head">
+          <p class="eyebrow dark">Install</p>
+          <h2 id="install-h">Add it to your client</h2>
+          <p>Node.js 20 or newer. The server starts through <code>npx</code>, so there is nothing to install first. Keys are optional: put only the ones you have into the <code>env</code> block of your client. Restart the client afterwards.</p>
+          <p><a class="textlink" href="<!--@DOCS_URL-->mcp-clients.md">Paths, Windows notes and keys per client</a><br><a class="textlink" href="<!--@DOCS_URL-->configuration.md">All environment variables</a></p>
+        </div>
+        <div class="cfg">
+<!--@CONFIGS-->
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" id="trust" aria-labelledby="trust-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Safety and legal</p>
+          <h2 id="trust-h">Your keys, other people's content</h2>
+        </div>
+        <dl class="trust-list">
+          <div><dt>Keys stay local</dt><dd>Read from environment variables, never written to disk or logged, sent only to the host of their own source and removed from every answer.</dd></div>
+          <div><dt>robots.txt is respected</dt><dd>For sources that are websites it is read at runtime. A <code>search=no</code> Content-Signal stops the source. Nothing is bypassed.</dd></div>
+          <div><dt>Documented APIs as documented</dt><dd>Honest user agent, per-host throttle, size limits, same-host redirects only, a time budget per source.</dd></div>
+          <div><dt>Results are data</dt><dd>Titles, SVG and code come from third parties and can contain text aimed at your agent. Results carry a notice, install commands are built by the server, third-party registry code is flagged.</dd></div>
+          <div><dt>Licenses stay with their owners</dt><dd>Photos, icons, fonts, code and palettes keep their own licenses. Check one before you ship an asset. Brand logos are trademarks whatever the file license says.</dd></div>
+          <div><dt>No scraping</dt><dd>Dribbble forbids it, so Dribbble is a link and your own shots. See the <a href="<!--@DOCS_URL-->faq.md">FAQ</a> for Dribbble, Behance and Pinterest.</dd></div>
+        </dl>
+        <p class="disclaimer"><strong>Unofficial.</strong> Design Scout MCP is not affiliated with, endorsed by or sponsored by any of the sources it uses. All names belong to their owners. This is not legal advice. Report vulnerabilities privately through <a href="<!--@REPO_URL-->/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div class="foot-brand">
+        <img src="/design-scout-mcp/img/logo-dark.svg" alt="Design Scout MCP" height="40">
+        <p>Free and open source under the MIT license, by <a href="https://qadsoft.dev/projects/design-scout-mcp" rel="noopener">QAD Soft</a>.</p>
+      </div>
+      <nav class="foot-links" aria-label="Links">
+        <a href="<!--@REPO_URL-->" rel="noopener">GitHub</a>
+        <a href="https://www.npmjs.com/package/design-scout-mcp" rel="noopener">npm</a>
+        <a href="<!--@DOCS_URL-->README.md">Documentation</a>
+        <a href="<!--@REPO_URL-->/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://qadsoft.dev/projects/design-scout-mcp" rel="noopener">Project page at qadsoft.dev</a>
+        <a class="coffee" href="https://buymeacoffee.com/qadsoft" rel="noopener">Buy me a coffee</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
