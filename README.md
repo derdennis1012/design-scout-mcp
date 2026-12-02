@@ -16,7 +16,7 @@
   <a href="https://www.npmjs.com/package/design-scout-mcp"><img src="https://img.shields.io/npm/v/design-scout-mcp" alt="npm version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/derdennis1012/design-scout-mcp" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A520-brightgreen" alt="Node.js 20 or newer">
-  <a href="https://derdennis1012.github.io/design-scout-mcp/"><img src="https://img.shields.io/badge/website-design--scout--mcp-12939E" alt="Website"></a>
+  <a href="https://derdennis1012.github.io/design-scout-mcp/"><img src="https://img.shields.io/badge/website-design--scout--mcp-2F54EB" alt="Website"></a>
   <a href="https://buymeacoffee.com/qadsoft"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support-CF6A17?logo=buymeacoffee&logoColor=white" alt="Buy me a coffee"></a>
 </p>
 
@@ -25,12 +25,11 @@
 > Aceternity UI, 21st.dev, Figma, Refero, Siteinspire, Lazyweb, Are.na, Land-book, Dribbble, Mobbin and others). All names
 > belong to their owners.
 
-<!-- Screenshots: real answers of the built server, rendered by scripts/screenshots -->
+<!-- Hero: the website stage, rendered by scripts/screenshots/stage.mjs from a recorded stdio session -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/derdennis1012/design-scout-mcp/main/assets/screenshots/tool-call.png" alt="A real search_icons call over stdio and the start of its JSON answer, with source, license and attribution" width="49%">
-  <img src="https://raw.githubusercontent.com/derdennis1012/design-scout-mcp/main/assets/screenshots/overview.png" alt="Real results of icon, image, font, palette, code component and design system searches, rendered from the recorded tool output" width="49%">
+  <a href="https://derdennis1012.github.io/design-scout-mcp/"><img src="https://raw.githubusercontent.com/derdennis1012/design-scout-mcp/main/assets/screenshots/stage.png" alt="An agent building a pricing page calls search_fonts, generate_palette, search_icons, get_code_component, search_images and search_design_systems. The real results appear next to the calls: three grotesk typefaces with OFL license, an analogous palette with contrast ratios, check icons from Tabler, Lucide and Phosphor, the shadcn/ui card code, CC0 desk photos and switch pages from Carbon, Ant Design, Base UI and Mantine." width="100%"></a>
 </p>
-<p align="center"><sub>Real output of the built server, recorded without any API key (<a href="scripts/screenshots">how the images are made</a>). Photos are hotlinked from Openverse and Wikimedia Commons with their licenses.</sub></p>
+<p align="center"><sub>A session recorded over stdio without any API key (<a href="scripts/screenshots">how the images are made</a>). Every font, color, icon, line of code and photo is the server's real answer.</sub></p>
 
 ## What you can do
 

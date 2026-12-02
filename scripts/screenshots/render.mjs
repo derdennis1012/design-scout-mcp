@@ -2,7 +2,7 @@
 /**
  * Renders the README and website images from the real tool output stored by capture.mjs (data/*.json).
  * HTML is written to .tmp/, opened in headless Chromium through Playwright and saved as optimized PNGs in
- * assets/screenshots/ (plus the social preview in assets/brand/social-preview.png).
+ * assets/screenshots/. The README hero (stage.png) and the social preview are rendered from the website by stage.mjs.
  *
  *   node capture.mjs   # optional: refresh the data from the live sources
  *   node render.mjs
@@ -242,39 +242,6 @@ async function main() {
     },
   ];
 
-  // Social preview (1280x640) for the GitHub repository settings.
-  const { ADAPTERS } = await import(pathToFileURL(join(repo, 'dist', 'src', 'registry.js')).href);
-  const stats = { sources: ADAPTERS.length, tools: D.tools.length, keyless: ADAPTERS.filter((a) => a.access === "keyless" && !a.envVars.length).length };
-  const logoSvg = readFileSync(join(repo, 'assets', 'brand', 'logo-dark.svg'), 'utf8').replace(/<svg ([^>]*?)width="\d+" height="64"/, '<svg $1height="64"');
-  const iconCells = [];
-  for (const it of D.icons.result.results.slice(2, 6)) {
-    let svg = await (await fetch(it.image_url)).text();
-    svg = svg.replace(/width="[^"]*"/, 'width="40"').replace(/height="[^"]*"/, 'height="40"');
-    iconCells.push(`<div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;height:76px;display:flex;align-items:center;justify-content:center;color:#E8FBF8">${svg}</div>`);
-  }
-  const pal = D.palette.result.schemes.triadic.map((c) => `<div style="flex:1;height:76px;border-radius:12px;background:${c.hex};display:flex;align-items:flex-end;padding:8px 10px;font:500 13px 'Geist Mono';color:${c.best_text_color}">${c.hex}</div>`).join('');
-  const social = `<div style="width:1280px;height:640px;position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% 0%,#0F6A73 0%,rgba(15,106,115,0) 70%),linear-gradient(135deg,#0A2226,#0A3A40);color:#F2FBFA">
-    <div style="position:absolute;left:72px;top:64px">${logoSvg.replace('<svg ', '<svg style="height:56px;width:auto" ')}</div>
-    <h1 style="position:absolute;left:72px;top:184px;width:600px;font:800 68px/1.02 Bricolage;letter-spacing:-1.5px">Design inspiration for AI agents</h1>
-    <p style="position:absolute;left:72px;top:400px;width:560px;font:400 24px/1.4 Hanken;color:#A9D8D5">Icons, fonts, palettes, components and photos from ${stats.sources} sources. License and attribution on every result.</p>
-    <div style="position:absolute;left:72px;bottom:52px;display:flex;gap:36px;font:500 20px 'Geist Mono';color:#7FE3D6"><span>${stats.sources} sources</span><span>${stats.tools} tools</span><span>${stats.keyless} need no key</span></div>
-    <div style="position:absolute;right:64px;top:92px;width:440px;display:grid;gap:16px">
-      <div style="background:#06191C;border:1px solid #1B3D43;border-radius:16px;padding:18px 20px;font:400 17px/1.5 'Geist Mono';color:#CFE7E5"><span style="color:#5E8A8C"># one MCP server</span><br><span style="color:#7FE3D6">claude mcp add</span> design-scout \<br>&nbsp;&nbsp;-- npx -y design-scout-mcp</div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">${iconCells.join('')}</div>
-      <div style="display:flex;gap:10px">${pal}</div>
-      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px;display:flex;gap:18px;align-items:baseline"><span style="font:500 40px Bricolage">Aa</span><span style="font:400 15px 'Geist Mono';color:#A9D8D5">search_fonts · search_icons · generate_palette · search_images</span></div>
-    </div></div>`;
-  writeFileSync(join(tmp, 'social-preview.html'), page(social, 'body{background:#0A2226}', 1280));
-  const sp = await chromium.launch();
-  const sctx = await sp.newContext({ viewport: { width: 1280, height: 640 }, deviceScaleFactor: 1 });
-  const spg = await sctx.newPage();
-  await spg.goto(pathToFileURL(join(tmp, 'social-preview.html')).href, { waitUntil: 'networkidle' });
-  await spg.evaluate(() => document.fonts.ready);
-  const spRaw = await spg.screenshot({ type: 'png', clip: { x: 0, y: 0, width: 1280, height: 640 } });
-  const spFile = join(repo, 'assets', 'brand', 'social-preview.png');
-  await sharp(spRaw).png({ palette: true, quality: 95, effort: 10, colours: 256, dither: 0.5 }).toFile(spFile);
-  console.log(`social-preview.png\t${Math.round(statSync(spFile).size / 1024)} KB`);
-  await sp.close();
 
   const browser = await chromium.launch();
   for (const job of jobs) {
