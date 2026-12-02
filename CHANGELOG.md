@@ -6,6 +6,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `npm run test:e2e`: drives the built server over stdio like an agent (every tool, edge cases, missing and fake keys, parallel
+  calls) and installs the packed tarball into a temporary directory to start the binary. `DESIGN_SCOUT_LIVE=1` adds about
+  120 requests against the real sources, measures throttle gaps and checks a sample of result URLs.
+- `list_sources` accepts `compact: true` (about a third of the size: no license, terms, rate limit and docs text).
+- Empty font and palette searches carry a `hint` that says what those sources can match.
+
+### Changed
+
+- Tool answers are compact JSON instead of pretty-printed (about 40 percent fewer characters).
+- Queries are limited to 200 characters, ids to 100 and `sources` to 40 entries. Longer input is a validation error.
+
+### Fixed
+
+- Throttle: the interval is measured between actual departures and re-checked after the sleep. Timers that fired early had
+  shortened the gap (1433 ms against 1500 ms on component.gallery).
+- Remix Icon (`ri`) is no longer flagged as a brand logo set.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

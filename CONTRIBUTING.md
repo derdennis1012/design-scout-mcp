@@ -50,6 +50,7 @@ Node.js 20 or newer (`.nvmrc` pins the development version).
 | `npm run check` | Lint, tests and the docs check, as CI does |
 | `npm run docs:sources` | Regenerates `docs/SOURCES.md`, the README tables and `server.json` variables from the adapter metadata. CI fails when they are stale (`npm run docs:check`) |
 | `npm run test:live` | Optional: one real request per key-free source (`DESIGN_SCOUT_LIVE=1`). Also runs nightly in CI (`live.yml`), which only reports |
+| `npm run test:e2e` | Drives the built server over stdio like an agent and tests the packed tarball. Offline by default; `DESIGN_SCOUT_LIVE=1` adds about 120 live requests (use sparingly) |
 | `npm run smoke:stdio` | Starts the built server over stdio and calls every tool once |
 | `node scripts/record-fixture.mjs <url> <name>` | Records and trims a real response as a fixture |
 

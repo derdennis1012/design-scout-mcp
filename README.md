@@ -268,6 +268,7 @@ npm run lint
 npm run docs:check    # fails if docs/SOURCES.md, the README tables or server.json are out of date
 npm run docs:sources  # regenerate them from the adapter metadata
 npm run smoke:stdio   # start the server over stdio and call every tool once
+npm run test:e2e      # agent-style end-to-end test over stdio plus the packed tarball (DESIGN_SCOUT_LIVE=1 for live sources)
 npm run test:live     # optional: one real request per key-free source (DESIGN_SCOUT_LIVE=1)
 ```
 
