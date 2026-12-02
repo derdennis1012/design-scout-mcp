@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project aims to follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reaches 1.0.
 
+## [Unreleased]
+
+### Added
+
+- Project website (`site/`, Vite) on GitHub Pages, generated from the adapter metadata and the tool definitions.
+- Brand assets (`assets/brand`: logo light and dark, mark, 512 px icon, 1280x640 social preview) and screenshots rendered
+  from real tool output (`assets/screenshots`, `scripts/screenshots`).
+- Docs: getting started, configuration, MCP clients, tool reference (generated, with real example answers), architecture,
+  FAQ, troubleshooting, source notes.
+- README tables for sources (compact, by kind) and tools are generated; `docs:check` covers `docs/tools.md` too.
+- Funding file, pull request template.
+
+### Changed
+
+- README rewritten; npm `homepage` points to the website.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

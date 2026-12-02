@@ -33,8 +33,11 @@ src/
   excluded.ts     sources that were considered and not added
   adapters/       one file per source, with its metadata (docs are generated from it)
 data/             embedded Adele design system snapshot (scripts/update-adele.mjs)
-docs/             SOURCES.md (generated) and ADDING_A_SOURCE.md
-scripts/          docs generator, fixture recorder, Adele updater, stdio smoke test
+docs/             guides; SOURCES.md and tools.md are generated
+site/             project website (Vite), data generated from the adapters
+assets/           brand assets and screenshots (rendered by scripts/screenshots)
+scripts/          docs generator, fixture recorder, Adele updater, stdio smoke test,
+                  screenshots/ (capture real tool output, render images)
 test/             offline tests, fixtures in test/fixtures, live checks in test/live
 ```
 

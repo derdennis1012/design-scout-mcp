@@ -62,9 +62,13 @@
     "type": "git",
     "url": "git+https://github.com/derdennis1012/design-scout-mcp.git"
   },
-  "homepage": "https://github.com/derdennis1012/design-scout-mcp#readme",
+  "homepage": "https://derdennis1012.github.io/design-scout-mcp/",
   "bugs": {
     "url": "https://github.com/derdennis1012/design-scout-mcp/issues"
+  },
+  "funding": {
+    "type": "buymeacoffee",
+    "url": "https://buymeacoffee.com/qadsoft"
   },
   "type": "module",
   "main": "./dist/src/server.js",
