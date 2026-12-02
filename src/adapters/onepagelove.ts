@@ -1,3 +1,4 @@
+import { baseStatus } from '../adapter.js';
 import type { Adapter } from '../types.js';
 
 /**
@@ -9,11 +10,17 @@ export const onepagelove: Adapter = {
   id: 'onepagelove',
   name: 'One Page Love',
   kinds: ['websites'],
-  access: 'Official API (key, public beta not open yet)',
-  env: ['ONEPAGELOVE_API_KEY'],
+  access: 'unavailable',
+  accessNote: 'Official API (key, public beta not open yet)',
+  envVars: [
+    { name: 'ONEPAGELOVE_API_KEY', description: 'One Page Love API key. No effect until their API is documented.', secret: true },
+  ],
+  terms: 'https://onepagelove.com/terms',
+  license: 'Not accessed: no public API documentation yet.',
+  rateLimits: 'Not applicable.',
   docs: 'https://onepagelove.com/api',
   status(ctx) {
-    const base = { id: this.id, name: this.name, kinds: this.kinds, access: this.access, env: this.env, docs: this.docs };
+    const base = baseStatus(this);
     return {
       ...base,
       state: 'unavailable',

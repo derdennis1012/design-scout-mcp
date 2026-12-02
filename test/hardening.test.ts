@@ -8,9 +8,9 @@ import { connectRemote } from '../src/remote.js';
 import { fanOut } from '../src/registry.js';
 import { componentgallery } from '../src/adapters/componentgallery.js';
 import { loadConfig } from '../src/config.js';
-import type { Adapter, InspirationItem } from '../src/types.js';
+import type { InspirationItem } from '../src/types.js';
 import { evaluateContentSignals, redactSecrets, sanitizeItem } from '../src/util.js';
-import { fakeNet, fixture, makeCtx } from './helpers.js';
+import { fakeNet, fixture, makeCtx, stubAdapter } from './helpers.js';
 
 const noSleep = async () => undefined;
 
@@ -100,16 +100,7 @@ test('robots.txt server errors and network errors stop the request with the host
 });
 
 test('a source that exceeds its time budget is reported as timeout', async () => {
-  const slow: Adapter = {
-    id: 'slow',
-    name: 'slow',
-    kinds: ['websites'],
-    access: '',
-    env: [],
-    docs: '',
-    status: () => ({ id: 'slow', name: 'slow', kinds: ['websites'], access: '', env: [], docs: '', state: 'active' }),
-    search: () => new Promise<InspirationItem[]>(() => undefined),
-  };
+  const slow = stubAdapter('slow', { search: () => new Promise<InspirationItem[]>(() => undefined) });
   const res = await fanOut({ query: 'x', kind: 'websites', limit: 3 }, makeCtx({}, fakeNet({})), undefined, [slow], 30);
   assert.deepEqual(res.sources.slow, { ok: false, count: 0, error: 'timeout' });
 });
@@ -130,18 +121,11 @@ test('remote MCP connect times out on a server that never answers', async () => 
 
 test('configured tokens never show up in results or error messages', async () => {
   const secret = 'sk-live-very-secret-1234';
-  const bad: Adapter = {
-    id: 'leaky',
-    name: 'leaky',
-    kinds: ['websites'],
-    access: '',
-    env: [],
-    docs: '',
-    status: () => ({ id: 'leaky', name: 'leaky', kinds: ['websites'], access: '', env: [], docs: '', state: 'active' }),
+  const bad = stubAdapter('leaky', {
     search: async () => {
       throw new Error(`upstream said: bad key ${secret}`);
     },
-  };
+  });
   const ctx = makeCtx({ UNSPLASH_ACCESS_KEY: secret, REFERO_TOKEN: 'refero-token-9876' }, fakeNet({}));
   const res = await fanOut({ query: 'x', kind: 'websites', limit: 3 }, ctx, undefined, [bad]);
   assert.ok(!JSON.stringify(res).includes(secret));

@@ -1,3 +1,4 @@
+import { baseStatus } from '../adapter.js';
 import { callRemoteJson } from '../remote.js';
 import type { Adapter, InspirationItem, Kind, SearchParams } from '../types.js';
 import { SourceError } from '../types.js';
@@ -95,11 +96,17 @@ export const refero: Adapter = {
   id: 'refero',
   name: 'Refero',
   kinds: ['screens', 'flows', 'websites', 'styles'],
-  access: 'Official remote MCP (paid plan, Bearer token)',
-  env: ['REFERO_TOKEN'],
+  access: 'token',
+  accessNote: 'Official remote MCP (paid plan, Bearer token)',
+  envVars: [
+    { name: 'REFERO_TOKEN', description: 'Refero MCP Bearer token (paid Refero plan).', secret: true },
+  ],
+  terms: 'https://refero.design/terms',
+  license: 'Screenshots belong to the respective product owners; the Refero link is always returned.',
+  rateLimits: 'Per Refero plan; 15 s time budget per call.',
   docs: 'https://doc.refero.design/mcp/getting-started.md',
   status(ctx) {
-    const base = { id: this.id, name: this.name, kinds: this.kinds, access: this.access, env: this.env, docs: this.docs };
+    const base = baseStatus(this);
     return ctx.config.referoToken
       ? { ...base, state: 'active' }
       : {

@@ -1,4 +1,18 @@
-export type Kind = 'screens' | 'flows' | 'websites' | 'components' | 'images' | 'styles';
+export type Kind =
+  | 'screens'
+  | 'flows'
+  | 'websites'
+  | 'components'
+  | 'images'
+  | 'styles'
+  | 'icons'
+  | 'fonts'
+  | 'palettes'
+  | 'code-components'
+  | 'design-systems';
+
+/** Kinds that `kind: "any"` covers. The newer kinds have to be requested explicitly. */
+export const ANY_KINDS: readonly Kind[] = ['screens', 'flows', 'websites', 'components', 'images', 'styles'];
 
 export type SearchKind = Kind | 'any';
 
@@ -28,6 +42,14 @@ export interface SearchParams {
   platform?: 'web' | 'ios';
   orientation?: 'landscape' | 'portrait' | 'squarish';
   color?: string;
+  /** Images: only licenses that allow commercial use (Openverse). */
+  commercial?: boolean;
+  /** Icons: restrict to these icon set prefixes, for example ["lucide", "tabler"]. */
+  prefixes?: string[];
+  /** Fonts: category filter such as "serif", "sans-serif", "display", "monospace". */
+  category?: string;
+  /** Code components: name of a third-party shadcn registry from the official directory. */
+  registry?: string;
 }
 
 export type SourceState =
@@ -42,26 +64,52 @@ export type SourceState =
   /** Has its own official MCP server, which should be connected in parallel. */
   | 'external';
 
+/** How a source is reached. */
+export type AccessType = 'keyless' | 'key' | 'token' | 'oauth' | 'link-only' | 'external' | 'unavailable';
+
+export interface EnvVar {
+  name: string;
+  description: string;
+  secret: boolean;
+}
+
 export interface SourceStatus {
   id: string;
   name: string;
   state: SourceState;
   kinds: Kind[];
-  access: string;
+  access: AccessType;
+  access_note: string;
   /** Environment variables that configure this source. */
   env: string[];
+  license: string;
+  terms: string;
+  rate_limits: string;
   reason?: string;
   setup?: string;
   docs?: string;
 }
 
-export interface Adapter {
+/** Static facts about a source. Generated docs (docs/SOURCES.md, README tables, server.json) are built from these. */
+export interface AdapterMeta {
   id: string;
   name: string;
   kinds: Kind[];
-  access: string;
-  env: string[];
+  access: AccessType;
+  /** One line on how the source is reached and what it needs. */
+  accessNote: string;
+  envVars: EnvVar[];
+  /** Documentation of the source's API or site. */
   docs: string;
+  /** Terms of service or API terms. */
+  terms: string;
+  /** What is known about the license of the content, and what this server does about it. */
+  license: string;
+  /** Limits of the source and how this server stays below them. */
+  rateLimits: string;
+}
+
+export interface Adapter extends AdapterMeta {
   status(ctx: Context): SourceStatus;
   /** Only called when status().state is "active". Rejects with a SourceError; the caller reports it per source. */
   search?(params: SearchParams, ctx: Context): Promise<InspirationItem[]>;
@@ -82,11 +130,19 @@ export interface Config {
   arenaToken?: string;
   dribbbleAccessToken?: string;
   enableLandbook: boolean;
+  enableColormind: boolean;
+  pexelsApiKey?: string;
+  pixabayApiKey?: string;
+  lazywebToken?: string;
+  twentyFirstApiKey?: string;
+  figmaToken?: string;
+  figmaTeamId?: string;
 }
 
 export interface HttpClient {
   getJson<T = unknown>(url: string, opts?: RequestOpts): Promise<T>;
-  getText(url: string, opts?: RequestOpts): Promise<{ status: number; text: string; signals?: Record<string, string> }>;
+  getText(url: string, opts?: RequestOpts): Promise<{ status: number; text: string; signals?: Record<string, string>; retryAfter?: string }>;
+  postJson<T = unknown>(url: string, body: unknown, opts?: RequestOpts): Promise<T>;
 }
 
 export interface RequestOpts {
@@ -97,6 +153,10 @@ export interface RequestOpts {
   minIntervalMs?: number;
   /** Check robots.txt of the host before requesting. */
   respectRobots?: boolean;
+  /** Raise the response size limit (default 2 MB, hard maximum 8 MB). Only for endpoints known to be large. */
+  maxBytes?: number;
+  /** How long a successful response stays in the in-memory cache. Default 3 minutes. */
+  cacheTtlMs?: number;
 }
 
 export interface Context {
@@ -110,6 +170,8 @@ export class SourceError extends Error {
   constructor(
     message: string,
     readonly status?: number,
+    /** Value of the Retry-After header of a 429 answer. */
+    readonly retryAfter?: string,
   ) {
     super(message);
     this.name = 'SourceError';

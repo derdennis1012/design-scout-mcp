@@ -1,3 +1,4 @@
+import { baseStatus } from '../adapter.js';
 import type { Adapter, Context, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
 import { obj, str, truncate } from '../util.js';
@@ -38,11 +39,17 @@ export const arena: Adapter = {
   id: 'arena',
   name: 'Are.na',
   kinds: ['images'],
-  access: 'Official API v3 (token; search needs an Are.na Premium account)',
-  env: ['ARENA_TOKEN'],
+  access: 'token',
+  accessNote: 'Official API v3 (token; search needs an Are.na Premium account)',
+  envVars: [
+    { name: 'ARENA_TOKEN', description: 'Are.na personal access token (search needs Premium; public channels work without).', secret: true },
+  ],
+  terms: 'https://www.are.na/terms',
+  license: 'Blocks belong to their original creators; the block owner and source URL are returned as attribution.',
+  rateLimits: 'Are.na API limits depend on the plan; one request per call, results are cached in memory for 3 minutes.',
   docs: 'https://www.are.na/developers',
   status(ctx) {
-    const base = { id: this.id, name: this.name, kinds: this.kinds, access: this.access, env: this.env, docs: this.docs };
+    const base = baseStatus(this);
     return ctx.config.arenaToken
       ? { ...base, state: 'active' }
       : {

@@ -1,3 +1,4 @@
+import { baseStatus } from '../adapter.js';
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
 import { decodeEntities, evaluateContentSignals, matchSlugs } from '../util.js';
@@ -43,17 +44,16 @@ export const componentgallery: Adapter = {
   id: 'component.gallery',
   name: 'The Component Gallery',
   kinds: ['components'],
-  access: 'HTML reference (no key; links and metadata only, robots.txt respected, throttled)',
-  env: [],
+  access: 'keyless',
+  accessNote: 'HTML reference (no key; links and metadata only, robots.txt respected, throttled)',
+  envVars: [],
+  terms: 'https://component.gallery/about/',
+  license: 'Only titles, links and short metadata of design system examples; the content stays with its owners.',
+  rateLimits: '1 request per 1.5 s to the host, at most 2 component pages per search.',
   docs: 'https://component.gallery',
   status() {
     return {
-      id: this.id,
-      name: this.name,
-      kinds: this.kinds,
-      access: this.access,
-      env: this.env,
-      docs: this.docs,
+      ...baseStatus(this),
       state: 'active',
       reason: 'Reference source: returns title, link and short metadata of design system examples, never their content.',
     };

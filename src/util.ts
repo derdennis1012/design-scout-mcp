@@ -117,3 +117,75 @@ export function redactSecrets(text: string, config: Config): string {
   }
   return out;
 }
+
+/** Lowercase words of a query, at least two characters long. */
+export function queryTokens(query: string): string[] {
+  return query.toLowerCase().split(/[^a-z0-9À-ɏ]+/).filter((t) => t.length >= 2);
+}
+
+/** True when every query word appears somewhere in the haystack. */
+export function matchesAll(haystack: string, tokens: string[]): boolean {
+  const h = haystack.toLowerCase();
+  return tokens.length > 0 && tokens.every((t) => h.includes(t));
+}
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+/** Removes HTML tags and decodes entities. For short metadata fields such as the Commons "Artist" value. */
+export function stripHtml(html: string | undefined): string | undefined {
+  if (!html) return undefined;
+  const text = html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+      if (e.startsWith('#x') || e.startsWith('#X')) return safeCodePoint(parseInt(e.slice(2), 16)) ?? m;
+      if (e.startsWith('#')) return safeCodePoint(parseInt(e.slice(1), 10)) ?? m;
+      return ENTITIES[e.toLowerCase()] ?? m;
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text || undefined;
+}
+
+function safeCodePoint(n: number): string | undefined {
+  return Number.isInteger(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : undefined;
+}
+
+/** Runs the given tasks one after another, even when they are started in parallel. */
+export function createSerial(): <T>(task: () => Promise<T>) => Promise<T> {
+  let tail: Promise<unknown> = Promise.resolve();
+  return <T>(task: () => Promise<T>) => {
+    const run = tail.then(task, task);
+    tail = run.catch(() => undefined);
+    return run;
+  };
+}
+
+/** Parses a JSON text from a getText reply and checks the status. Throws SourceError otherwise. */
+export function parseJsonReply<T = unknown>(
+  res: { status: number; text: string; retryAfter?: string },
+  host: string,
+): T {
+  if (res.status < 200 || res.status >= 300) {
+    const wait = res.status === 429 && res.retryAfter ? `; Retry-After: ${res.retryAfter}` : '';
+    throw new SourceError(`HTTP ${res.status} from ${host}${wait}: ${res.text.slice(0, 200)}`, res.status, res.retryAfter);
+  }
+  try {
+    // Some Google endpoints prefix JSON with )]}' as XSSI protection.
+    return JSON.parse(res.text.replace(/^\)\]\}'\s*/, '')) as T;
+  } catch {
+    throw new SourceError(`${host} returned a response that is not JSON`, res.status);
+  }
+}
+
+/** The SPDX-ish license code is non-commercial or no-derivatives (Creative Commons). */
+export function ccFlags(license: string | undefined): { nonCommercial: boolean; noDerivatives: boolean } {
+  const l = (license ?? '').toLowerCase();
+  return { nonCommercial: /(^|[-\s])nc($|[-\s])/.test(l), noDerivatives: /(^|[-\s])nd($|[-\s])/.test(l) };
+}
+
+/** Returns the value only when it is an http(s) URL. For URLs that are written into attribution text. */
+export function httpUrl(value: unknown): string | undefined {
+  const v = str(value);
+  return v && /^https?:\/\//i.test(v) ? v : undefined;
+}

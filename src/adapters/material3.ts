@@ -1,6 +1,7 @@
+import { baseStatus } from '../adapter.js';
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
-import { evaluateContentSignals, humanizeSlug, matchSlugs } from '../util.js';
+import { evaluateContentSignals, humanizeSlug, matchSlugs, matchesAll, queryTokens } from '../util.js';
 
 const BASE = 'https://m3.material.io';
 const MAX_COMPONENTS = 3;
@@ -17,23 +18,39 @@ export function parseSitemap(xml: string): string[] {
 export const material3: Adapter = {
   id: 'material3',
   name: 'Material Design 3',
-  kinds: ['components'],
-  access: 'Link reference from the public sitemap (no key, robots.txt respected)',
-  env: [],
+  kinds: ['components', 'design-systems'],
+  access: 'keyless',
+  accessNote: 'Link reference from the public sitemap (no key, robots.txt respected)',
+  envVars: [],
+  terms: 'https://m3.material.io',
+  license: 'Links to the official guideline pages only; no page content is returned. Content-Signals are evaluated.',
+  rateLimits: '1 request per second; the sitemap is fetched once per search.',
   docs: 'https://m3.material.io',
   status() {
     return {
-      id: this.id,
-      name: this.name,
-      kinds: this.kinds,
-      access: this.access,
-      env: this.env,
-      docs: this.docs,
+      ...baseStatus(this),
       state: 'active',
       reason: 'Reference source: returns links to the official guideline pages, no page content.',
     };
   },
   async search(params, ctx) {
+    if (params.kind === 'design-systems') {
+      // The system itself, without a request: only when the query names it.
+      if (!matchesAll('material design 3 m3 google', queryTokens(params.query))) return [];
+      return [
+        {
+          source: 'material3',
+          kind: 'design-systems',
+          id: 'material3',
+          title: 'Material Design 3',
+          url: BASE,
+          attribution: 'Material Design 3 documentation (https://m3.material.io), Google. Link only.',
+          tags: ['design system', 'material'],
+          description: 'Google\'s open-source design system: guidelines, components, styles and foundations.',
+          extra: { components: `${BASE}/components`, styles: `${BASE}/styles`, foundations: `${BASE}/foundations` },
+        },
+      ];
+    }
     const res = await ctx.http.getText(`${BASE}/sitemap.xml`, { respectRobots: true, minIntervalMs: 1000 });
     if (res.status !== 200) throw new SourceError(`m3.material.io returned HTTP ${res.status}`, res.status);
     const signals = evaluateContentSignals('m3.material.io', res.signals);

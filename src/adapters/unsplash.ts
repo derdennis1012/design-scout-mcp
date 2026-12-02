@@ -1,3 +1,4 @@
+import { baseStatus } from '../adapter.js';
 import { SourceError, type Adapter, type Context, type InspirationItem, type SearchParams } from '../types.js';
 import { obj, str, withUtm } from '../util.js';
 
@@ -56,11 +57,17 @@ export const unsplash: Adapter = {
   id: 'unsplash',
   name: 'Unsplash',
   kinds: ['images'],
-  access: 'Official API (key)',
-  env: ['UNSPLASH_ACCESS_KEY'],
+  access: 'key',
+  accessNote: 'Official API (key)',
+  envVars: [
+    { name: 'UNSPLASH_ACCESS_KEY', description: 'Unsplash API access key (photos).', secret: true },
+  ],
+  terms: 'https://unsplash.com/api-terms',
+  license: 'Unsplash License. Photographer credit with UTM links is returned; call track_image_use when a photo is actually used.',
+  rateLimits: 'Demo apps: 50 requests per hour; production apps 5000 per hour.',
   docs: 'https://unsplash.com/documentation',
   status(ctx) {
-    const base = { id: this.id, name: this.name, kinds: this.kinds, access: this.access, env: this.env, docs: this.docs };
+    const base = baseStatus(this);
     return ctx.config.unsplashAccessKey
       ? { ...base, state: 'active' }
       : {

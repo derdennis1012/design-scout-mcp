@@ -1,3 +1,4 @@
+import { baseStatus } from '../adapter.js';
 import type { Adapter, InspirationItem, Kind } from '../types.js';
 import { SourceError } from '../types.js';
 import { decodeEntities, evaluateContentSignals, humanizeSlug } from '../util.js';
@@ -70,11 +71,17 @@ export const landbook: Adapter = {
   id: 'landbook',
   name: 'Land-book',
   kinds: ['websites', 'screens'],
-  access: 'HTML category and section pages only (opt-in, robots.txt respected, 1 request per 2 s)',
-  env: ['DESIGN_SCOUT_ENABLE_LANDBOOK'],
+  access: 'keyless',
+  accessNote: 'HTML category and section pages only (opt-in, robots.txt respected, 1 request per 2 s)',
+  envVars: [
+    { name: 'DESIGN_SCOUT_ENABLE_LANDBOOK', description: 'Set to 1 to enable the Land-book adapter (category and section pages, robots.txt respected).', secret: false },
+  ],
+  terms: 'https://land-book.com/terms',
+  license: 'Designs belong to the respective site owners and studios; title, link and thumbnail only. Opt-in.',
+  rateLimits: '1 request per 2 s; bot challenges are reported, never bypassed.',
   docs: 'https://land-book.com/llms.txt',
   status(ctx) {
-    const base = { id: this.id, name: this.name, kinds: this.kinds, access: this.access, env: this.env, docs: this.docs };
+    const base = baseStatus(this);
     return ctx.config.enableLandbook
       ? {
           ...base,

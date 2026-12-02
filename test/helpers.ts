@@ -3,7 +3,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadConfig } from '../src/config.js';
 import { createHttp } from '../src/http.js';
-import type { Context, RemoteMcp } from '../src/types.js';
+import { baseStatus } from '../src/adapter.js';
+import type { Adapter, Context, RemoteMcp } from '../src/types.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 // Compiled tests run from dist/test, fixtures stay in test/fixtures.
@@ -63,5 +64,27 @@ export function makeCtx(env: Record<string, string>, net: FakeNet, remote?: Remo
       if (!remote) throw new Error('no remote configured');
       return remote;
     },
+  };
+}
+
+/** A complete adapter for registry tests. Override any field. */
+export function stubAdapter(id: string, over: Partial<Adapter> = {}): Adapter {
+  const meta = {
+    id,
+    name: id,
+    kinds: ['websites'] as Adapter['kinds'],
+    access: 'keyless' as const,
+    accessNote: 'test',
+    envVars: [],
+    docs: 'https://x.test',
+    terms: 'https://x.test/terms',
+    license: 'test',
+    rateLimits: 'none',
+    ...over,
+  };
+  return {
+    ...meta,
+    status: () => ({ ...baseStatus(meta), state: 'active' }),
+    ...over,
   };
 }

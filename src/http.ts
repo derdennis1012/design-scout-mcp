@@ -6,6 +6,9 @@ export const CACHE_TTL_MS = 3 * 60 * 1000;
 export const ROBOTS_TTL_MS = 9 * 60 * 1000;
 export const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 export const MAX_REDIRECTS = 3;
+/** Upper bound for the per-request `maxBytes` override. Only endpoints that are known to be large use it. */
+export const HARD_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
+export const DEFAULT_CACHE_TTL_MS = CACHE_TTL_MS;
 const CACHE_MAX_ENTRIES = 100;
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -17,7 +20,12 @@ export interface HttpOptions {
   maxBytes?: number;
 }
 
-type Reply = { status: number; text: string; signals?: Record<string, string> };
+type Reply = { status: number; text: string; signals?: Record<string, string>; retryAfter?: string };
+type RawReply = { status: number; location?: string; text: string; retryAfter?: string };
+interface Init {
+  method?: 'GET' | 'POST';
+  body?: string;
+}
 
 async function readLimited(res: Response, maxBytes: number, host: string): Promise<string> {
   const declared = Number(res.headers.get('content-length'));
@@ -41,8 +49,20 @@ async function readLimited(res: Response, maxBytes: number, host: string): Promi
   return Buffer.concat(chunks).toString('utf8');
 }
 
-/**
- * HTTP helper. The cache keeps responses in memory for a few minutes and nothing else: no disk,
+function parseJsonReply<T>(res: Reply, url: string): T {
+  const host = new URL(url).host;
+  if (res.status < 200 || res.status >= 300) {
+    const wait = res.status === 429 && res.retryAfter ? `; Retry-After: ${res.retryAfter}` : '';
+    throw new SourceError(`HTTP ${res.status} from ${host}${wait}: ${res.text.slice(0, 200)}`, res.status, res.retryAfter);
+  }
+  try {
+    return JSON.parse(res.text) as T;
+  } catch {
+    throw new SourceError(`${host} returned a response that is not JSON`, res.status);
+  }
+}
+
+/** HTTP helper. The cache keeps responses in memory for a few minutes and nothing else: no disk,
  * no image bytes. Redirects are followed by hand (max 3, same host only), so every hop passes the
  * robots.txt check and the per-host throttle again.
  */
@@ -71,10 +91,12 @@ export function createHttp(options: HttpOptions): HttpClient {
   }
 
   /** One request, redirects are returned as they are. */
-  async function once(url: URL, headers: Record<string, string>): Promise<{ status: number; location?: string; text: string }> {
+  async function once(url: URL, headers: Record<string, string>, limit: number, init: Init): Promise<RawReply> {
     let res: Response;
     try {
       res = await fetchImpl(url.toString(), {
+        method: init.method ?? 'GET',
+        body: init.body,
         headers: { 'user-agent': options.userAgent, accept: 'application/json, text/html;q=0.9, */*;q=0.5', ...headers },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         redirect: 'manual',
@@ -88,7 +110,7 @@ export function createHttp(options: HttpOptions): HttpClient {
       return { status: res.status, location, text: '' };
     }
     try {
-      return { status: res.status, text: await readLimited(res, maxBytes, url.host) };
+      return { status: res.status, text: await readLimited(res, limit, url.host), retryAfter: res.headers.get('retry-after') ?? undefined };
     } catch (err) {
       if (err instanceof SourceError) throw err;
       throw new SourceError(`reading the response from ${url.host} failed: ${err instanceof Error ? err.message : String(err)}`);
@@ -113,14 +135,17 @@ export function createHttp(options: HttpOptions): HttpClient {
   async function follow(
     start: URL,
     headers: Record<string, string>,
-    opts: { minIntervalMs?: number; respectRobots?: boolean },
-  ): Promise<{ status: number; text: string }> {
+    opts: { minIntervalMs?: number; respectRobots?: boolean; maxBytes?: number },
+    init: Init = {},
+  ): Promise<RawReply> {
+    const limit = opts.maxBytes ? Math.min(opts.maxBytes, HARD_MAX_RESPONSE_BYTES) : maxBytes;
     let url = start;
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       if (opts.respectRobots) await checkRobots(url, opts.minIntervalMs);
       await throttle(url.host, opts.minIntervalMs);
-      const res = await once(url, headers);
+      const res = await once(url, headers, limit, init);
       if (!res.location) return res;
+      if (init.method === 'POST') throw new SourceError(`${url.host} answered a POST with a redirect; not following it`);
       let next: URL;
       try {
         next = new URL(res.location, url);
@@ -146,10 +171,10 @@ export function createHttp(options: HttpOptions): HttpClient {
       if (hit && hit.expires > now()) return hit.value;
     }
     const res = await follow(parsed, headers, opts);
-    const value: Reply = { ...res, signals: opts.respectRobots ? robots.get(parsed.origin)?.rules.contentSignals : undefined };
+    const value: Reply = { status: res.status, text: res.text, retryAfter: res.retryAfter, signals: opts.respectRobots ? robots.get(parsed.origin)?.rules.contentSignals : undefined };
     if (useCache && res.status >= 200 && res.status < 300) {
       if (cache.size >= CACHE_MAX_ENTRIES) cache.delete(cache.keys().next().value as string);
-      cache.set(key, { expires: now() + CACHE_TTL_MS, value });
+      cache.set(key, { expires: now() + (opts.cacheTtlMs ?? CACHE_TTL_MS), value });
     }
     return value;
   }
@@ -160,14 +185,13 @@ export function createHttp(options: HttpOptions): HttpClient {
     },
     async getJson<T>(url: string, opts?: RequestOpts): Promise<T> {
       const res = await get(url, opts);
-      if (res.status < 200 || res.status >= 300) {
-        throw new SourceError(`HTTP ${res.status} from ${new URL(url).host}: ${res.text.slice(0, 200)}`, res.status);
-      }
-      try {
-        return JSON.parse(res.text) as T;
-      } catch {
-        throw new SourceError(`${new URL(url).host} returned a response that is not JSON`, res.status);
-      }
+      return parseJsonReply<T>(res, url);
+    },
+    async postJson<T>(url: string, body: unknown, opts: RequestOpts = {}): Promise<T> {
+      const parsed = new URL(url);
+      const headers = { 'content-type': 'application/json', ...(opts.headers ?? {}) };
+      const res = await follow(parsed, headers, opts, { method: 'POST', body: JSON.stringify(body) });
+      return parseJsonReply<T>({ status: res.status, text: res.text, retryAfter: res.retryAfter }, url);
     },
   };
 }

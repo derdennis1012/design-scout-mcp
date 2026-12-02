@@ -1,3 +1,4 @@
+import { baseStatus } from '../adapter.js';
 import type { Adapter, Context, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
 import { obj, str, strArray, truncate } from '../util.js';
@@ -46,17 +47,18 @@ export const dribbble: Adapter = {
   id: 'dribbble',
   name: 'Dribbble',
   kinds: ['images'],
-  access: 'Search deep links only; own shots via official API v2 (token). No scraping.',
-  env: ['DRIBBBLE_ACCESS_TOKEN'],
+  access: 'link-only',
+  accessNote: 'Search deep links only; own shots via official API v2 (token). No scraping.',
+  envVars: [
+    { name: 'DRIBBBLE_ACCESS_TOKEN', description: 'Dribbble API v2 token (scope public) for your own shots.', secret: true },
+  ],
+  terms: 'https://dribbble.com/terms',
+  license: 'Dribbble search results are intentionally not fetched; only your own shots are read through the official API.',
+  rateLimits: 'Official API v2 limits apply; one request per call.',
   docs: 'https://developer.dribbble.com/v2/',
   status(ctx) {
     return {
-      id: this.id,
-      name: this.name,
-      kinds: this.kinds,
-      access: this.access,
-      env: this.env,
-      docs: this.docs,
+      ...baseStatus(this),
       state: 'link-only',
       reason: ctx.config.dribbbleAccessToken
         ? 'Not part of search_inspiration. Use dribbble_search_link to open a search in the browser and dribbble_my_shots for your own shots.'
