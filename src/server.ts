@@ -15,10 +15,12 @@ import { redactSecrets, sanitizeItem } from './util.js';
 import type { Context, InspirationItem, SearchKind, SearchParams } from './types.js';
 
 const MAX_LIMIT = 30;
+const MAX_QUERY = 200;
 
 const limit = z.number().int().min(1).max(MAX_LIMIT).default(10).describe('Maximum number of results (1-30).');
 const sources = z
-  .array(z.string())
+  .array(z.string().max(60))
+  .max(40)
   .optional()
   .describe('Restrict the search to these source ids. Use list_sources to see ids and status.');
 const platform = z.enum(['web', 'ios']).optional().describe('Platform filter for screens and flows (Refero). Default web.');
@@ -60,7 +62,7 @@ export function createServer(ctx: Context): McpServer {
       description:
         'Searches all active sources in parallel for design inspiration and returns one unified list. Every result has source, title, original url, image_url, attribution and tags. Always credit the source and attribution when you show a result. Errors of single sources are reported per source and never fail the call.' + FOREIGN + ' kind: screens (app and web UI screens), flows (multi-step journeys), websites, components (design system examples), images (photos and moodboards), styles, icons, fonts, palettes, code-components, design-systems, or any. any covers screens, flows, websites, components, images and styles; ask for the other kinds explicitly (or use search_icons, search_fonts, search_palettes, search_code_components, search_design_systems).',
       inputSchema: {
-        query: z.string().min(2).describe('What to look for, for example "pricing page annual toggle" or "date picker".'),
+        query: z.string().min(2).max(MAX_QUERY).describe('What to look for, for example "pricing page annual toggle" or "date picker".'),
         kind: z.enum(['screens', 'flows', 'websites', 'components', 'images', 'styles', 'icons', 'fonts', 'palettes', 'code-components', 'design-systems', 'any']).default('any'),
         sources,
         limit,
@@ -89,7 +91,7 @@ export function createServer(ctx: Context): McpServer {
       title: 'Search UI components',
       description:
         'Finds examples and guidelines for a UI component (for example "date picker", "combobox", "empty state") across design systems: The Component Gallery and Material Design 3, plus your Figma library if FIGMA_TOKEN and FIGMA_TEAM_ID are set. Returns titles and links only. For installable code use search_code_components.' + FOREIGN,
-      inputSchema: { query: z.string().min(2).describe('Component name.'), limit },
+      inputSchema: { query: z.string().min(2).max(MAX_QUERY).describe('Component name.'), limit },
       annotations: readOnly,
     },
     async (args) => json(await fanOut({ query: args.query, kind: 'components', limit: args.limit }, ctx)),
@@ -102,7 +104,7 @@ export function createServer(ctx: Context): McpServer {
       description:
         'Searches photos and image blocks: Openverse and Wikimedia Commons (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). Always show the attribution of a result and keep its links. Every result states its license: Openverse NC and ND licenses are flagged, set commercial=true to get commercially usable licenses only. Unsplash: call track_image_use when a photo is actually used. Pixabay image URLs are for temporary display only (download before use).' + FOREIGN,
       inputSchema: {
-        query: z.string().min(2),
+        query: z.string().min(2).max(MAX_QUERY),
         limit,
         orientation: z.enum(['landscape', 'portrait', 'squarish']).optional(),
         color: z
@@ -131,8 +133,8 @@ export function createServer(ctx: Context): McpServer {
       description:
         'Required by the Unsplash API guidelines: call this when a photo from search_images is actually used (inserted into a design or downloaded), not for mere previews. Uses the photo id from the result.',
       inputSchema: {
-        photo_id: z.string().min(1).describe('The "id" of an Unsplash result.'),
-        download_location: z.string().optional().describe('Optional: extra.download_location of the result. Must be an api.unsplash.com URL.'),
+        photo_id: z.string().min(1).max(100).describe('The "id" of an Unsplash result.'),
+        download_location: z.string().max(500).optional().describe('Optional: extra.download_location of the result. Must be an api.unsplash.com URL.'),
       },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     },
@@ -153,7 +155,7 @@ export function createServer(ctx: Context): McpServer {
         'Fetches full details for one result by id. Supported sources: refero (type screen, flow or style) and unsplash (photo).' + FOREIGN,
       inputSchema: {
         source: z.enum(['refero', 'unsplash']),
-        id: z.string().min(1),
+        id: z.string().min(1).max(100),
         type: z.enum(['screen', 'flow', 'style']).optional().describe('Only for refero. Default screen.'),
       },
       annotations: readOnly,
@@ -179,7 +181,7 @@ export function createServer(ctx: Context): McpServer {
       title: 'Read an Are.na channel',
       description:
         'Lists the blocks of one public Are.na channel (slug or id, for example "arena-influences"). Works without a token; with ARENA_TOKEN private channels of that account are readable too.' + FOREIGN,
-      inputSchema: { channel: z.string().min(1).describe('Channel slug or numeric id, not a URL.'), limit },
+      inputSchema: { channel: z.string().min(1).max(100).describe('Channel slug or numeric id, not a URL.'), limit },
       annotations: readOnly,
     },
     async (args) => {
@@ -197,7 +199,7 @@ export function createServer(ctx: Context): McpServer {
       title: 'Dribbble search link',
       description:
         'Returns a Dribbble search URL to open in a browser. Dribbble results are intentionally not fetched (Dribbble Terms of Service forbid scraping).',
-      inputSchema: { query: z.string().min(1) },
+      inputSchema: { query: z.string().min(1).max(MAX_QUERY) },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async (args) => {
@@ -233,7 +235,7 @@ export function createServer(ctx: Context): McpServer {
       description:
         'Searches open-source icon sets through Iconify (Lucide, Tabler, Heroicons, Phosphor, Material Symbols, Simple Icons and 200 more). Each result has the icon id ("lucide:arrow-right"), license and author in attribution; use get_icon_svg for the SVG. Brand-logo sets (for example Simple Icons) carry a trademark notice: the file license does not cover the brand.' + FOREIGN,
       inputSchema: {
-        query: z.string().min(2).describe('Icon name or concept, for example "arrow right" or "github".'),
+        query: z.string().min(2).max(MAX_QUERY).describe('Icon name or concept, for example "arrow right" or "github".'),
         limit,
         prefixes: z.array(z.string().regex(/^[a-z0-9-]+$/)).max(20).optional().describe('Restrict to icon sets, for example ["lucide", "tabler"].'),
         sources,
@@ -274,7 +276,7 @@ export function createServer(ctx: Context): McpServer {
       description:
         'Searches fonts in Fontsource, Google Fonts (metadata) and Fontshare. Returns family, category, license, weights and a link; Fontsource results include the npm package (@fontsource/<id>). Metadata and links only, never font files. The same family can appear from several sources.' + FOREIGN,
       inputSchema: {
-        query: z.string().min(2).describe('Family name or part of it, for example "inter" or "mono". Use category to browse a style.'),
+        query: z.string().min(2).max(MAX_QUERY).describe('Family name or part of it, for example "inter" or "mono". Use category to browse a style.'),
         category: z.enum(['serif', 'sans-serif', 'display', 'handwriting', 'monospace']).optional(),
         limit,
         sources,
@@ -296,7 +298,7 @@ export function createServer(ctx: Context): McpServer {
       title: 'Search color palettes',
       description:
         'Finds color palettes: a Lospec palette by name (for example "pico-8"; get-by-name only, there is no search), schemes computed locally when the query contains a hex color (for example "#3366ff"), and Colormind palettes if enabled (non-commercial only). For full control over schemes and WCAG contrast use generate_palette.' + FOREIGN,
-      inputSchema: { query: z.string().min(2).describe('A palette name or a hex color.'), limit, sources },
+      inputSchema: { query: z.string().min(2).max(MAX_QUERY).describe('A palette name or a hex color.'), limit, sources },
       annotations: readOnly,
     },
     async (args) => {
@@ -315,9 +317,9 @@ export function createServer(ctx: Context): McpServer {
       description:
         'Computes color schemes from one base color locally (no external service): analogous, complementary, split-complementary, triadic, tetradic, tints, tones, shades. Every color comes with its WCAG 2 contrast ratio on white and black and the better text color. Optionally checks the contrast against a second color.',
       inputSchema: {
-        color: z.string().describe('Base color as hex, for example "#3366ff" or "36f".'),
+        color: z.string().max(40).describe('Base color as hex, for example "#3366ff" or "36f".'),
         scheme: z.enum([...SCHEMES, 'all']).default('all'),
-        contrast_with: z.string().optional().describe('Second hex color: returns the WCAG contrast between both.'),
+        contrast_with: z.string().max(40).optional().describe('Second hex color: returns the WCAG contrast between both.'),
       },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -348,7 +350,7 @@ export function createServer(ctx: Context): McpServer {
       description:
         'Searches code components: shadcn/ui (and third-party shadcn registries from the official directory), Magic UI, Aceternity UI (metadata only, no code) and 21st.dev (key). Results have the install command and license. Use get_code_component for the source code. With registry set, the items of that third-party registry (for example "@animate-ui") are searched.' + FOREIGN,
       inputSchema: {
-        query: z.string().min(2).describe('Component, for example "date picker" or "marquee".'),
+        query: z.string().min(2).max(MAX_QUERY).describe('Component, for example "date picker" or "marquee".'),
         registry: z.string().regex(/^@?[a-z0-9][a-z0-9._-]{0,60}$/i).optional().describe('Name of a registry from the shadcn directory, for example "@animate-ui".'),
         limit,
         sources,
@@ -394,7 +396,7 @@ export function createServer(ctx: Context): McpServer {
       title: 'Search design systems',
       description:
         'Finds design systems and their documentation: Carbon, Atlassian, Ant Design, Base UI, Chakra UI, Mantine, HeroUI (their llms.txt), Material Design 3 and the UXPin Adele directory of about 100 systems. Returns names, links and short descriptions.' + FOREIGN,
-      inputSchema: { query: z.string().min(2).describe('System name or topic, for example "carbon", "tokens" or "date picker".'), limit, sources },
+      inputSchema: { query: z.string().min(2).max(MAX_QUERY).describe('System name or topic, for example "carbon", "tokens" or "date picker".'), limit, sources },
       annotations: readOnly,
     },
     async (args) => {
@@ -412,7 +414,7 @@ export function createServer(ctx: Context): McpServer {
       title: 'Components of a Figma file',
       description:
         'Lists the published components of one Figma file you can access (FIGMA_TOKEN). file_key is the part after figma.com/design/ in the file URL. The query filters by name and description here, because the Figma API has no search.' + FOREIGN,
-      inputSchema: { file_key: z.string().min(10).max(60), query: z.string().optional(), limit },
+      inputSchema: { file_key: z.string().min(10).max(60), query: z.string().max(MAX_QUERY).optional(), limit },
       annotations: readOnly,
     },
     async (args) => {

@@ -141,3 +141,32 @@ test('search_inspiration with kind any does not search icons, fonts or code comp
   const icons = textOf(await client.callTool({ name: 'search_inspiration', arguments: { query: 'arrow', kind: 'icons', limit: 5 } }));
   assert.ok('iconify' in icons.data.sources);
 });
+
+test('over-long queries and identifiers are rejected before any request is made', async () => {
+  const { client, net } = await connect({}, {});
+  const long = 'a'.repeat(201);
+  const cases: Array<[string, Record<string, unknown>]> = [
+    ['search_inspiration', { query: long }],
+    ['search_components', { query: long }],
+    ['search_images', { query: long }],
+    ['search_icons', { query: long }],
+    ['search_fonts', { query: long }],
+    ['search_palettes', { query: long }],
+    ['search_code_components', { query: long }],
+    ['search_design_systems', { query: long }],
+    ['dribbble_search_link', { query: long }],
+    ['arena_channel_contents', { channel: long }],
+    ['figma_file_components', { file_key: 'abcDEF1234567', query: long }],
+    ['get_item', { source: 'unsplash', id: long }],
+    ['track_image_use', { photo_id: long }],
+    ['generate_palette', { color: 'f'.repeat(41) }],
+    ['search_icons', { query: 'arrow', sources: Array(41).fill('x') }],
+  ];
+  for (const [name, args] of cases) {
+    const res = await client.callTool({ name, arguments: args });
+    assert.equal(res.isError, true, `${name} should reject ${JSON.stringify(args).slice(0, 40)}`);
+  }
+  assert.equal(net.calls.length, 0);
+  const ok = await client.callTool({ name: 'dribbble_search_link', arguments: { query: 'a'.repeat(200) } });
+  assert.equal(ok.isError ?? false, false, '200 characters are still fine');
+});
