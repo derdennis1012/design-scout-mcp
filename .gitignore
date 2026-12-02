@@ -9,3 +9,5 @@ coverage/
 .omc/
 scripts/screenshots/node_modules/
 scripts/screenshots/.tmp/
+site/design-notes/shots/
+site/design-notes/review/

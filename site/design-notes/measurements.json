@@ -1,0 +1,766 @@
+{
+  "welobadge.com": {
+    "title": "Welo Badge | Know who you’re buying from",
+    "body": {
+      "text": "WeloFor BusinessesStandardsNewsroomFree toolsSocial proof sectionsBrowse ready-t",
+      "font": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "22.4px",
+      "ls": "-0.176px",
+      "color": "rgb(10, 10, 10)",
+      "x": 0,
+      "w": 1440,
+      "top": 0
+    },
+    "h1": {
+      "text": "Know who you’re buying from.",
+      "font": "Inter",
+      "size": "80.64px",
+      "weight": "400",
+      "lh": "79.0272px",
+      "ls": "-3.38688px",
+      "color": "rgb(10, 10, 10)",
+      "x": 239,
+      "w": 962,
+      "top": 172
+    },
+    "h2": [
+      {
+        "text": "One badge. Everything behind it.",
+        "font": "Inter",
+        "size": "46.08px",
+        "weight": "500",
+        "lh": "47.0016px",
+        "ls": "-1.56672px",
+        "color": "rgb(10, 10, 10)",
+        "x": 413,
+        "w": 615,
+        "top": 1381
+      },
+      {
+        "text": "Trust you can check.",
+        "font": "Inter",
+        "size": "80.64px",
+        "weight": "400",
+        "lh": "79.0272px",
+        "ls": "-3.38688px",
+        "color": "rgb(10, 10, 10)",
+        "x": 39,
+        "w": 643,
+        "top": 3357
+      },
+      {
+        "text": "Reviews you can actually believe.",
+        "font": "Inter",
+        "size": "46.08px",
+        "weight": "500",
+        "lh": "47.0016px",
+        "ls": "-1.56672px",
+        "color": "rgb(10, 10, 10)",
+        "x": 407,
+        "w": 626,
+        "top": 4545
+      },
+      {
+        "text": "Know more before you buy.",
+        "font": "Inter",
+        "size": "46.08px",
+        "weight": "500",
+        "lh": "47.0016px",
+        "ls": "-1.56672px",
+        "color": "rgb(10, 10, 10)",
+        "x": 461,
+        "w": 518,
+        "top": 5408
+      },
+      {
+        "text": "What the badge means.",
+        "font": "Inter",
+        "size": "46.08px",
+        "weight": "500",
+        "lh": "47.0016px",
+        "ls": "-1.56672px",
+        "color": "rgb(10, 10, 10)",
+        "x": 493,
+        "w": 453,
+        "top": 6313
+      },
+      {
+        "text": "How to know if a Welo Badge is real.",
+        "font": "Inter",
+        "size": "46.08px",
+        "weight": "500",
+        "lh": "47.0016px",
+        "ls": "-1.56672px",
+        "color": "rgb(10, 10, 10)",
+        "x": 381,
+        "w": 679,
+        "top": 7749
+      }
+    ],
+    "p": {
+      "text": "Welo Badge checks online businesses to help you know who you can trust. Tap the ",
+      "font": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "22.72px",
+      "ls": "-0.176px",
+      "color": "rgb(10, 10, 10)",
+      "x": 520,
+      "w": 400,
+      "top": 271
+    },
+    "buttons": [
+      {
+        "text": "Apply now",
+        "h": 34,
+        "w": 97,
+        "radius": "999px",
+        "bg": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "0px none rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "400",
+        "pad": "1px 14px 0px"
+      },
+      {
+        "text": "For Businesses",
+        "h": 60,
+        "w": 1362,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "",
+        "size": "22px",
+        "weight": "500",
+        "pad": "14px 0px"
+      },
+      {
+        "text": "Standards",
+        "h": 60,
+        "w": 1362,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "",
+        "size": "22px",
+        "weight": "500",
+        "pad": "14px 0px"
+      },
+      {
+        "text": "Newsroom",
+        "h": 60,
+        "w": 1362,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "",
+        "size": "22px",
+        "weight": "500",
+        "pad": "14px 0px"
+      },
+      {
+        "text": "Free tools",
+        "h": 60,
+        "w": 1362,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "",
+        "size": "22px",
+        "weight": "500",
+        "pad": "14px 0px"
+      },
+      {
+        "text": "Company",
+        "h": 60,
+        "w": 1362,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "",
+        "size": "22px",
+        "weight": "500",
+        "pad": "14px 0px"
+      }
+    ],
+    "radii": [
+      [
+        "50%",
+        94
+      ],
+      [
+        "999px",
+        66
+      ],
+      [
+        "12px",
+        32
+      ],
+      [
+        "24px",
+        30
+      ],
+      [
+        "10px",
+        23
+      ],
+      [
+        "20px",
+        18
+      ],
+      [
+        "9px",
+        14
+      ],
+      [
+        "14px",
+        5
+      ]
+    ],
+    "backgrounds": [
+      [
+        "rgb(255, 255, 255)",
+        16
+      ],
+      [
+        "rgb(244, 244, 245)",
+        11
+      ],
+      [
+        "rgba(255, 255, 255, 0.82)",
+        6
+      ],
+      [
+        "rgb(236, 236, 238)",
+        4
+      ],
+      [
+        "rgb(247, 245, 255)",
+        1
+      ],
+      [
+        "rgba(10, 10, 10, 0.05)",
+        1
+      ],
+      [
+        "rgb(10, 10, 10)",
+        1
+      ],
+      [
+        "rgba(9, 9, 11, 0.5)",
+        1
+      ]
+    ],
+    "sectionHeights": [
+      1070,
+      288,
+      902,
+      426,
+      622,
+      749,
+      847,
+      904,
+      691,
+      745,
+      691,
+      912,
+      595,
+      1135
+    ],
+    "pageHeight": 13311,
+    "maxContentWidth": 1362
+  },
+  "resend.com": {
+    "title": "Resend · Email for developers",
+    "body": {
+      "text": "((a,b,c,d,e,f,g,h)=>{let i=document.documentElement,j=[\"light\",\"dark\"];function ",
+      "font": "\"Inter Website\"",
+      "size": "16px",
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "color": "rgb(240, 240, 240)",
+      "x": 0,
+      "w": 1440,
+      "top": 0
+    },
+    "h1": {
+      "text": "Email fordevelopers",
+      "font": "domaine",
+      "size": "96px",
+      "weight": "400",
+      "lh": "96px",
+      "ls": "-0.96px",
+      "color": "rgb(240, 240, 240)",
+      "x": 168,
+      "w": 480,
+      "top": 295
+    },
+    "h2": [
+      {
+        "text": "Integrate tonight",
+        "font": "aBCFavorit",
+        "size": "56px",
+        "weight": "400",
+        "lh": "67.2px",
+        "ls": "-2.8px",
+        "color": "rgb(240, 240, 240)",
+        "x": 104,
+        "w": 1232,
+        "top": 1887
+      },
+      {
+        "text": "First-class developer experience",
+        "font": "aBCFavorit",
+        "size": "56px",
+        "weight": "400",
+        "lh": "67.2px",
+        "ls": "-2.8px",
+        "color": "rgb(240, 240, 240)",
+        "x": 104,
+        "w": 1232,
+        "top": 2997
+      },
+      {
+        "text": "Test mode",
+        "font": "aBCFavorit",
+        "size": "20px",
+        "weight": "400",
+        "lh": "26px",
+        "ls": "normal",
+        "color": "rgba(252, 253, 255, 0.937)",
+        "x": 145,
+        "w": 302,
+        "top": 3626
+      },
+      {
+        "text": "Modular webhooks",
+        "font": "aBCFavorit",
+        "size": "20px",
+        "weight": "400",
+        "lh": "26px",
+        "ls": "normal",
+        "color": "rgba(252, 253, 255, 0.937)",
+        "x": 777,
+        "w": 322,
+        "top": 3626
+      },
+      {
+        "text": "Full email control through MCP",
+        "font": "aBCFavorit",
+        "size": "56px",
+        "weight": "400",
+        "lh": "67.2px",
+        "ls": "-2.8px",
+        "color": "rgb(240, 240, 240)",
+        "x": 384,
+        "w": 672,
+        "top": 3963
+      },
+      {
+        "text": "Write using a delightful editor",
+        "font": "aBCFavorit",
+        "size": "56px",
+        "weight": "400",
+        "lh": "67.2px",
+        "ls": "-2.8px",
+        "color": "rgb(240, 240, 240)",
+        "x": 104,
+        "w": 1232,
+        "top": 5175
+      }
+    ],
+    "p": {
+      "text": "The best way to reach humans instead of spam folders. Deliver transactional and ",
+      "font": "\"Inter Website\"",
+      "size": "18px",
+      "weight": "400",
+      "lh": "27px",
+      "ls": "normal",
+      "color": "rgb(161, 164, 165)",
+      "x": 168,
+      "w": 480,
+      "top": 507
+    },
+    "buttons": [
+      {
+        "text": "Features",
+        "h": 58,
+        "w": 100,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(161, 164, 165)",
+        "border": "0px solid rgb(161, 164, 165)",
+        "size": "14px",
+        "weight": "500",
+        "pad": "4px 12px"
+      },
+      {
+        "text": "Company",
+        "h": 58,
+        "w": 106,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(161, 164, 165)",
+        "border": "0px solid rgb(161, 164, 165)",
+        "size": "14px",
+        "weight": "500",
+        "pad": "4px 12px"
+      },
+      {
+        "text": "Enterprise",
+        "h": 58,
+        "w": 111,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(161, 164, 165)",
+        "border": "0px solid rgb(161, 164, 165)",
+        "size": "14px",
+        "weight": "500",
+        "pad": "4px 12px"
+      },
+      {
+        "text": "Help",
+        "h": 58,
+        "w": 73,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(161, 164, 165)",
+        "border": "0px solid rgb(161, 164, 165)",
+        "size": "14px",
+        "weight": "500",
+        "pad": "4px 12px"
+      },
+      {
+        "text": "Docs",
+        "h": 58,
+        "w": 76,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(161, 164, 165)",
+        "border": "0px solid rgb(161, 164, 165)",
+        "size": "14px",
+        "weight": "500",
+        "pad": "4px 12px"
+      },
+      {
+        "text": "AI",
+        "h": 58,
+        "w": 56,
+        "radius": "0px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(161, 164, 165)",
+        "border": "0px solid rgb(161, 164, 165)",
+        "size": "14px",
+        "weight": "500",
+        "pad": "4px 12px"
+      }
+    ],
+    "radii": [
+      [
+        "3.35544e+07px",
+        205
+      ],
+      [
+        "16px",
+        63
+      ],
+      [
+        "6px",
+        60
+      ],
+      [
+        "8px",
+        41
+      ],
+      [
+        "4px",
+        15
+      ],
+      [
+        "24px",
+        12
+      ],
+      [
+        "10px",
+        7
+      ],
+      [
+        "12px",
+        7
+      ]
+    ],
+    "backgrounds": [
+      [
+        "rgb(0, 0, 0)",
+        10
+      ],
+      [
+        "rgb(255, 255, 255)",
+        4
+      ],
+      [
+        "rgba(216, 244, 246, 0.035)",
+        3
+      ],
+      [
+        "oklab(0.999994 0.0000455678 0.0000200868 / 0.05)",
+        2
+      ],
+      [
+        "lab(70.5521 -66.5147 45.8073)",
+        2
+      ],
+      [
+        "rgba(214, 235, 253, 0.19)",
+        1
+      ],
+      [
+        "oklab(0.999994 0.0000455678 0.0000200868 / 0.1)",
+        1
+      ],
+      [
+        "rgba(24, 25, 28, 0.88)",
+        1
+      ]
+    ],
+    "sectionHeights": [
+      900,
+      567,
+      1296,
+      967,
+      1025,
+      1358,
+      899,
+      1367,
+      941,
+      1352,
+      685,
+      702,
+      0
+    ],
+    "pageHeight": 13385,
+    "maxContentWidth": 1284
+  },
+  "linear.app": {
+    "title": "Linear – The system for product development",
+    "body": {
+      "text": "((e,t,n,r,i,a,o,s)=>{let c=document.documentElement,l=[`light`,`dark`];function ",
+      "font": "\"Inter Variable\"",
+      "size": "16px",
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "color": "rgb(247, 248, 248)",
+      "x": 0,
+      "w": 1440,
+      "top": 0
+    },
+    "h1": {
+      "text": "The product development system for teams and agentsThe product developmentsystem",
+      "font": "\"Inter Variable\"",
+      "size": "64px",
+      "weight": "510",
+      "lh": "64px",
+      "ls": "-1.408px",
+      "color": "rgb(247, 248, 248)",
+      "x": 78,
+      "w": 1282,
+      "top": 272
+    },
+    "h2": [
+      {
+        "text": "A new species of product tool. Purpose-built for modern teams with AI workflows ",
+        "font": "\"Inter Variable\"",
+        "size": "48px",
+        "weight": "510",
+        "lh": "48px",
+        "ls": "-1.056px",
+        "color": "rgb(138, 143, 152)",
+        "x": 46,
+        "w": 1250,
+        "top": 1596
+      },
+      {
+        "text": "Intakeand integrations",
+        "font": "\"Inter Variable\"",
+        "size": "48px",
+        "weight": "510",
+        "lh": "48px",
+        "ls": "-1.056px",
+        "color": "rgb(247, 248, 248)",
+        "x": 78,
+        "w": 542,
+        "top": 2674
+      },
+      {
+        "text": "Planningand monitoring",
+        "font": "\"Inter Variable\"",
+        "size": "48px",
+        "weight": "510",
+        "lh": "48px",
+        "ls": "-1.056px",
+        "color": "rgb(247, 248, 248)",
+        "x": 78,
+        "w": 542,
+        "top": 3910
+      },
+      {
+        "text": "AI andautomations",
+        "font": "\"Inter Variable\"",
+        "size": "48px",
+        "weight": "510",
+        "lh": "48px",
+        "ls": "-1.056px",
+        "color": "rgb(247, 248, 248)",
+        "x": 78,
+        "w": 542,
+        "top": 5149
+      },
+      {
+        "text": "Build, review,and ship",
+        "font": "\"Inter Variable\"",
+        "size": "48px",
+        "weight": "510",
+        "lh": "48px",
+        "ls": "-1.056px",
+        "color": "rgb(247, 248, 248)",
+        "x": 78,
+        "w": 542,
+        "top": 6391
+      },
+      {
+        "text": "Changelog",
+        "font": "\"Inter Variable\"",
+        "size": "48px",
+        "weight": "510",
+        "lh": "48px",
+        "ls": "-1.056px",
+        "color": "rgb(247, 248, 248)",
+        "x": 78,
+        "w": 224,
+        "top": 7644
+      }
+    ],
+    "p": {
+      "text": "Purpose-built for planning and building products. Designed for the AI era.",
+      "font": "\"Inter Variable\"",
+      "size": "15px",
+      "weight": "400",
+      "lh": "24px",
+      "ls": "-0.165px",
+      "color": "rgb(138, 143, 152)",
+      "x": 80,
+      "w": 505,
+      "top": 432
+    },
+    "buttons": [
+      {
+        "text": "Skip to content →",
+        "h": 32,
+        "w": 1440,
+        "radius": "0px",
+        "bg": "rgb(94, 106, 210)",
+        "color": "rgb(255, 255, 255)",
+        "border": "0px none rgb(255, 255, 255)",
+        "size": "14px",
+        "weight": "510",
+        "pad": "0px 16px"
+      },
+      {
+        "text": "Sign up",
+        "h": 32,
+        "w": 73,
+        "radius": "9999px",
+        "bg": "rgb(229, 229, 230)",
+        "color": "rgb(8, 9, 10)",
+        "border": "1px solid rgb(229, 229, 230)",
+        "size": "13px",
+        "weight": "510",
+        "pad": "0px 12px"
+      }
+    ],
+    "radii": [
+      [
+        "9999px",
+        86
+      ],
+      [
+        "8px",
+        32
+      ],
+      [
+        "50%",
+        28
+      ],
+      [
+        "4px",
+        22
+      ],
+      [
+        "12px",
+        19
+      ],
+      [
+        "9px",
+        18
+      ],
+      [
+        "6px",
+        14
+      ],
+      [
+        "2px",
+        9
+      ]
+    ],
+    "backgrounds": [
+      [
+        "rgb(15, 16, 17)",
+        29
+      ],
+      [
+        "rgba(255, 255, 255, 0.08)",
+        8
+      ],
+      [
+        "rgb(8, 9, 10)",
+        6
+      ],
+      [
+        "rgba(255, 255, 255, 0.02)",
+        5
+      ],
+      [
+        "rgb(0, 0, 0)",
+        5
+      ],
+      [
+        "rgb(46, 46, 50)",
+        3
+      ],
+      [
+        "rgb(22, 23, 24)",
+        2
+      ],
+      [
+        "rgb(35, 37, 42)",
+        1
+      ]
+    ],
+    "sectionHeights": [
+      0,
+      0,
+      1226,
+      1229,
+      1232,
+      1220,
+      564,
+      228
+    ],
+    "pageHeight": 9990,
+    "maxContentWidth": 1439
+  }
+}
