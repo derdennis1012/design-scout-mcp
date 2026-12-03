@@ -62,6 +62,8 @@ function stage() {
   const components = rec('components');
   const screens = rec('screens');
   const logos = Object.fromEntries(Object.entries(rec('logos')).map(([k, v]) => [k, bareSvg(v.svg)]));
+  const wallFonts = rec('wall-fonts').fonts.filter((f) => existsSync(join(media, `font-${f.id}-600.woff2`)));
+  const wallIcons = rec('wall-icons');
   return {
     calls: {
       fonts: call(fonts),
@@ -88,6 +90,10 @@ function stage() {
     components: components.result.results.map((r) => ({ title: r.title, url: r.url, system: r.extra?.design_system })),
     screens: { sources: screens.result.sources, skipped: screens.result.skipped },
     logos,
+    logoColors: rec('logo-colors'),
+    favicons: rec('favicons'),
+    wallFonts,
+    wallIcons: { queries: wallIcons.queries, icons: wallIcons.icons.map((i) => ({ id: i.id, q: i.query, set: i.set, license: i.license, svg: bareSvg(i.svg) })) },
   };
 }
 

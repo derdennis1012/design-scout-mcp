@@ -8,6 +8,7 @@
   <link rel="canonical" href="<!--@SITE_URL-->">
   <link rel="icon" href="/design-scout-mcp/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="/design-scout-mcp/stage/font-hanken-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Design Scout MCP">
   <meta property="og:description" content="Your agent searches icons, fonts, palettes, components and photos across <!--@N_SOURCES--> sources. Source and license on every result.">
@@ -21,7 +22,7 @@
   </script>
   <script type="module" src="/src/main.js"></script>
 </head>
-<body>
+<body style="--accent:<!--@ACCENT-->">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="hdr">
@@ -31,8 +32,9 @@
         <span>Design Scout</span>
       </a>
       <nav class="hdr-nav" aria-label="Main">
-        <a href="#kinds">What it finds</a>
-        <a href="#sources">Sources</a>
+        <a href="#type">Fonts</a>
+        <a href="#icons">Icons</a>
+        <a href="#try">Try it</a>
         <a href="#install">Install</a>
         <a href="<!--@DOCS_URL-->README.md" rel="noopener">Docs</a>
       </nav>
@@ -43,41 +45,83 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-h">
       <div class="wrap hero-head">
-        <h1 id="hero-h">Design references for coding agents</h1>
-        <p class="lede">An open-source MCP server. Your agent searches icons, fonts, palettes, components and photos, and every result names its source and license.</p>
+        <h1 id="hero-h">Real design references for your coding agent</h1>
+        <p class="lede">An open-source MCP server. Real fonts, icons, palettes, components and photos for your coding agent, each with its source and license.</p>
         <div class="cta">
           <a class="btn btn-ink" href="#install">Add to your agent</a>
-          <a class="btn btn-line" href="<!--@REPO_URL-->" rel="noopener"><!--@LOGO_GITHUB--><span>View on GitHub</span></a>
+          <a class="btn btn-line" href="#try">Try a search</a>
         </div>
       </div>
       <div class="wrap-wide">
         <div class="stage stage-hero">
-<!--@STAGE-->
+<!--@COMPARE-->
         </div>
-        <p class="stage-cap">A recorded session over stdio, replayed. Every icon, font, color, line of code and photo above is the server's real answer.</p>
+        <p class="stage-cap">Same prompt, “Build a pricing page for a note-taking app”. Left: what agents tend to produce on their own. Right: the same page after five design-scout calls. Fonts, colors, icons, card and photo are the recorded answers.</p>
       </div>
     </section>
 
-    <section class="sec" id="sources" aria-labelledby="sources-h">
+    <section class="sec sec-dock" id="sources" aria-labelledby="sources-h">
       <div class="wrap">
-        <div class="sec-head">
-          <h2 id="sources-h">Works with the libraries you already use</h2>
-          <p><!--@N_SOURCES--> sources and seven design systems. <!--@N_KEYFREE--> sources answer without a key; the others use your own key or token.</p>
+        <div class="sec-head"><!--@H_SOURCES-->
+          <p><!--@N_SOURCES--> sources and seven design systems. <!--@N_KEYFREE--> answer without a key.</p>
         </div>
-        <ul class="dock" aria-label="Sources and design systems"><!--@DOCK--></ul>
-        <p class="dock-foot">Logos are trademarks of their owners and appear here to name the source. <a href="<!--@DOCS_URL-->SOURCES.md">Licenses, terms and limits per source</a></p>
+      </div>
+      <div class="dock-wrap">
+        <ul class="dock" aria-label="Sources and design systems" data-dock><!--@DOCK--></ul>
+      </div>
+      <p class="wrap dock-foot">Also <!--@DOCK_REST-->. Logos are trademarks of their owners. <a href="<!--@DOCS_URL-->SOURCES.md">Licenses, terms and limits per source</a></p>
+    </section>
+
+    <section class="sec sec-type" id="type" aria-labelledby="type-h">
+      <div class="wrap sec-head sec-head-left"><!--@H_TYPE-->
+        <p>Fontsource, Google Fonts and Fontshare in one call, with the license of each family. Scroll through what six searches returned.</p>
+      </div>
+      <div class="ts" data-ts>
+        <div class="ts-sticky">
+<!--@TYPE-->
+          <div class="ts-bar" aria-hidden="true"><i data-ts-bar></i></div>
+        </div>
       </div>
     </section>
 
-    <section class="sec sec-kinds" id="kinds" aria-labelledby="kinds-h">
-      <div class="wrap-wide">
-        <div class="stage stage-kinds">
-          <div class="sec-head sec-head-stage">
-            <h2 id="kinds-h">One search for each part of an interface</h2>
-            <p>Each tab is a recorded answer from the sources that need no key.</p>
+    <section class="sec sec-icons" id="icons" aria-labelledby="icons-h">
+      <div class="wrap">
+        <div class="sec-head sec-head-left sec-head-row">
+          <div><!--@H_ICONS-->
+            <p>Lucide, Tabler and Phosphor through Iconify, each with its license. Hover an icon for its name.</p>
           </div>
-          <div class="kinds">
-<!--@KINDS-->
+          <div class="seg" role="group" aria-label="Order the icons" data-wall-ctl hidden>
+            <button type="button" data-order="shuffle" aria-pressed="false">Mixed</button>
+            <button type="button" data-order="q" aria-pressed="true">By search</button>
+            <button type="button" data-order="set" aria-pressed="false">By set</button>
+          </div>
+        </div>
+        <ul class="wall" data-wall aria-label="Icons returned by search_icons"><!--@WALL--></ul>
+        <p class="wall-tip" data-wall-tip aria-live="polite"><!--@WALL_NOTE--></p>
+      </div>
+    </section>
+
+    <section class="sec sec-try" id="try" aria-labelledby="try-h">
+      <div class="wrap-wide">
+        <div class="stage stage-try">
+          <div class="sec-head"><!--@H_TRY-->
+            <p>These searches go straight from your browser to the public APIs that design-scout also uses. In your editor, the agent gets the same results through MCP.</p>
+          </div>
+          <div class="pg" data-pg>
+            <form class="pg-bar" role="search" data-pg-form>
+              <div class="pg-kinds" role="radiogroup" aria-label="What to search">
+                <label><input type="radio" name="kind" value="icons" checked><span>Icons</span></label>
+                <label><input type="radio" name="kind" value="fonts"><span>Fonts</span></label>
+                <label><input type="radio" name="kind" value="photos"><span>Photos</span></label>
+                <label><input type="radio" name="kind" value="components"><span>Components</span></label>
+                <label><input type="radio" name="kind" value="palette"><span>Palette</span></label>
+              </div>
+              <label class="pg-input"><span class="sr-only">Search</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" name="q" value="check" autocomplete="off" spellcheck="false" data-pg-q></label>
+              <button type="submit" class="btn btn-ink pg-go">Search</button>
+            </form>
+            <div class="pg-head"><p class="pg-call" data-pg-call><code>search_icons</code>(query “check”) · recorded</p><p class="pg-src" data-pg-src>Iconify</p></div>
+            <ul class="pg-res pg-res-icons" data-pg-res aria-live="polite"><!--@PLAYGROUND--></ul>
+            <noscript><p class="pg-note">The live search needs JavaScript. Above is a recorded answer.</p></noscript>
           </div>
         </div>
       </div>
@@ -85,8 +129,7 @@
 
     <section class="sec" id="results" aria-labelledby="results-h">
       <div class="wrap">
-        <div class="sec-head sec-head-left">
-          <h2 id="results-h">Each result says where it came from</h2>
+        <div class="sec-head sec-head-left"><!--@H_RESULTS-->
           <p>License, creator and the original link travel with the asset, so the agent can credit it and you can check it.</p>
         </div>
         <div class="results"><!--@ANATOMY--></div>
@@ -95,8 +138,7 @@
 
     <section class="sec sec-install" id="install" aria-labelledby="install-h">
       <div class="wrap">
-        <div class="sec-head sec-head-left">
-          <h2 id="install-h">Add it to your client</h2>
+        <div class="sec-head sec-head-left"><!--@H_INSTALL-->
           <p>Node.js 20 or newer. The first search works without any key.</p>
         </div>
         <ol class="steps">
@@ -134,6 +176,7 @@
       <div class="ftr-brand">
         <a class="brand" href="#top"><img src="/design-scout-mcp/img/mark-mono-black.svg" alt="" width="22" height="22"><span>Design Scout</span></a>
         <p>MIT licensed, v<!--@VERSION-->. Made by <a href="https://qadsoft.dev/projects/design-scout-mcp" rel="noopener">QAD Soft</a>.</p>
+        <p class="ftr-self">This page uses its own results: the accent <span class="ftr-sw"></span><!--@ACCENT--> comes from generate_palette, the headings are set in fonts from search_fonts.</p>
         <p class="support">Free to use. If it saves you time, <a class="coffee" href="https://buymeacoffee.com/qadsoft" rel="noopener"><!--@LOGO_COFFEE-->buy me a coffee</a>.</p>
       </div>
       <nav class="ftr-cols" aria-label="Footer">

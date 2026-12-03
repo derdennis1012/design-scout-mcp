@@ -1,0 +1,103 @@
+{
+  "tool": "search_fonts",
+  "queries": [
+    "grotesk",
+    "serif",
+    "mono",
+    "display",
+    "slab",
+    "sans"
+  ],
+  "fonts": [
+    {
+      "query": "grotesk",
+      "id": "familjen-grotesk",
+      "family": "Familjen Grotesk",
+      "category": "sans-serif",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/familjen-grotesk",
+      "install": "npm install @fontsource/familjen-grotesk"
+    },
+    {
+      "query": "grotesk",
+      "id": "hanken-grotesk",
+      "family": "Hanken Grotesk",
+      "category": "sans-serif",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/hanken-grotesk",
+      "install": "npm install @fontsource/hanken-grotesk"
+    },
+    {
+      "query": "grotesk",
+      "id": "host-grotesk",
+      "family": "Host Grotesk",
+      "category": "sans-serif",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/host-grotesk",
+      "install": "npm install @fontsource/host-grotesk"
+    },
+    {
+      "query": "grotesk",
+      "id": "schibsted-grotesk",
+      "family": "Schibsted Grotesk",
+      "category": "sans-serif",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/schibsted-grotesk",
+      "install": "npm install @fontsource/schibsted-grotesk"
+    },
+    {
+      "query": "serif",
+      "id": "abhaya-libre",
+      "family": "Abhaya Libre",
+      "category": "serif",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/abhaya-libre",
+      "install": "npm install @fontsource/abhaya-libre"
+    },
+    {
+      "query": "serif",
+      "id": "alegreya",
+      "family": "Alegreya",
+      "category": "serif",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/alegreya",
+      "install": "npm install @fontsource/alegreya"
+    },
+    {
+      "query": "mono",
+      "id": "azeret-mono",
+      "family": "Azeret Mono",
+      "category": "monospace",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/azeret-mono",
+      "install": "npm install @fontsource/azeret-mono"
+    },
+    {
+      "query": "mono",
+      "id": "chivo-mono",
+      "family": "Chivo Mono",
+      "category": "monospace",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/chivo-mono",
+      "install": "npm install @fontsource/chivo-mono"
+    },
+    {
+      "query": "slab",
+      "id": "epunda-slab",
+      "family": "Epunda Slab",
+      "category": "serif",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/epunda-slab",
+      "install": "npm install @fontsource/epunda-slab"
+    },
+    {
+      "query": "sans",
+      "id": "42dot-sans",
+      "family": "42dot Sans",
+      "category": "sans-serif",
+      "license": "OFL-1.1",
+      "url": "https://fontsource.org/fonts/42dot-sans",
+      "install": "npm install @fontsource/42dot-sans"
+    }
+  ]
+}

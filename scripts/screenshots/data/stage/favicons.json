@@ -1,0 +1,42 @@
+{
+  "arena": {
+    "file": "favicon-arena.png",
+    "from": "https://www.are.na/apple-touch-icon.png"
+  },
+  "refero": {
+    "file": "favicon-refero.png",
+    "from": "https://refero.design/apple-icon-57x57.png"
+  },
+  "lazyweb": {
+    "file": "favicon-lazyweb.png",
+    "from": "https://www.lazyweb.com/apple-icon.png?apple-icon.0fp8-ve0z52z4.png"
+  },
+  "mobbin": {
+    "file": "favicon-mobbin.png",
+    "from": "https://mobbin.com/mobbin-marketing-pages/images/apple-touch-icon.png"
+  },
+  "component.gallery": {
+    "file": "favicon-component.gallery.png",
+    "from": "https://component.gallery/apple-touch-icon.png"
+  },
+  "magicui": {
+    "file": "favicon-magicui.png",
+    "from": "https://magicui.design/favicon.ico?favicon.2i_1dllw8049l.ico"
+  },
+  "aceternity": {
+    "file": "favicon-aceternity.png",
+    "from": "https://ui.aceternity.com/apple-icon.png?2deb28af3ac52d4d"
+  },
+  "21st": {
+    "file": "favicon-21st.png",
+    "from": "https://21st.dev/apple-touch-icon.png"
+  },
+  "fontsource": {
+    "file": "favicon-fontsource.png",
+    "from": "https://fontsource.org/apple-touch-icon.png"
+  },
+  "fontshare": {
+    "file": "favicon-fontshare.png",
+    "from": "https://www.fontshare.com/static/favicon.png"
+  }
+}

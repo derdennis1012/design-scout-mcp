@@ -35,7 +35,7 @@ for (const [vp, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]]
     await page.waitForTimeout(800);
     const checks = await page.evaluate(() => {
       const doc = document.documentElement;
-      const wide = [...document.querySelectorAll('body *')].filter((el) => el.getBoundingClientRect().right > doc.clientWidth + 1 && getComputedStyle(el).position !== 'fixed' && !el.closest('.ktabs') && !el.closest('pre')).slice(0, 8).map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} right=${Math.round(el.getBoundingClientRect().right)}`);
+      const wide = [...document.querySelectorAll('body *')].filter((el) => el.getBoundingClientRect().right > doc.clientWidth + 1 && getComputedStyle(el).position !== 'fixed' && !el.closest('.ktabs') && !el.closest('.pg-kinds') && !el.closest('pre')).slice(0, 8).map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} right=${Math.round(el.getBoundingClientRect().right)}`);
       const broken = [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src);
       const noAlt = [...document.images].filter((i) => !i.hasAttribute('alt')).map((i) => i.src);
       return { scrollW: doc.scrollWidth, clientW: doc.clientWidth, wide, broken, noAlt };

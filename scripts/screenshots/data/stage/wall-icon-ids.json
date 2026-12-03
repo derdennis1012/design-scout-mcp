@@ -1,0 +1,3770 @@
+[
+  {
+    "id": "tabler:home",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-filled",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:home",
+    "query": "home",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:home-2",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-2-filled",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-x",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-up",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-cog",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-dot",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-eco",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-key",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-off",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-pin",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-bolt",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-down",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-edit",
+    "query": "home",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:search-filled",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:search",
+    "query": "search",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:search-x",
+    "query": "search",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:eye-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:search-off",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:tag-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bell-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:cash-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:flag-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:home-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:link-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:list-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:lock-search",
+    "query": "search",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:user",
+    "query": "user",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:user-filled",
+    "query": "user",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:user",
+    "query": "user",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:user-round",
+    "query": "user",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:user",
+    "query": "user",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:user-bold",
+    "query": "user",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:user-duotone",
+    "query": "user",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:user-fill",
+    "query": "user",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:user-light",
+    "query": "user",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:user-thin",
+    "query": "user",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:user-x",
+    "query": "user",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:user-x",
+    "query": "user",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:user-up",
+    "query": "user",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:user-cog",
+    "query": "user",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:user-key",
+    "query": "user",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:user-off",
+    "query": "user",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings-filled",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:settings",
+    "query": "settings",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:settings-2",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings-2-filled",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings-x",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:settings-2",
+    "query": "settings",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:settings-ai",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings-ai-filled",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings-up",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings-cog",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings-key",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings-off",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:settings-pin",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-settings",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-settings-filled",
+    "query": "settings",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bell",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bell-filled",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:bell",
+    "query": "bell",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:bell",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bell-bold",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bell-duotone",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bell-fill",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bell-light",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bell-thin",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:bell-x",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bell-x-filled",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bell-z",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bell-z-filled",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "ph:bell-z",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bell-z-bold",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bell-z-duotone",
+    "query": "bell",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:mail",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:mail-filled",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:mail",
+    "query": "mail",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:mail-x",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:mail-x",
+    "query": "mail",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:mail-ai",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:mail-up",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:mail-cog",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:mail-key",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:mail-off",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:mail-pin",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:mail-dot",
+    "query": "mail",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:mail-pen",
+    "query": "mail",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:mail-bolt",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:mail-code",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:mail-down",
+    "query": "mail",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:calendar",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:calendar-filled",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:calendar",
+    "query": "calendar",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:calendar",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:calendar-bold",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:calendar-duotone",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:calendar-fill",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:calendar-light",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:calendar-thin",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:calendar-x",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:calendar-1",
+    "query": "calendar",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:calendar-x",
+    "query": "calendar",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:calendar-x",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:calendar-x-bold",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:calendar-x-duotone",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:calendar-x-fill",
+    "query": "calendar",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:chart-line",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:chart-line",
+    "query": "chart",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:chart-line",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:chart-bar",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:chart-pie",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:chart-pie-filled",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:chart-ppf",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:chart-bar",
+    "query": "chart",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:chart-pie",
+    "query": "chart",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:chart-bar",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:chart-bar-bold",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:chart-bar-duotone",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:chart-bar-fill",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:chart-bar-light",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:chart-bar-thin",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:chart-pie",
+    "query": "chart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:garden-cart",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:garden-cart-filled",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:shopping-cart",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:shopping-cart-filled",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:shopping-cart",
+    "query": "cart",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:shopping-cart",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:shopping-cart-bold",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:shopping-cart-duotone",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:shopping-cart-fill",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:shopping-cart-light",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:shopping-cart-thin",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:garden-cart-off",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:shopping-cart-x",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:shopping-cart-up",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:shopping-cart-cog",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:shopping-cart-key",
+    "query": "cart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:heart",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:heart-filled",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:heart",
+    "query": "heart",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:heart",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:heart-bold",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:heart-duotone",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:heart-fill",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:heart-light",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:heart-thin",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:heart-x",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:heart-x",
+    "query": "heart",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:heart-up",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:eye-heart",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:heart-cog",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:heart-key",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:heart-off",
+    "query": "heart",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:star",
+    "query": "star",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:star-filled",
+    "query": "star",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:star",
+    "query": "star",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:star",
+    "query": "star",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:star-bold",
+    "query": "star",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:star-duotone",
+    "query": "star",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:star-fill",
+    "query": "star",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:star-light",
+    "query": "star",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:star-thin",
+    "query": "star",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "lucide:star-x",
+    "query": "star",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:eye-star",
+    "query": "star",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-star",
+    "query": "star",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:star-off",
+    "query": "star",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:tag-star",
+    "query": "star",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:star-off",
+    "query": "star",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:bell-star",
+    "query": "star",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file",
+    "query": "file",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-filled",
+    "query": "file",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:file",
+    "query": "file",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:file",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:file-bold",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:file-duotone",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:file-fill",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:file-light",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:file-thin",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:file-x",
+    "query": "file",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-x-filled",
+    "query": "file",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:file-x",
+    "query": "file",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:file-c",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:file-c-bold",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:file-c-duotone",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:file-c-fill",
+    "query": "file",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:folder",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:folder-filled",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:folder",
+    "query": "folder",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:folder",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:folder-bold",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:folder-duotone",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:folder-fill",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:folder-light",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:folder-thin",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:folder-x",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:folder-x",
+    "query": "folder",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:folder-ai",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:folder-up",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:folder-up",
+    "query": "folder",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:folder-cog",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:folder-key",
+    "query": "folder",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:camera",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:camera-filled",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:camera",
+    "query": "camera",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:camera",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:camera-bold",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:camera-duotone",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:camera-fill",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:camera-light",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:camera-thin",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:camera-x",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:camera-ai",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:camera-up",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:camera-cog",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:camera-key",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:camera-off",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:camera-pin",
+    "query": "camera",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:image",
+    "query": "image",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:image",
+    "query": "image",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:image-bold",
+    "query": "image",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:image-duotone",
+    "query": "image",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:image-fill",
+    "query": "image",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:image-light",
+    "query": "image",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:image-thin",
+    "query": "image",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "lucide:image-up",
+    "query": "image",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:image-off",
+    "query": "image",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:book-image",
+    "query": "image",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:file-image",
+    "query": "image",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:image-down",
+    "query": "image",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:image-play",
+    "query": "image",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:image-plus",
+    "query": "image",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:file-image",
+    "query": "image",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:file-image-bold",
+    "query": "image",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:lock",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:lock-filled",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:lock",
+    "query": "lock",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:lock",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:lock-bold",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:lock-duotone",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:lock-fill",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:lock-light",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:lock-thin",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:lock-x",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:lock-up",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:lock-cog",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:lock-key",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:lock-off",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:lock-pin",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-lock",
+    "query": "lock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:cloud",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:cloud-filled",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:cloud",
+    "query": "cloud",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:cloud",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-bold",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-duotone",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-fill",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-light",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-thin",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:cloud-x",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "ph:cloud-x",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-x-bold",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-x-duotone",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-x-fill",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-x-light",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:cloud-x-thin",
+    "query": "cloud",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:download",
+    "query": "download",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:download-filled",
+    "query": "download",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:download",
+    "query": "download",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:download",
+    "query": "download",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:download-bold",
+    "query": "download",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:download-duotone",
+    "query": "download",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:download-fill",
+    "query": "download",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:download-light",
+    "query": "download",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:download-thin",
+    "query": "download",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:download-off",
+    "query": "download",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:book-download",
+    "query": "download",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-download",
+    "query": "download",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-download-filled",
+    "query": "download",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:cloud-download",
+    "query": "download",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:world-download",
+    "query": "download",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:cloud-download",
+    "query": "download",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:upload",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:upload",
+    "query": "upload",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:upload",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:upload-bold",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:upload-duotone",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:upload-fill",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:upload-light",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:upload-thin",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:book-upload",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-upload",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-upload-filled",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:cloud-upload",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:world-upload",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:cloud-upload",
+    "query": "upload",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:upload-simple",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:upload-simple-bold",
+    "query": "upload",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:share",
+    "query": "share",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:share",
+    "query": "share",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:share",
+    "query": "share",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:share-bold",
+    "query": "share",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:share-duotone",
+    "query": "share",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:share-fill",
+    "query": "share",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:share-light",
+    "query": "share",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:share-thin",
+    "query": "share",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:share-2",
+    "query": "share",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:share-3",
+    "query": "share",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:share-3-filled",
+    "query": "share",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:share-2",
+    "query": "share",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:eye-share",
+    "query": "share",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-share",
+    "query": "share",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:share-off",
+    "query": "share",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:tag-share",
+    "query": "share",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:trash",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:trash-filled",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:trash",
+    "query": "trash",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:trash",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:trash-bold",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:trash-duotone",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:trash-fill",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:trash-light",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:trash-thin",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:trash-x",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:trash-x-filled",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:trash-off",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:trash-off",
+    "query": "trash",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:trash-leaf",
+    "query": "trash",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:trash-simple",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:trash-simple-bold",
+    "query": "trash",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:edit",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:edit-filled",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:edit",
+    "query": "edit",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:edit-2",
+    "query": "edit",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:edit-3",
+    "query": "edit",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:edit-off",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:eye-edit",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:cash-edit",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:edit-bulk",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:mood-edit",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:user-edit",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:file-edit",
+    "query": "edit",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:clock-edit",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:photo-edit",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:edit-circle",
+    "query": "edit",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-filled",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-2",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-x",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-up",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-2-x",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-cog",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-key",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-off",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-pin",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-2-up",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-bolt",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-code",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-down",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-edit",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:filter-plus",
+    "query": "filter",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-filled",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:map",
+    "query": "map",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:map-2",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-x",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-up",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-cog",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-key",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-off",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-pin",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-pin-filled",
+    "query": "map",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:map-pin",
+    "query": "map",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:map-pin",
+    "query": "map",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:map-pin-bold",
+    "query": "map",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:map-pin-duotone",
+    "query": "map",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:map-pin-fill",
+    "query": "map",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:phone",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:phone-filled",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:phone",
+    "query": "phone",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:phone",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:phone-bold",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:phone-duotone",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:phone-fill",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:phone-light",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:phone-thin",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:phone-x",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:phone-x-filled",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "ph:phone-x",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:phone-x-bold",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:phone-x-duotone",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:phone-x-fill",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:phone-x-light",
+    "query": "phone",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:message",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-filled",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-2",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-2-filled",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-x",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-ai",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-up",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-2-x",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-cog",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-key",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-off",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-pin",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-2-ai",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-2-up",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-bolt",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:message-code",
+    "query": "message",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bookmark",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bookmark-filled",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:bookmark",
+    "query": "bookmark",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:bookmark",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bookmark-bold",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bookmark-duotone",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bookmark-fill",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bookmark-light",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:bookmark-thin",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:bookmark-x",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:bookmark-x",
+    "query": "bookmark",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:bookmark-ai",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bookmark-up",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bookmark-cog",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bookmark-off",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:bookmark-pin",
+    "query": "bookmark",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:clock",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:clock-filled",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:clock",
+    "query": "clock",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:clock",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:clock-bold",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:clock-duotone",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:clock-fill",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:clock-light",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:clock-thin",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:clock-2",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:clock-2-filled",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:clock-x",
+    "query": "clock",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:clock-1",
+    "query": "clock",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:clock-2",
+    "query": "clock",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:clock-3",
+    "query": "clock",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:clock-4",
+    "query": "clock",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:link",
+    "query": "link",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:link-filled",
+    "query": "link",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:link",
+    "query": "link",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:link",
+    "query": "link",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:link-bold",
+    "query": "link",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:link-duotone",
+    "query": "link",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:link-fill",
+    "query": "link",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:link-light",
+    "query": "link",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:link-thin",
+    "query": "link",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:link-x",
+    "query": "link",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:link-up",
+    "query": "link",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:link-cog",
+    "query": "link",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:link-off",
+    "query": "link",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:link-pin",
+    "query": "link",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:link-off",
+    "query": "link",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:home-link",
+    "query": "link",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:globe",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:globe-filled",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:globe",
+    "query": "globe",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:globe",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:globe-bold",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:globe-duotone",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:globe-fill",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:globe-light",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:globe-thin",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "lucide:globe-2",
+    "query": "globe",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:globe-x",
+    "query": "globe",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:globe-x",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:globe-x-bold",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:globe-x-duotone",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:globe-x-fill",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:globe-x-light",
+    "query": "globe",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:credit-card",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:credit-card-filled",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:credit-card",
+    "query": "credit card",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:credit-card",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:credit-card-bold",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:credit-card-duotone",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:credit-card-fill",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:credit-card-light",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:credit-card-thin",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "lucide:credit-card-x",
+    "query": "credit card",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:credit-card-off",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:credit-card-pay",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:credit-card-hand",
+    "query": "credit card",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:credit-card-plus",
+    "query": "credit card",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:credit-card-check",
+    "query": "credit card",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:credit-card-minus",
+    "query": "credit card",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:tag",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:tag-filled",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:tag",
+    "query": "tag",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:tag",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:tag-bold",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:tag-duotone",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:tag-fill",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:tag-light",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:tag-thin",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:tag-x",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:tag-x",
+    "query": "tag",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:tag-up",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:tag-cog",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:tag-off",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:tag-pin",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:tag-bolt",
+    "query": "tag",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-x",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:music-3",
+    "query": "music",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:music-up",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-cog",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-key",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-off",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-pin",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-music",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:file-music-filled",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-bolt",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-code",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-down",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-plus",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:music-star",
+    "query": "music",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:file-music",
+    "query": "music",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:sun",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:sun-filled",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:sun",
+    "query": "sun",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:sun",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:sun-bold",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:sun-duotone",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:sun-fill",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:sun-light",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:sun-thin",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:sun-low",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:sun-low-filled",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:sun-off",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:sun-dim",
+    "query": "sun",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:sun-dim",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:sun-dim-bold",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:sun-dim-duotone",
+    "query": "sun",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:moon",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:moon-filled",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:moon",
+    "query": "moon",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:moon",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:moon-bold",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:moon-duotone",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:moon-fill",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:moon-light",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:moon-thin",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:moon-2",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:moon-off",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:sun-moon",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:sun-moon",
+    "query": "moon",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:haze-moon",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:moon-star",
+    "query": "moon",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:moon-stars",
+    "query": "moon",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:zap",
+    "query": "zap",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:zap-off",
+    "query": "zap",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:plug-zap",
+    "query": "zap",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:database-zap",
+    "query": "zap",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:brand-zapier",
+    "query": "zap",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:layers",
+    "query": "layers",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:layers-2",
+    "query": "layers",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:layers-off",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:layers-plus",
+    "query": "layers",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:layers-union",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:layers-union-filled",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:layers-minus",
+    "query": "layers",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:layers-linked",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:layers-selected",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:layers-subtract",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:layers-arrow-up",
+    "query": "layers",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:layers-intersect",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:layers-difference",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:layers-difference-filled",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:layers-arrow-down",
+    "query": "layers",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:layers-intersect-2",
+    "query": "layers",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:grid-3x3",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:grid-4x4",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:grid-2x2",
+    "query": "grid",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:grid-3x2",
+    "query": "grid",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:grid-3x3",
+    "query": "grid",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:grid-dots",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:grid-scan",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "ph:grid-four",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:grid-four-bold",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:grid-four-duotone",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:grid-four-fill",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:grid-four-light",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:grid-four-thin",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:grid-nine",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:grid-nine-bold",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:grid-nine-duotone",
+    "query": "grid",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:arrow-up",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:arrow-up",
+    "query": "arrow",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:arrow-up",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:arrow-up-bold",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:arrow-up-duotone",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:arrow-up-fill",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:arrow-up-light",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:arrow-up-thin",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "lucide:bow-arrow",
+    "query": "arrow",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:arrow-back",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:arrow-down",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:arrow-fork",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:arrow-left",
+    "query": "arrow",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:a-arrow-up",
+    "query": "arrow",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:arrow-down",
+    "query": "arrow",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:arrow-left",
+    "query": "arrow",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "tabler:check",
+    "query": "check",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:check-filled",
+    "query": "check",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:check",
+    "query": "check",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "lucide:check-line",
+    "query": "check",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:check",
+    "query": "check",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:check-bold",
+    "query": "check",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:check-duotone",
+    "query": "check",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:check-fill",
+    "query": "check",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:check-light",
+    "query": "check",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:check-thin",
+    "query": "check",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "tabler:eye-check",
+    "query": "check",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:map-check",
+    "query": "check",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "tabler:tag-check",
+    "query": "check",
+    "license": "MIT",
+    "set": "Tabler Icons"
+  },
+  {
+    "id": "lucide:bot-check",
+    "query": "check",
+    "license": "ISC",
+    "set": "Lucide"
+  },
+  {
+    "id": "ph:check-fat",
+    "query": "check",
+    "license": "MIT",
+    "set": "Phosphor"
+  },
+  {
+    "id": "ph:check-fat-bold",
+    "query": "check",
+    "license": "MIT",
+    "set": "Phosphor"
+  }
+]

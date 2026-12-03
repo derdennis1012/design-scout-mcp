@@ -27,9 +27,9 @@
 
 <!-- Hero: the website stage, rendered by scripts/screenshots/stage.mjs from a recorded stdio session -->
 <p align="center">
-  <a href="https://derdennis1012.github.io/design-scout-mcp/"><img src="https://raw.githubusercontent.com/derdennis1012/design-scout-mcp/main/assets/screenshots/stage.png" alt="An agent building a pricing page calls search_fonts, generate_palette, search_icons, get_code_component, search_images and search_design_systems. The real results appear next to the calls: three grotesk typefaces with OFL license, an analogous palette with contrast ratios, check icons from Tabler, Lucide and Phosphor, the shadcn/ui card code, CC0 desk photos and switch pages from Carbon, Ant Design, Base UI and Mantine." width="100%"></a>
+  <a href="https://derdennis1012.github.io/design-scout-mcp/"><img src="https://raw.githubusercontent.com/derdennis1012/design-scout-mcp/main/assets/screenshots/stage.png" alt="The same pricing page twice, split by a slider. Left, without design references: purple gradient, emoji icons, glowing pill buttons and the headline Unlock your potential. Right, with design-scout: Hanken Grotesk (OFL-1.1) from search_fonts, the #3d5afe palette from generate_palette, Lucide check icons from search_icons, the shadcn/ui card from get_code_component and a CC0 desk photo from search_images. Each element is labelled with the call that delivered it." width="100%"></a>
 </p>
-<p align="center"><sub>A session recorded over stdio without any API key (<a href="scripts/screenshots">how the images are made</a>). Every font, color, icon, line of code and photo is the server's real answer.</sub></p>
+<p align="center"><sub>Same prompt, &ldquo;Build a pricing page&rdquo;. The right half uses five answers recorded over stdio without any API key (<a href="scripts/screenshots">how the images are made</a>). Font, colors, icons, card and photo are the server's real results.</sub></p>
 
 ## What you can do
 
