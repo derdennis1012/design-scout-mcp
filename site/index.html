@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Set before the styles apply, so the fonts found by search_fonts are only fetched when their section comes near. -->
+  <script>document.documentElement.classList.add('js')</script>
   <title>Design Scout MCP: design references for coding agents</title>
   <meta name="description" content="An open-source MCP server that lets AI agents search icons, fonts, color palettes, code components, design systems and photos across <!--@N_SOURCES--> sources. Runs locally. Every result names its source and license.">
   <link rel="canonical" href="<!--@SITE_URL-->">
   <link rel="icon" href="/design-scout-mcp/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff">
-  <link rel="preload" href="/design-scout-mcp/stage/font-hanken-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="color-scheme" content="light">
+  <link rel="preload" href="./node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Design Scout MCP">
   <meta property="og:description" content="Your agent searches icons, fonts, palettes, components and photos across <!--@N_SOURCES--> sources. Source and license on every result.">
@@ -56,7 +59,7 @@
         <div class="stage stage-hero">
 <!--@COMPARE-->
         </div>
-        <p class="stage-cap">Same prompt, “Build a pricing page for a note-taking app”. Left: what agents tend to produce on their own. Right: the same page after five design-scout calls. Fonts, colors, icons, card and photo are the recorded answers.</p>
+        <p class="stage-cap">Same prompt, “Build a pricing page for a note-taking app”. Without references: what agents tend to produce on their own. With design-scout: the same page after five calls. Fonts, colors, icons, card and photo are the recorded answers.</p>
       </div>
     </section>
 
@@ -74,13 +77,10 @@
 
     <section class="sec sec-type" id="type" aria-labelledby="type-h">
       <div class="wrap sec-head sec-head-left"><!--@H_TYPE-->
-        <p>Fontsource, Google Fonts and Fontshare in one call, with the license of each family. Scroll through what six searches returned.</p>
+        <p>Fontsource, Google Fonts and Fontshare in one call, with the license of each family. Here is what six searches returned. Pick one, or type your own line.</p>
       </div>
       <div class="ts" data-ts>
-        <div class="ts-sticky">
 <!--@TYPE-->
-          <div class="ts-bar" aria-hidden="true"><i data-ts-bar></i></div>
-        </div>
       </div>
     </section>
 
@@ -88,7 +88,7 @@
       <div class="wrap">
         <div class="sec-head sec-head-left sec-head-row">
           <div><!--@H_ICONS-->
-            <p>Lucide, Tabler and Phosphor through Iconify, each with its license. Hover an icon for its name.</p>
+            <p>Lucide, Tabler and Phosphor through Iconify, each with its license. Hover or tap an icon for its name.</p>
           </div>
           <div class="seg" role="group" aria-label="Order the icons" data-wall-ctl hidden>
             <button type="button" data-order="shuffle" aria-pressed="false">Mixed</button>
@@ -96,7 +96,10 @@
             <button type="button" data-order="set" aria-pressed="false">By set</button>
           </div>
         </div>
-        <ul class="wall" data-wall aria-label="Icons returned by search_icons"><!--@WALL--></ul>
+        <div class="wall-box" data-wall-box>
+          <ul class="wall" data-wall id="wall" aria-label="Icons returned by search_icons"><!--@WALL--></ul>
+          <button type="button" class="btn btn-line btn-sm wall-more" data-wall-more aria-controls="wall" aria-expanded="false" hidden>Show all <!--@N_ICONS--> icons</button>
+        </div>
         <p class="wall-tip" data-wall-tip aria-live="polite"><!--@WALL_NOTE--></p>
       </div>
     </section>
@@ -118,9 +121,11 @@
               </div>
               <label class="pg-input"><span class="sr-only">Search</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input type="search" name="q" value="check" autocomplete="off" spellcheck="false" data-pg-q></label>
               <button type="submit" class="btn btn-ink pg-go">Search</button>
+              <p class="pg-hint" data-pg-hint hidden><kbd>Enter</kbd> searches Openverse. Photos are not searched while you type, to go easy on a shared public API.</p>
             </form>
-            <div class="pg-head"><p class="pg-call" data-pg-call><code>search_icons</code>(query “check”) · recorded</p><p class="pg-src" data-pg-src>Iconify</p></div>
-            <ul class="pg-res pg-res-icons" data-pg-res aria-live="polite"><!--@PLAYGROUND--></ul>
+            <div class="pg-head"><p class="pg-call" data-pg-call role="status"><code>search_icons</code>(query “check”) · recorded</p><p class="pg-src" data-pg-src>Iconify</p></div>
+            <ul class="pg-res pg-res-icons" data-pg-res><!--@PLAYGROUND--></ul>
+<!--@PG_PHOTOS-->
             <noscript><p class="pg-note">The live search needs JavaScript. Above is a recorded answer.</p></noscript>
           </div>
         </div>
@@ -151,6 +156,11 @@
             <div class="code code-prompt"><pre><code>Find check icons and a grotesk typeface for a pricing page. Only assets I may use commercially.</code></pre><!--@COPY_PROMPT--></div>
             <p class="step-more">Keys for Unsplash, Pexels, Figma and others are optional. <a href="<!--@DOCS_URL-->configuration.md">Environment variables</a> · <a href="<!--@DOCS_URL-->mcp-clients.md">Client notes</a> · <a href="<!--@DOCS_URL-->tools.md">All <!--@N_TOOLS--> tools</a></p>
           </li>
+          <li class="step step-back">
+            <p class="step-n"><span>3</span>Your agent gets sources and licenses back</p>
+            <p class="tr-h">The answers to the two searches in that prompt, recorded from the server over stdio. Each result also carries its attribution line and a link to the original.</p>
+<!--@TRANSCRIPT-->
+          </li>
         </ol>
       </div>
     </section>
@@ -175,12 +185,12 @@
     <div class="wrap ftr-grid">
       <div class="ftr-brand">
         <a class="brand" href="#top"><img src="/design-scout-mcp/img/mark-mono-black.svg" alt="" width="22" height="22"><span>Design Scout</span></a>
-        <p>MIT licensed, v<!--@VERSION-->. Made by <a href="https://qadsoft.dev/projects/design-scout-mcp" rel="noopener">QAD Soft</a>.</p>
+        <p>MIT licensed, v<!--@VERSION-->. Made by <a href="https://qadsoft.dev/" rel="noopener">QAD Soft</a>.</p>
         <p class="ftr-self">This page uses its own results: the accent <span class="ftr-sw"></span><!--@ACCENT--> comes from generate_palette, the headings are set in fonts from search_fonts.</p>
         <p class="support">Free to use. If it saves you time, <a class="coffee" href="https://buymeacoffee.com/qadsoft" rel="noopener"><!--@LOGO_COFFEE-->buy me a coffee</a>.</p>
       </div>
       <nav class="ftr-cols" aria-label="Footer">
-        <div><h2>Project</h2><a href="<!--@REPO_URL-->" rel="noopener">GitHub</a><a href="https://www.npmjs.com/package/design-scout-mcp" rel="noopener">npm</a><a href="<!--@REPO_URL-->/blob/main/CHANGELOG.md">Changelog</a><a href="https://qadsoft.dev/projects/design-scout-mcp" rel="noopener">qadsoft.dev</a></div>
+        <div><h2>Project</h2><a href="<!--@REPO_URL-->" rel="noopener">GitHub</a><a href="https://www.npmjs.com/package/design-scout-mcp" rel="noopener">npm</a><a href="<!--@REPO_URL-->/blob/main/CHANGELOG.md">Changelog</a><a href="https://qadsoft.dev/" rel="noopener">qadsoft.dev</a></div>
         <div><h2>Docs</h2><a href="<!--@DOCS_URL-->getting-started.md">Getting started</a><a href="<!--@DOCS_URL-->tools.md">Tools</a><a href="<!--@DOCS_URL-->SOURCES.md">Sources</a><a href="<!--@DOCS_URL-->troubleshooting.md">Troubleshooting</a></div>
       </nav>
     </div>

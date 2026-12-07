@@ -83,9 +83,14 @@ if (cmp) {
   const KEYS = steps.map((s) => s.dataset.cstep);
   let timers = [];
   let anim = 0;
+  const sw = cmp.querySelector('[data-cmp-switch]');
+  let pos = 50;
   const setPos = (v) => {
+    pos = v;
     cmp.style.setProperty('--pos', `${v}%`);
     range.value = String(v);
+    for (const b of sw.children) b.setAttribute('aria-pressed', String((b.dataset.side === 'a') === v > 50));
+    cmp.classList.toggle('at-edge', v < 1 || v > 99);
   };
   const finish = () => {
     timers.forEach(clearTimeout);
@@ -107,7 +112,7 @@ if (cmp) {
     anim = requestAnimationFrame(step);
   };
   // Where the split rests: on wide screens between the copy and the photo, on phones a sliver to drag back.
-  const rest = () => (cmp.clientWidth > 720 ? 50 : 6);
+  const rest = () => (cmp.clientWidth > 720 ? 50 : 0);
   const play = () => {
     finish();
     replay.hidden = true;
@@ -130,6 +135,17 @@ if (cmp) {
     setPos(Number(range.value));
   });
   replay.addEventListener('click', play);
+  // On phones the split is hard to read: two buttons show either page in full, the slider still works.
+  sw.hidden = false;
+  sw.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-side]');
+    if (!b) return;
+    if (cmp.dataset.playing !== undefined) finish();
+    cancelAnimationFrame(anim);
+    const to = b.dataset.side === 'a' ? 100 : 0;
+    if (reduced) setPos(to);
+    else glide(pos, to, 650);
+  });
   if (reduced) {
     setPos(rest());
     replay.hidden = false;
@@ -156,32 +172,57 @@ if (dock && finePointer && !reduced) {
 }
 
 /* ---------------------------------------------------------------- type scene */
+// One family large, all of them in the index. While the board is in view it moves on by itself (the hairline under
+// the selected family is the timer); any click, key or typing hands control to the visitor.
 const ts = document.querySelector('[data-ts]');
-if (ts && !reduced) {
-  const items = [...ts.querySelectorAll('.ts-item')];
-  const n = items.length;
-  const counter = ts.querySelector('[data-ts-n]');
-  const bar = ts.querySelector('[data-ts-bar]');
-  ts.style.setProperty('--n', String(n));
-  ts.classList.add('is-live');
-  let current = -1;
-  const update = raf(() => {
-    const r = ts.getBoundingClientRect();
-    const span = r.height - window.innerHeight * 0.8;
-    const p = Math.min(1, Math.max(0, (window.innerHeight * 0.15 - r.top) / span));
-    const i = Math.min(n - 1, Math.floor(p * n));
-    bar.parentElement.style.setProperty('--p', p.toFixed(4));
-    bar.style.setProperty('--p', p.toFixed(4));
-    if (i === current) return;
-    current = i;
-    items.forEach((el, k) => { el.classList.toggle('is-on', k === i); el.classList.toggle('is-past', k < i); });
-    counter.textContent = String(i + 1).padStart(2, '0');
+if (ts) {
+  const panel = ts.querySelector('.ts-panel');
+  const index = ts.querySelector('.ts-index');
+  const picks = [...ts.querySelectorAll('.ts-pick')];
+  const word = ts.querySelector('[data-ts-word]');
+  const fields = { cat: ts.querySelector('[data-ts-cat]'), lic: ts.querySelector('[data-ts-lic]'), q: ts.querySelector('[data-ts-q]'), n: ts.querySelector('[data-ts-n]') };
+  const input = ts.querySelector('[data-ts-input]');
+  const swapped = [word, input.parentElement, ts.querySelector('.ts-glyphs')];
+  let cur = 0;
+  let manual = false;
+  const show = (i, focus = false) => {
+    cur = (i + picks.length) % picks.length;
+    const p = picks[cur];
+    picks.forEach((b, k) => { b.setAttribute('aria-checked', String(k === cur)); b.tabIndex = k === cur ? 0 : -1; });
+    panel.style.setProperty('--ff', p.style.getPropertyValue('--ff'));
+    word.textContent = p.dataset.family;
+    fields.cat.textContent = p.dataset.cat;
+    fields.lic.textContent = p.dataset.lic;
+    fields.q.textContent = p.dataset.q;
+    fields.n.textContent = String(cur + 1).padStart(2, '0');
+    if (!reduced) for (const el of swapped) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+    if (focus) p.focus();
+  };
+  const takeOver = () => { manual = true; ts.classList.remove('is-auto'); };
+  index.addEventListener('click', (e) => {
+    const p = e.target.closest('.ts-pick');
+    if (!p) return;
+    takeOver();
+    show(picks.indexOf(p));
   });
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-  // Load the specimen fonts shortly before the scene comes into view.
-  once(ts, () => items.forEach((el) => document.fonts.load(`600 1em ${el.style.getPropertyValue('--ff')}`)), { rootMargin: '800px 0px' });
+  index.addEventListener('keydown', (e) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? picks.length - 1 : step !== undefined ? cur + step : null;
+    if (to === null) return;
+    e.preventDefault();
+    takeOver();
+    show(to, true);
+  });
+  input.addEventListener('input', takeOver);
+  if (!reduced) {
+    panel.addEventListener('animationend', (e) => { if (e.animationName === 'ts-tick' && ts.classList.contains('is-auto')) show(cur + 1); });
+    const pause = (on) => ts.classList.toggle('is-paused', on);
+    panel.addEventListener('pointerenter', () => pause(true));
+    panel.addEventListener('pointerleave', () => pause(ts.contains(document.activeElement)));
+    panel.addEventListener('focusin', () => pause(true));
+    panel.addEventListener('focusout', () => pause(panel.matches(':hover')));
+    new IntersectionObserver(([e]) => { if (!manual) ts.classList.toggle('is-auto', e.isIntersecting); }, { threshold: 0.45 }).observe(ts);
+  }
 }
 
 /* ---------------------------------------------------------------- icon wall */
@@ -254,12 +295,20 @@ if (wall) {
     tip.append(code, ` · ${license} · ${li.dataset.set} · found by search_icons “${li.dataset.q}”`);
     for (const c of cells) if (c.dataset.q === li.dataset.q) c.classList.add('hit');
   };
+  const more = document.querySelector('[data-wall-more]');
+  const label = more.textContent;
+  more.hidden = false;
+  more.addEventListener('click', () => {
+    const open = more.closest('[data-wall-box]').classList.toggle('is-open');
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'Show fewer icons' : label;
+  });
   wall.addEventListener('pointerover', (e) => show(e.target.closest('li')));
   wall.addEventListener('pointerleave', () => show(null));
 }
 
 /* ---------------------------------------------------------------- headings in found fonts */
-const fontChoices = [...document.querySelectorAll('.ts-item')].map((el) => ({ ff: el.style.getPropertyValue('--ff'), family: el.querySelector('.ts-word').textContent, license: el.querySelector('.ts-meta span:nth-child(2)').textContent }));
+const fontChoices = [...document.querySelectorAll('.ts-pick')].map((el) => ({ ff: el.style.getPropertyValue('--ff'), family: el.dataset.family, license: el.dataset.lic }));
 for (const fx of document.querySelectorAll('.fx')) {
   const btn = fx.querySelector('[data-fx]');
   if (!btn || !fontChoices.length) continue;

@@ -6,6 +6,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ACCESS_LABEL, KIND_ORDER, loadMetadata, root } from '../../scripts/lib/metadata.mjs';
+import { safeFamily, safeHex, safeId, safeUrl, sanitizeSvg } from '../src/sanitize.js';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { adapters, tools, version, keyFree, excluded } = await loadMetadata();
@@ -23,8 +24,11 @@ const call = (d) => {
     sources: Object.entries(s).filter(([, v]) => v.count > 0).map(([k]) => k),
   };
 };
-// Icon SVGs from Iconify use width/height="1em"; the page sizes them with CSS.
-const bareSvg = (svg) => svg.replace(/\s(width|height)="[^"]*"/g, '');
+// Recorded answers come from third parties: SVG is rebuilt from an allowlist, links must be http(s), font names and
+// ids must be plain (see src/sanitize.js). Icon SVGs from Iconify use width/height="1em"; the page sizes them with CSS.
+const bareSvg = (svg) => sanitizeSvg(svg).replace(/\s(width|height)="[^"]*"/g, '');
+const url = safeUrl;
+const okFont = (f) => safeFamily(f.family) && safeId(f.id);
 
 function stage() {
   const icons = rec('icons');
@@ -37,11 +41,11 @@ function stage() {
   for (const f of fonts.result.results) {
     const e = byFamily.get(f.title) ?? { family: f.title, sources: [], license: null, id: null, install: null, weights: [] };
     e.sources.push(f.source);
-    if (f.source === 'fontsource') Object.assign(e, { id: f.id, license: f.extra.license, install: f.extra.install, weights: f.extra.weights, url: f.url });
+    if (f.source === 'fontsource') Object.assign(e, { id: f.id, license: f.extra.license, install: f.extra.install, weights: f.extra.weights.filter(Number.isInteger), url: url(f.url) });
     byFamily.set(f.title, e);
   }
   const media = join(stageDir, 'media');
-  const fontList = [...byFamily.values()].filter((f) => f.id && existsSync(join(media, `font-${f.id}-400.woff2`)));
+  const fontList = [...byFamily.values()].filter((f) => okFont(f) && existsSync(join(media, `font-${f.id}-400.woff2`)));
   const pal = rec('palette');
   const [scheme, colors] = Object.entries(pal.result.schemes)[0];
   const palettes = rec('palettes');
@@ -54,21 +58,21 @@ function stage() {
   const photos = [];
   for (const it of images.result.results) {
     const file = `photo-${it.id}.webp`;
-    if (!existsSync(join(media, file)) || seen.has(norm(it.title))) continue;
+    if (!safeId(file) || !existsSync(join(media, file)) || seen.has(norm(it.title))) continue;
     seen.add(norm(it.title));
-    photos.push({ id: it.id, title: it.title, url: it.url, creator: it.extra.creator, creatorUrl: it.extra.creator_url, provider: it.extra.provider, license: it.extra.license, licenseUrl: it.extra.license_url, attribution: it.attribution, file });
+    photos.push({ id: it.id, title: it.title, url: url(it.url), creator: it.extra.creator, creatorUrl: url(it.extra.creator_url), provider: it.extra.provider, license: it.extra.license, licenseUrl: url(it.extra.license_url), attribution: it.attribution, file });
   }
   const systems = rec('systems');
   const components = rec('components');
   const screens = rec('screens');
-  const logos = Object.fromEntries(Object.entries(rec('logos')).map(([k, v]) => [k, bareSvg(v.svg)]));
-  const wallFonts = rec('wall-fonts').fonts.filter((f) => existsSync(join(media, `font-${f.id}-600.woff2`)));
+  const logos = Object.fromEntries(Object.entries(rec('logos')).map(([k, v]) => [k, bareSvg(v.svg)]).filter(([, v]) => v));
+  const wallFonts = rec('wall-fonts').fonts.filter((f) => okFont(f) && existsSync(join(media, `font-${f.id}-600.woff2`)));
   const wallIcons = rec('wall-icons');
   return {
     calls: {
-      fonts: call(fonts),
+      fonts: { ...call(fonts), top: [...new Map(fonts.result.results.map((r) => [r.title, r.source])).keys()].filter((t) => safeFamily(t)) },
       palette: { tool: pal.tool, args: pal.arguments, ms: pal.ms },
-      icons: call(icons),
+      icons: { ...call(icons), top: icons.result.results.map((r) => ({ id: r.id, license: r.extra?.license?.spdx ?? r.extra?.license?.title ?? null })) },
       iconSvg: { tool: 'get_icon_svg', n: iconSvgs.length, ms: iconSvgs.reduce((a, d) => a + d.ms, 0) },
       code: call(code),
       codeGet: { tool: 'get_code_component', args: rec('code-get').arguments, ms: rec('code-get').ms },
@@ -79,21 +83,21 @@ function stage() {
       palettes: call(palettes),
     },
     fonts: fontList,
-    palette: { base: pal.result.base, scheme, colors: colors.map((c) => ({ hex: c.hex, ratio: c.contrast_on_white.ratio, aa: c.contrast_on_white.aa_normal, aaLarge: c.contrast_on_white.aa_large, onBlack: c.contrast_on_black.ratio, text: c.best_text_color })) },
-    lospec: palettes.result.results.map((p) => ({ title: p.title, url: p.url, colors: p.extra.colors, attribution: p.attribution })),
+    palette: { base: safeHex(pal.result.base), scheme, colors: colors.filter((c) => safeHex(c.hex)).map((c) => ({ hex: c.hex, ratio: c.contrast_on_white.ratio, aa: c.contrast_on_white.aa_normal, aaLarge: c.contrast_on_white.aa_large, onBlack: c.contrast_on_black.ratio, text: c.best_text_color })) },
+    lospec: palettes.result.results.map((p) => ({ title: p.title, url: url(p.url), colors: (p.extra.colors ?? []).filter(safeHex), attribution: p.attribution })),
     icons: iconSvgs.map((d) => ({ id: d.result.icon.id, svg: bareSvg(d.result.icon.svg), license: d.result.icon.license?.spdx ?? d.result.icon.license?.title, author: d.result.icon.author })),
     iconSets: [...new Set(icons.result.results.map((r) => r.title.match(/\((.+)\)$/)?.[1]).filter(Boolean))],
-    code: code.result.results.map((r) => ({ source: r.source, id: r.id, title: r.title, url: r.url, license: r.extra?.license, install: r.extra?.install })),
+    code: code.result.results.map((r) => ({ source: r.source, id: r.id, title: r.title, url: url(r.url), license: r.extra?.license, install: r.extra?.install })),
     card: { source: card.source, name: card.name, license: card.license, path: card.files[0].path, lines: cardSrc.length, excerpt: cardSrc.slice(0, 16).join('\n') },
     photos,
-    systems: systems.result.results.map((r) => ({ title: r.title, url: r.url, description: r.description ?? '' })),
-    components: components.result.results.map((r) => ({ title: r.title, url: r.url, system: r.extra?.design_system })),
+    systems: systems.result.results.map((r) => ({ title: r.title, url: url(r.url), description: r.description ?? '' })),
+    components: components.result.results.map((r) => ({ title: r.title, url: url(r.url), system: r.extra?.design_system })),
     screens: { sources: screens.result.sources, skipped: screens.result.skipped },
     logos,
-    logoColors: rec('logo-colors'),
-    favicons: rec('favicons'),
+    logoColors: Object.fromEntries(Object.entries(rec('logo-colors')).filter(([, v]) => safeHex(v))),
+    marks: Object.fromEntries(Object.entries(rec('marks')).filter(([, v]) => safeId(v?.file) && safeHex(v?.color)).map(([k, v]) => [k, { file: v.file, color: v.color }])),
     wallFonts,
-    wallIcons: { queries: wallIcons.queries, icons: wallIcons.icons.map((i) => ({ id: i.id, q: i.query, set: i.set, license: i.license, svg: bareSvg(i.svg) })) },
+    wallIcons: { queries: wallIcons.queries, icons: wallIcons.icons.map((i) => ({ id: i.id, q: i.query, set: i.set, license: i.license, svg: bareSvg(i.svg) })).filter((i) => i.svg) },
   };
 }
 
@@ -110,9 +114,9 @@ const data = {
     optIn: a.access === 'keyless' && a.envVars.length > 0,
     experimental: Boolean(a.experimental),
     env: a.envVars.map((v) => v.name),
-    docs: a.docs,
+    docs: url(a.docs),
   })),
-  designSystems: DESIGN_SYSTEM_DOCS.map((s) => ({ id: s.id, name: s.name, site: s.site })),
+  designSystems: DESIGN_SYSTEM_DOCS.map((s) => ({ id: s.id, name: s.name, site: url(s.site) })),
   tools: tools.map((t) => ({
     name: t.name,
     readOnly: t.readOnly,
@@ -132,5 +136,6 @@ copyFileSync(join(root, 'assets', 'brand', 'mark.svg'), join(site, 'public', 'fa
 const pubStage = join(site, 'public', 'stage');
 rmSync(pubStage, { recursive: true, force: true });
 mkdirSync(pubStage, { recursive: true });
-for (const f of readdirSync(join(stageDir, 'media'))) copyFileSync(join(stageDir, 'media', f), join(pubStage, f));
+// The favicons themselves are not shown; the dock uses the marks cut out of them.
+for (const f of readdirSync(join(stageDir, 'media')).filter((x) => !x.startsWith('favicon-'))) copyFileSync(join(stageDir, 'media', f), join(pubStage, f));
 console.log(`site data: ${data.counts.sources} sources, ${data.counts.tools} tools, v${version}, ${data.stage.photos.length} photos, ${data.stage.fonts.length} fonts`);

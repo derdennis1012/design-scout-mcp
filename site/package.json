@@ -5,8 +5,9 @@
   "description": "Project website for design-scout-mcp (GitHub Pages). Not part of the npm package.",
   "scripts": {
     "sync": "node scripts/sync-data.mjs",
+    "test": "node --test scripts/sanitize.test.mjs",
     "dev": "npm run sync && vite",
-    "build": "npm run sync && vite build",
+    "build": "npm run sync && npm test && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {

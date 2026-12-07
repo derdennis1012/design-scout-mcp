@@ -2,7 +2,7 @@
   "name": "design-scout-mcp-media",
   "private": true,
   "type": "module",
-  "description": "Renders the brand assets, the README/website screenshots and the website stage from real tool output, and checks the built website. Not part of the npm package.",
+  "description": "Renders the brand assets, the README/website screenshots and the website stage from real tool output, and checks the built website (browser matrix, axe, keyboard, live search, links, motion). Not part of the npm package.",
   "scripts": {
     "capture": "node capture.mjs",
     "capture:stage": "node capture-stage.mjs",
@@ -12,9 +12,12 @@
     "stage": "node stage.mjs",
     "check:site": "node site-check.mjs",
     "check:hero": "node hero-frames.mjs 1440 && node hero-frames.mjs 390",
-    "measure": "node measure-reference.mjs https://welobadge.com https://resend.com https://linear.app"
+    "measure": "node measure-reference.mjs https://welobadge.com https://resend.com https://linear.app",
+    "check:interact": "node site-interact.mjs",
+    "marks": "node favicon-marks.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@fontsource/bricolage-grotesque": "^5.2.0",
     "@fontsource/geist-mono": "^5.2.0",
     "@fontsource/hanken-grotesk": "^5.2.0",

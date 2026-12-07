@@ -39,3 +39,23 @@ to `review/` (both ignored by git, they show third-party sites or are regenerate
 
 Header, agent window, kind tabs panel, logo dock, result cards, install steps, safety block and footer all start at
 x = 144 and end at x = 1296 (0 px deviation). Install steps and result cards have equal heights.
+
+## Round of 7 December 2026
+
+- Security: third-party SVG is rebuilt from an element and attribute allowlist (`site/src/sanitize.js`, used at build
+  time and by the live search), links must be http(s), font family names must match `[A-Za-z0-9 .'-]`, ids and hex
+  colors are checked. `site/scripts/sanitize.test.mjs` runs before every site build.
+- Type scene: the 3,700 px scroll scene became a specimen board (about 560 px at 1440): the selected family large with
+  an editable sample line, all ten families set in themselves in an index grouped by search. It advances by itself
+  while in view (the hairline under the selected family is the timer) and stops for good on any click, key or typing.
+- Logo dock: every tile is drawn the same way, the mark in ink on a white tile and the brand color on hover. Sources
+  without a Simple Icons logo use a mark cut out of their recorded favicon (`scripts/screenshots/favicon-marks.mjs`).
+- Hero on phones: the split rests fully on the result; a two-button switch shows either page in full.
+- Live search: photos open with the recorded answer and search only on Enter, which the button color and a hint
+  say; empty and error states name the source and offer words to try or "Try again".
+- Install: a third step shows the recorded answers to the two searches in the example prompt.
+- Layout shift: Inter is preloaded and has a metric-matched local fallback; the `js` class is set before the styles,
+  so the found fonts load only near their section. Lighthouse mobile went from 90 to 98 with that.
+- Checks: `site-check.mjs` (Chromium, Firefox, WebKit at 1440, 768, 390, 320, with and without scripts, reduced
+  motion, dark system setting) and `site-interact.mjs` (axe, keyboard, live search with simulated 429/500, links,
+  frame times and CLS).

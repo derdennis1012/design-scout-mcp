@@ -237,7 +237,7 @@ npm run test:live     # optional: one real request per key-free source (DESIGN_S
 
 ## Support
 
-Design Scout MCP is free and open source, built and maintained by [QAD Soft](https://qadsoft.dev/projects/design-scout-mcp).
+Design Scout MCP is free and open source, built and maintained by [QAD Soft](https://qadsoft.dev/).
 If it saves you time, you can
 [buy me a coffee](https://buymeacoffee.com/qadsoft). A star on GitHub or a fixed source helps just as much.
 

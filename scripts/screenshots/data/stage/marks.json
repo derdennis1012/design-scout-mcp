@@ -1,0 +1,62 @@
+{
+  "arena": {
+    "file": "mark-arena.png",
+    "color": "#040404",
+    "plate": false,
+    "from": "favicon-arena.png"
+  },
+  "refero": {
+    "file": "mark-refero.png",
+    "color": "#050505",
+    "plate": false,
+    "from": "favicon-refero.png"
+  },
+  "lazyweb": {
+    "file": "mark-lazyweb.png",
+    "color": "#2c2b2c",
+    "plate": false,
+    "from": "favicon-lazyweb.png"
+  },
+  "mobbin": {
+    "file": "mark-mobbin.png",
+    "color": "#000000",
+    "plate": false,
+    "from": "favicon-mobbin.png"
+  },
+  "component.gallery": {
+    "file": "mark-component.gallery.png",
+    "color": "#f6f4f1",
+    "plate": true,
+    "from": "favicon-component.gallery.png"
+  },
+  "magicui": {
+    "file": "mark-magicui.png",
+    "color": "#f0a4b0",
+    "plate": true,
+    "from": "favicon-magicui.png"
+  },
+  "aceternity": {
+    "file": "mark-aceternity.png",
+    "color": "#010101",
+    "plate": true,
+    "from": "favicon-aceternity.png"
+  },
+  "21st": {
+    "file": "mark-21st.png",
+    "color": "#0034ff",
+    "plate": false,
+    "from": "favicon-21st.png"
+  },
+  "fontsource": {
+    "file": "mark-fontsource.png",
+    "color": "#625bf8",
+    "plate": true,
+    "from": "favicon-fontsource.png"
+  },
+  "fontshare": {
+    "file": "mark-fontshare.png",
+    "color": "#101010",
+    "plate": false,
+    "from": "favicon-fontshare.png"
+  }
+}

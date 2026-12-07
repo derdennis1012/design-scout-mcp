@@ -6,14 +6,25 @@ export const REPO = 'https://github.com/derdennis1012/design-scout-mcp';
 const DOCS = `${REPO}/blob/main/docs/`;
 const BASE = '/design-scout-mcp/';
 
+import { cssFamily, safeFamily, safeHex, safeId, safeUrl, sanitizeSvg } from '../src/sanitize.js';
+
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Third-party SVG (Iconify, Simple Icons) is inlined only if it is plain vector markup. */
-function svg(markup, cls = '') {
-  const s = String(markup ?? '');
-  if (!/^<svg[\s>][\s\S]*<\/svg>$/.test(s) || /<script|<foreignObject|\son\w+\s*=|href\s*=|url\(/i.test(s)) return '';
-  return s.replace('<svg', `<svg aria-hidden="true" focusable="false"${cls ? ` class="${cls}"` : ''}`);
-}
+/** Third-party SVG (Iconify, Simple Icons) is rebuilt from allowed elements and attributes (src/sanitize.js). */
+const svg = (markup, cls = '') => sanitizeSvg(markup, { 'aria-hidden': 'true', focusable: 'false', ...(cls ? { class: cls } : {}) });
+/** href attribute value for third-party links; null for anything that is not http(s). */
+const href = (u) => {
+  const v = safeUrl(u);
+  return v ? esc(v) : null;
+};
+/** A link if the URL is http(s), otherwise the plain text. */
+const link = (u, text, attrs = 'rel="noopener"', escape = true) => {
+  const h = href(u);
+  const body = escape ? esc(text) : text;
+  return h ? `<a href="${h}" ${attrs}>${body}</a>` : `<span>${body}</span>`;
+};
+/** CSS font-family value for a recorded family, e.g. 'S Hanken Grotesk'. */
+const ff = (family) => esc(cssFamily(`S ${family}`));
 
 const LICENSE_LABEL = { cc0: 'CC0 1.0', by: 'CC BY', 'by-sa': 'CC BY-SA' };
 
@@ -41,12 +52,12 @@ function fontList(data) {
   const map = new Map();
   for (const f of data.stage.fonts) map.set(f.id, { id: f.id, family: f.family, license: f.license, category: 'sans-serif', query: 'grotesk', weights: [400, 600] });
   for (const f of data.stage.wallFonts) if (!map.has(f.id)) map.set(f.id, { id: f.id, family: f.family, license: f.license, category: f.category, query: f.query, weights: [600], url: f.url, install: f.install });
-  return [...map.values()];
+  return [...map.values()].filter((f) => safeFamily(f.family) && safeId(f.id));
 }
 
 function fontFaces(data) {
   return fontList(data)
-    .flatMap((f) => f.weights.map((w) => `@font-face{font-family:"S ${f.family}";font-weight:${w === 600 && f.weights.length === 1 ? '400 700' : w};font-display:swap;src:url(${BASE}stage/font-${f.id}-${w}.woff2) format("woff2")}`))
+    .flatMap((f) => f.weights.map((w) => `@font-face{font-family:${cssFamily(`S ${f.family}`)};font-weight:${w === 600 && f.weights.length === 1 ? '400 700' : w};font-display:swap;src:url(${BASE}stage/font-${f.id}-${w}.woff2) format("woff2")}`))
     .join('');
 }
 
@@ -55,7 +66,7 @@ const HEADING_FONTS = ['familjen-grotesk', 'schibsted-grotesk', 'host-grotesk', 
 function heading(data, id, text, n) {
   const fonts = fontList(data);
   const f = fonts.find((x) => x.id === HEADING_FONTS[n % HEADING_FONTS.length]) ?? fonts[0];
-  return `<div class="fx" style="--fx:'S ${esc(f.family)}'"><h2 id="${id}">${text}</h2><button type="button" class="fx-label" data-fx disabled><span class="fx-name">Set in ${esc(f.family)}</span> · <span class="fx-lic">${esc(f.license)}</span> · search_fonts</button></div>`;
+  return `<div class="fx" style="--fx:${ff(f.family)}"><h2 id="${id}">${text}</h2><button type="button" class="fx-label" data-fx disabled><span class="fx-name">Set in ${esc(f.family)}</span> · <span class="fx-lic">${esc(f.license)}</span> · search_fonts</button></div>`;
 }
 
 /* ------------------------------------------------------------------ hero: without / with */
@@ -81,7 +92,7 @@ function mock(data, real) {
       <ul>${p.items.map((t, i) => `<li>${ic(i + pi)}${t}</li>`).join('')}</ul>
       <span class="mk-btn${p.featured ? ' mk-btn-p' : ''}"><span class="mk-l-slop">${p.slop}</span><span class="mk-l-real">${p.cta}</span></span>
     </div>`).join('');
-  return `<div class="mk${real ? ' mk-real on-font on-color on-icons on-card on-photo' : ' mk-slop'}" style="--mk-font:'S ${esc(font.family)}';--mk-primary:${esc(base.hex)}"${real ? ' data-real' : ' aria-hidden="true"'}>
+  return `<div class="mk${real ? ' mk-real on-font on-color on-icons on-card on-photo' : ' mk-slop'}" style="--mk-font:${ff(font.family)};--mk-primary:${esc(safeHex(base.hex))}"${real ? ' data-real' : ' aria-hidden="true"'}>
     <div class="mk-bar" aria-hidden="true"><i></i><i></i><i></i><span>notes.app/pricing</span></div>
     <div class="mk-page">
       <div class="mk-bg" aria-hidden="true"></div>
@@ -92,7 +103,7 @@ function mock(data, real) {
           <p class="mk-h"><span class="mk-l-slop">Unlock your potential</span><span class="mk-l-real">Plans that grow with your notes</span>${chip('c-font', 'search_fonts', `${esc(font.family)} · ${esc(font.license)}`)}</p>
           <p class="mk-sub"><span class="mk-l-slop">Supercharge your productivity with notes that transform the way you think.</span><span class="mk-l-real">Start free and upgrade when your notebook outgrows it.</span></p>
           <p class="mk-toggle"><span class="is-on">Monthly</span><span>Yearly</span></p>
-          ${chip('c-color', 'generate_palette', `${esc(base.hex)} · ${base.ratio}:1 AA`)}
+          ${chip('c-color', 'generate_palette', `${esc(base.hex)} · ${Number(base.ratio)}:1 AA`)}
         </div>
         <div class="mk-photo"><span class="mk-blob" aria-hidden="true">🧠</span><img src="${BASE}stage/${esc(photo.file)}" alt="${real ? `${esc(photo.title.replace(/-/g, ' '))}, photo by ${esc(photo.creator)}, CC0` : ''}" width="800" height="534" decoding="async">${chip('c-photo', 'search_images', `${esc(photo.creator)} · CC0 1.0`)}</div>
       </div>
@@ -121,6 +132,7 @@ function compare(data) {
       <div class="cmp-handle" aria-hidden="true"><span><svg viewBox="0 0 16 16"><path d="M6 4L2 8l4 4M10 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <input class="cmp-range" type="range" min="0" max="100" value="50" step="0.5" aria-label="Compare the page without and with design references" hidden>
     </div>
+    <div class="cmp-switch seg" role="group" aria-label="Which page to show" data-cmp-switch hidden><button type="button" data-side="a" aria-pressed="false">Without references</button><button type="button" data-side="b" aria-pressed="true">With design-scout</button></div>
     <ol class="cmp-steps" aria-label="Tool calls that changed the page">${steps}</ol>
     <button type="button" class="cmp-replay" data-cmp-replay hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 3v3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
   </div>`;
@@ -134,31 +146,54 @@ function dock(data) {
     ...data.sources.filter((x) => !DOCK_SKIP.has(x.id)).map((x) => ({ id: x.id, name: SHORT_NAME[x.name] ?? x.name, slug: LOGO_SLUG[x.id], href: x.docs })),
     ...data.designSystems.map((x) => ({ id: x.id, name: SHORT_NAME[x.name] ?? x.name, slug: LOGO_SLUG[x.id], href: x.site })),
   ];
+  // Every tile is drawn the same way: a single-color mark on a white tile, the brand color on hover. Simple Icons
+  // glyphs are inline SVG; sources without one use the mark cut out of their favicon (favicon-marks.mjs).
   const tiles = [];
   const rest = [];
   for (const it of items) {
-    const glyph = it.slug && s.logos[it.slug];
-    const fav = s.favicons[it.id];
-    if (glyph) {
-      const bg = s.logoColors[it.slug] ?? '#0e1116';
-      const fg = lum(bg) > 0.45 ? '#0e1116' : '#ffffff';
-      tiles.push(`<li><a href="${esc(it.href)}" rel="noopener" style="--bg:${esc(bg)};--fg:${fg}">${svg(glyph, 'dk-glyph')}<span class="dk-name">${esc(it.name)}</span></a></li>`);
-    } else if (fav) {
-      tiles.push(`<li><a href="${esc(it.href)}" rel="noopener" class="dk-fav"><img src="${BASE}stage/${esc(fav.file)}" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="dk-name">${esc(it.name)}</span></a></li>`);
-    } else rest.push(`<a href="${esc(it.href)}" rel="noopener">${esc(it.name)}</a>`);
+    const glyph = it.slug && s.logos[it.slug] ? svg(s.logos[it.slug], 'dk-glyph') : '';
+    const m = s.marks[it.id];
+    const mark = m && safeId(m.file) && safeHex(m.color) ? m : null;
+    const h = href(it.href);
+    if (!h || (!glyph && !mark)) {
+      rest.push(link(it.href, it.name));
+      continue;
+    }
+    // Near-white brand colors would make the hover invisible on the white tile; those get ink.
+    const brand = (glyph ? safeHex(s.logoColors[it.slug]) : mark.color) ?? '#0e1116';
+    const bg = lum(brand) > 0.8 ? '#0e1116' : brand;
+    const fg = lum(bg) > 0.45 ? '#0e1116' : '#ffffff';
+    const visual = glyph || `<span class="dk-mark" style="--m:url(${BASE}stage/${esc(mark.file)})" aria-hidden="true"></span>`;
+    tiles.push(`<li><a href="${h}" rel="noopener" style="--bg:${esc(bg)};--fg:${fg}">${visual}<span class="dk-name">${esc(it.name)}</span></a></li>`);
   }
   return { tiles: tiles.join(''), rest: rest.join(', ') };
 }
 
 /* ------------------------------------------------------------------ type scene */
 
+// A specimen board: every family the searches returned, grouped by search, each set in itself; the selected one large
+// with an editable sample line. Without scripts it is a static list with the first family selected.
+const SAMPLE = 'Plans that grow with your notes';
 function typeScene(data) {
   const fonts = fontList(data);
-  const items = fonts.map((f, i) => `<li class="ts-item${i === 0 ? ' is-on' : ''}" style="--ff:'S ${esc(f.family)}'">
-      <p class="ts-word">${esc(f.family)}</p>
-      <p class="ts-meta"><span>${esc(f.category)}</span><span>${esc(f.license)}</span><span>search_fonts “${esc(f.query)}”</span></p>
-    </li>`).join('');
-  return `<ol class="ts-list">${items}</ol><p class="ts-count" aria-hidden="true"><span data-ts-n>01</span> / ${String(fonts.length).padStart(2, '0')}</p>`;
+  const groups = new Map();
+  for (const f of fonts) groups.set(f.query, [...(groups.get(f.query) ?? []), f]);
+  let n = 0;
+  const index = [...groups].map(([q, list]) => `<div class="ts-group" role="group" aria-label="search_fonts ${esc(q)}"><p class="ts-q" aria-hidden="true">search_fonts “${esc(q)}”</p>${list.map((f) => {
+    const i = n++;
+    return `<button type="button" class="ts-pick" role="radio" aria-checked="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}" data-family="${esc(f.family)}" data-cat="${esc(f.category)}" data-lic="${esc(f.license)}" data-q="${esc(f.query)}" style="--ff:${ff(f.family)}"><span class="ts-name">${esc(f.family)}</span><span class="ts-lic">${esc(f.license)}</span><i class="ts-tick" aria-hidden="true"></i></button>`;
+  }).join('')}</div>`).join('');
+  const f = fonts[0];
+  return `<div class="ts-panel" style="--ff:${ff(f.family)}">
+    <div class="ts-stage">
+      <p class="ts-meta" data-ts-meta><span data-ts-cat>${esc(f.category)}</span><span class="ts-ok" data-ts-lic>${esc(f.license)}</span><span>search_fonts “<span data-ts-q>${esc(f.query)}</span>”</span></p>
+      <p class="ts-word" data-ts-word>${esc(f.family)}</p>
+      <label class="ts-try"><span class="sr-only">Sample text, type to try the typeface</span><input type="text" value="${SAMPLE}" maxlength="80" spellcheck="false" autocomplete="off" data-ts-input></label>
+      <p class="ts-glyphs" aria-hidden="true">Aa Bb Gg Qq Rr 0123456789 &amp; ?! €</p>
+      <p class="ts-count" aria-hidden="true"><span data-ts-n>01</span> / ${String(fonts.length).padStart(2, '0')}</p>
+    </div>
+    <div class="ts-index" role="radiogroup" aria-label="Typefaces found by search_fonts">${index}</div>
+  </div>`;
 }
 
 /* ------------------------------------------------------------------ icon wall */
@@ -186,8 +221,20 @@ function iconWall(data) {
 /* ------------------------------------------------------------------ playground (static first state) */
 
 function playground(data) {
-  const icons = data.stage.icons.map((ic) => `<li class="pg-icon"><a href="https://icon-sets.iconify.design/${esc(ic.id.replace(':', '/'))}/" rel="noopener">${svg(ic.svg)}<span class="pg-t">${esc(ic.id)}</span><span class="pg-m">${esc(ic.license)} · Iconify</span></a></li>`).join('');
-  return icons;
+  return data.stage.icons.map((ic) => {
+    const [prefix, name] = ic.id.split(':');
+    return `<li class="pg-icon">${link(`https://icon-sets.iconify.design/${encodeURIComponent(prefix)}/${encodeURIComponent(name)}/`, `${svg(ic.svg)}<span class="pg-t">${esc(ic.id)}</span><span class="pg-m">${esc(ic.license)} · Iconify</span>`, 'rel="noopener"', false)}</li>`;
+  }).join('');
+}
+
+/** The recorded search_images answer, shown when the Photos tab opens, so that costs no request. */
+function playgroundPhotos(data) {
+  const s = data.stage;
+  const c = s.calls.images;
+  const lic = (l) => ({ cc0: 'CC0 1.0', by: 'CC BY', 'by-sa': 'CC BY-SA', pdm: 'Public domain' })[l] ?? String(l).toUpperCase();
+  const items = s.photos.map((p) => `<li class="pg-photo">${link(p.url, `<img src="${BASE}stage/${esc(p.file)}" alt="${esc(p.title.replace(/-/g, ' '))}, by ${esc(p.creator)}" loading="lazy" decoding="async" width="400" height="267">`, 'rel="noopener" class="pg-ph"', false)}<p>${link(p.licenseUrl, lic(p.license))} · ${esc(p.creator)} · ${esc(p.provider)}</p></li>`).join('');
+  const callLine = `<code>${esc(c.tool)}</code>(query “${esc(c.args.query)}”) · recorded, ${c.ms} ms`;
+  return `<template data-pg-photos data-call="${esc(callLine)}">${items}</template>`;
 }
 
 function anatomy(data) {
@@ -197,7 +244,7 @@ function anatomy(data) {
   const f = s.fonts[1];
   const ace = s.code.find((r) => r.source === 'aceternity');
   const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  const a = (href, text) => `<a href="${esc(href)}" rel="noopener">${esc(text)}</a>`;
+  const a = (u, text) => link(u, text);
   return `
   <article class="res">
     <div class="res-visual res-photo"><img src="${BASE}stage/${esc(p.file)}" alt="${esc(p.title.replace(/-/g, ' '))}, photo by ${esc(p.creator)}" width="800" height="534" loading="lazy" decoding="async"></div>
@@ -210,9 +257,9 @@ function anatomy(data) {
     <dl>${row('License', 'ISC')}${row('Author', esc(ic.author))}${row('Format', 'SVG, currentColor')}</dl></div>
   </article>
   <article class="res">
-    <div class="res-visual res-font" style="--ff:'S ${esc(f.family)}'"><span aria-hidden="true">Aa</span></div>
+    <div class="res-visual res-font" style="--ff:${ff(f.family)}"><span aria-hidden="true">Aa</span></div>
     <div class="res-text"><p class="res-kind">Font · Fontsource, Google Fonts</p><h3>${esc(f.family)}</h3>
-    <dl>${row('License', 'OFL-1.1')}${row('Weights', `${f.weights[0]} to ${f.weights.at(-1)}`)}${row('Install', `<code>${esc(f.install.replace('npm install ', ''))}</code>`)}</dl></div>
+    <dl>${row('License', 'OFL-1.1')}${row('Weights', `${Number(f.weights[0])} to ${Number(f.weights.at(-1))}`)}${row('Install', `<code>${esc(f.install.replace('npm install ', ''))}</code>`)}</dl></div>
   </article>
   <article class="res res-warn">
     <div class="res-visual res-code"><code><span>{</span><span class="ln">"source": "${esc(ace.source)}",</span><span class="ln">"id": "${esc(ace.id)}",</span><span class="ln">"license": <span class="t-w" style="display:inline">"${esc(ace.license)}"</span></span><span>}</span></code></div>
@@ -234,13 +281,23 @@ export const CONFIGS = [
   { id: 'windsurf', label: 'Windsurf', logo: 'windsurf', where: '<code>~/.codeium/windsurf/mcp_config.json</code>.', code: json({ mcpServers: { 'design-scout': entry } }) },
 ];
 
+/** The recorded answers to the two searches in the example prompt (scripts/screenshots/data/stage). */
+function transcript(data) {
+  const c = data.stage.calls;
+  const args = (a) => Object.entries(a).map(([k, v]) => `<span class="tr-k">${esc(k)}</span> ${esc(Array.isArray(v) ? v.join(', ') : JSON.stringify(v))}`).join('<span class="tr-sep">·</span>');
+  const row = (call, body) => `<li><p class="tr-call"><code>${esc(call.tool)}</code><span class="tr-args">${args(call.args)}</span><span class="tr-res">${Number(call.count)} results · ${Number(call.ms).toLocaleString('en-US')} ms</span></p><p class="tr-out">${body}</p></li>`;
+  const icons = c.icons.top.slice(0, 5).map((r) => `${esc(r.id)} <span class="tr-lic">${esc(r.license ?? 'no license')}</span>`).join(', ');
+  const fonts = c.fonts.top.map(esc).join(', ');
+  return `<ol class="tr" aria-label="Recorded answers to the two searches in this prompt">${row(c.icons, `${icons} …`)}${row(c.fonts, fonts)}</ol>`;
+}
+
 const copyBtn = (label) => `<button type="button" class="copy" data-copy aria-label="Copy ${esc(label)}"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-idle">Copy</span><span class="copy-done" aria-hidden="true">Copied</span></button>`;
 
 function configTabs(data) {
   const tabs = CONFIGS.map((c, i) => `<button type="button" role="tab" id="tab-${c.id}" aria-controls="panel-${c.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${logo(data, c.logo, 'ct-logo')}<span>${esc(c.label)}</span></button>`).join('');
   const panels = CONFIGS.map(
     (c, i) => `<div role="tabpanel" id="panel-${c.id}" aria-labelledby="tab-${c.id}" class="cfg-panel"${i === 0 ? '' : ' data-js-hidden'}>
-      <h4 class="cfg-h">${esc(c.label)}</h4>
+      <h3 class="cfg-h">${esc(c.label)}</h3>
       <div class="code"><pre><code>${esc(c.code)}</code></pre>${copyBtn(c.label + ' configuration')}</div>
       <p class="cfg-where">${c.where}</p></div>`,
   ).join('\n');
@@ -273,16 +330,18 @@ export function fragments(data) {
     WALL_REST: wall.rest,
     WALL_NOTE: `${wall.shown} of ${wall.count} icons shown here. The script loads the rest.`,
     PLAYGROUND: playground(data),
+    PG_PHOTOS: playgroundPhotos(data),
     ANATOMY: anatomy(data),
     CONFIGS: configTabs(data),
     COPY_PROMPT: copyBtn('example prompt'),
+    TRANSCRIPT: transcript(data),
     H_SOURCES: heading(data, 'sources-h', 'Works with the libraries you already use', 0),
     H_TYPE: heading(data, 'type-h', `${fonts.length} typefaces, one search`, 1),
     H_ICONS: heading(data, 'icons-h', `${wall.count} icons from ${wall.queries} searches`, 2),
     H_TRY: heading(data, 'try-h', 'Try it in your browser', 3),
     H_RESULTS: heading(data, 'results-h', 'Each result says where it came from', 4),
     H_INSTALL: heading(data, 'install-h', 'Add it to your client', 5),
-    ACCENT: esc(data.stage.palette.base),
+    ACCENT: esc(safeHex(data.stage.palette.base) ?? '#3d5afe'),
     LOGO_GITHUB: logo(data, 'github', 'i-gh'),
     LOGO_COFFEE: logo(data, 'buymeacoffee', 'i-coffee'),
   };
