@@ -49,6 +49,10 @@ All adapters go through `http.ts`. It provides:
   against `robots.txt`, which on those hosts is meant for search engines.
 - **Cache:** in memory only, three minutes (Pixabay: 24 hours, because its API terms require caching), at most 100
   entries and 50 MB. The cache key is a hash of URL and request headers, so a token is not kept in it as text. No disk.
+  Identical concurrent GETs share one upstream request. When a refresh fails with 429, 5xx or a network error, an entry
+  that expired less than 15 minutes ago is served instead and the reply carries `stale: true` (`getText`).
+- **Concurrency and cancellation:** at most `DESIGN_SCOUT_MAX_CONCURRENCY` (default 8) requests are in flight at once. When a
+  source hits its 20 second budget, the fan-out aborts its requests, which also frees its place in the throttle and the queue.
 - **Limits:** responses are limited to 2 MB (8 MB for the one Google Fonts metadata file), requests time out after 15 seconds.
 - **Redirects:** followed by hand, at most three, same host only, https only, so every hop passes robots.txt and the
   throttle again. The remote MCP client follows no redirect at all.

@@ -301,3 +301,26 @@ test('remote answers are cut to a fixed size after they arrive', async () => {
   assert.equal(limitRemoteText('abc'), 'abc');
   assert.equal(limitRemoteText('x'.repeat(MAX_REMOTE_TEXT_CHARS + 10)).length, MAX_REMOTE_TEXT_CHARS);
 });
+
+test('a source that times out gets its request aborted', async () => {
+  let seen: AbortSignal | null | undefined;
+  const net = {
+    fetchImpl: ((_url: string, init?: RequestInit) => {
+      seen = init?.signal;
+      return new Promise<Response>((_, reject) => init?.signal?.addEventListener('abort', () => reject(new Error('aborted'))));
+    }) as unknown as typeof fetch,
+    calls: [],
+  };
+  const ctx = makeCtx({}, net);
+  const slow = stubAdapter('slow', {
+    search: async (_p, c) => {
+      await c.http.getJson('https://slow.test/x');
+      return [];
+    },
+  });
+  const res = await fanOut({ query: 'q', kind: 'websites', limit: 5 }, ctx, undefined, [slow], 30);
+  assert.equal(res.sources.slow?.ok, false);
+  assert.match(res.sources.slow?.error ?? '', /timed out/);
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(seen?.aborted, true);
+});

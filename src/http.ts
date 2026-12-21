@@ -11,6 +11,10 @@ export const MAX_REDIRECTS = 3;
 /** Upper bound for the per-request `maxBytes` override. Only endpoints that are known to be large use it. */
 export const HARD_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 export const DEFAULT_CACHE_TTL_MS = CACHE_TTL_MS;
+/** How long past its expiry a cached response may still be served when the refresh fails (429, 5xx, network error). */
+export const STALE_WINDOW_MS = 15 * 60 * 1000;
+/** Default cap for requests in flight at the same time, over all hosts. */
+export const DEFAULT_MAX_CONCURRENCY = 8;
 const CACHE_MAX_ENTRIES = 100;
 /** Upper bound for all cached response texts together (characters, close to bytes for JSON and HTML). */
 export const CACHE_MAX_BYTES = 50 * 1024 * 1024;
@@ -42,9 +46,54 @@ export interface HttpOptions {
   maxCacheBytes?: number;
   /** Random number in [0, 1) for the retry jitter. Tests inject a fixed value. */
   random?: () => number;
+  /** Most requests in flight at once, over all hosts. Default 8. */
+  maxConcurrency?: number;
 }
 
-type Reply = { status: number; text: string; signals?: Record<string, string>; retryAfter?: string };
+type Reply = { status: number; text: string; signals?: Record<string, string>; retryAfter?: string; stale?: true };
+interface Flight {
+  promise: Promise<Reply>;
+  controller: AbortController;
+  waiters: number;
+}
+
+function abortReason(signal: AbortSignal): Error {
+  return signal.reason instanceof Error ? signal.reason : new Error('request aborted');
+}
+
+/** Counting semaphore. A waiter that is aborted leaves the queue. */
+class Semaphore {
+  private active = 0;
+  private readonly waiting: Array<() => void> = [];
+  constructor(private readonly max: number) {}
+
+  async acquire(signal?: AbortSignal): Promise<void> {
+    if (signal?.aborted) throw abortReason(signal);
+    if (this.active < this.max) {
+      this.active++;
+      return;
+    }
+    await new Promise<void>((resolve, reject) => {
+      const grant = () => {
+        signal?.removeEventListener('abort', onAbort);
+        resolve();
+      };
+      const onAbort = () => {
+        const at = this.waiting.indexOf(grant);
+        if (at >= 0) this.waiting.splice(at, 1);
+        reject(abortReason(signal as AbortSignal));
+      };
+      this.waiting.push(grant);
+      signal?.addEventListener('abort', onAbort, { once: true });
+    });
+  }
+
+  release(): void {
+    const next = this.waiting.shift();
+    if (next) next();
+    else this.active--;
+  }
+}
 type RawReply = { status: number; location?: string; text: string; retryAfter?: string };
 interface Init {
   method?: 'GET' | 'POST';
@@ -104,6 +153,8 @@ export function createHttp(options: HttpOptions): HttpClient {
   const maxCacheBytes = options.maxCacheBytes ?? CACHE_MAX_BYTES;
   const random = options.random ?? Math.random;
   const cache = new Map<string, { expires: number; value: Reply; size: number }>();
+  const inflight = new Map<string, Flight>();
+  const semaphore = new Semaphore(Math.max(1, Math.floor(options.maxConcurrency ?? DEFAULT_MAX_CONCURRENCY)));
   let cacheBytes = 0;
   const lastRequest = new Lru<string, number>(HOST_MAX_ENTRIES);
   const robots = new Lru<string, { expires: number; rules: RobotsRules }>(HOST_MAX_ENTRIES);
@@ -118,31 +169,43 @@ export function createHttp(options: HttpOptions): HttpClient {
   }
 
   /** Requests to one host leave one after another, at least minIntervalMs apart, counted from the moment the previous one left. */
-  async function throttle(host: string, minIntervalMs: number | undefined): Promise<void> {
+  async function throttle(host: string, minIntervalMs: number | undefined, signal?: AbortSignal): Promise<void> {
     if (!minIntervalMs) return;
     const turn = (queues.get(host) ?? Promise.resolve()).then(async () => {
+      // An aborted request gives its slot back without waiting or recording a request.
+      if (signal?.aborted) return;
       const last = lastRequest.get(host);
       if (last !== undefined) {
         // A timer can fire a few ms early (Node schedules it from a cached loop time), so check the clock again.
-        for (let tries = 0, wait = last + minIntervalMs - now(); wait > 0 && tries < 3; tries++, wait = last + minIntervalMs - now()) await sleep(wait);
+        for (let tries = 0, wait = last + minIntervalMs - now(); wait > 0 && tries < 3 && !signal?.aborted; tries++, wait = last + minIntervalMs - now()) await sleep(wait);
       }
-      lastRequest.set(host, now());
+      if (!signal?.aborted) lastRequest.set(host, now());
     });
     queues.set(host, turn);
     await turn;
     // Nobody queued behind this turn: forget the host's queue so the map does not grow with every host seen.
     if (queues.get(host) === turn) queues.delete(host);
+    if (signal?.aborted) throw abortReason(signal);
   }
 
   /** One request, redirects are returned as they are. */
-  async function once(url: URL, headers: Record<string, string>, limit: number, init: Init): Promise<RawReply> {
+  async function once(url: URL, headers: Record<string, string>, limit: number, init: Init, signal?: AbortSignal): Promise<RawReply> {
+    await semaphore.acquire(signal);
+    try {
+      return await onceUnlimited(url, headers, limit, init, signal);
+    } finally {
+      semaphore.release();
+    }
+  }
+
+  async function onceUnlimited(url: URL, headers: Record<string, string>, limit: number, init: Init, signal?: AbortSignal): Promise<RawReply> {
     let res: Response;
     try {
       res = await fetchImpl(url.toString(), {
         method: init.method ?? 'GET',
         body: init.body,
         headers: { 'user-agent': options.userAgent, accept: 'application/json, text/html;q=0.9, */*;q=0.5', ...headers },
-        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        signal: signal ? AbortSignal.any([AbortSignal.timeout(REQUEST_TIMEOUT_MS), signal]) : AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         redirect: 'manual',
       });
     } catch (err) {
@@ -161,10 +224,10 @@ export function createHttp(options: HttpOptions): HttpClient {
     }
   }
 
-  async function checkRobots(url: URL, minIntervalMs: number | undefined): Promise<void> {
+  async function checkRobots(url: URL, minIntervalMs: number | undefined, signal?: AbortSignal): Promise<void> {
     let entry = robots.get(url.origin);
     if (!entry || entry.expires < now()) {
-      const res = await follow(new URL(`${url.origin}/robots.txt`), {}, { minIntervalMs });
+      const res = await follow(new URL(`${url.origin}/robots.txt`), {}, { minIntervalMs, signal });
       // A missing robots.txt means no restrictions; a server error means we do not crawl.
       if (res.status >= 500) throw new SourceError(`robots.txt of ${url.host} is unavailable (HTTP ${res.status}); not fetching`);
       const rules = res.status === 200 ? parseRobots(res.text) : { rules: [], contentSignals: {} };
@@ -179,15 +242,15 @@ export function createHttp(options: HttpOptions): HttpClient {
   async function follow(
     start: URL,
     headers: Record<string, string>,
-    opts: { minIntervalMs?: number; respectRobots?: boolean; maxBytes?: number },
+    opts: { minIntervalMs?: number; respectRobots?: boolean; maxBytes?: number; signal?: AbortSignal },
     init: Init = {},
   ): Promise<RawReply> {
     const limit = opts.maxBytes ? Math.min(opts.maxBytes, HARD_MAX_RESPONSE_BYTES) : maxBytes;
     let url = start;
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      if (opts.respectRobots) await checkRobots(url, opts.minIntervalMs);
-      await throttle(url.host, opts.minIntervalMs);
-      const res = await once(url, headers, limit, init);
+      if (opts.respectRobots) await checkRobots(url, opts.minIntervalMs, opts.signal);
+      await throttle(url.host, opts.minIntervalMs, opts.signal);
+      const res = await once(url, headers, limit, init, opts.signal);
       if (!res.location) return res;
       if (init.method === 'POST') throw new SourceError(`${url.host} answered a POST with a redirect; not following it`);
       let next: URL;
@@ -216,6 +279,7 @@ export function createHttp(options: HttpOptions): HttpClient {
     init: Init = {},
   ): Promise<{ res: RawReply; busy: boolean }> {
     for (let attempt = 0; ; attempt++) {
+      if (opts.signal?.aborted) throw abortReason(opts.signal);
       const res = await follow(start, headers, opts, init);
       const busy = isTransientStatus(res.status) || (res.status >= 200 && res.status < 300 && Boolean(opts.isBusy?.(res.text)));
       if (!busy || attempt >= MAX_RETRIES) return { res, busy };
@@ -226,17 +290,25 @@ export function createHttp(options: HttpOptions): HttpClient {
     }
   }
 
-  async function get(url: string, opts: RequestOpts = {}): Promise<Reply> {
-    const parsed = new URL(url);
-    const headers = opts.headers ?? {};
-    // The key is hashed so a token in the headers never sits in the map as readable text.
-    const key = createHash('sha256').update(url + '\n' + JSON.stringify(headers)).digest('hex');
-    const useCache = opts.cache !== false;
-    if (useCache) {
-      const hit = cache.get(key);
-      if (hit && hit.expires > now()) return hit.value;
+  /** One upstream fetch with its cache write. On a failed refresh, a recently expired cached response is served as stale. */
+  async function fetchFresh(parsed: URL, headers: Record<string, string>, opts: RequestOpts, key: string, useCache: boolean): Promise<Reply> {
+    const stale = (): Reply | undefined => {
+      const old = useCache && !opts.signal?.aborted ? cache.get(key) : undefined;
+      return old && old.expires + STALE_WINDOW_MS > now() ? { ...old.value, stale: true } : undefined;
+    };
+    let sent: { res: RawReply; busy: boolean };
+    try {
+      sent = await send(parsed, headers, opts);
+    } catch (err) {
+      const old = stale();
+      if (old) return old;
+      throw err;
     }
-    const { res, busy } = await send(parsed, headers, opts);
+    const { res, busy } = sent;
+    if (busy || res.status === 429 || res.status >= 500) {
+      const old = stale();
+      if (old) return old;
+    }
     const value: Reply = { status: res.status, text: res.text, retryAfter: res.retryAfter, signals: opts.respectRobots ? robots.get(parsed.origin)?.rules.contentSignals : undefined };
     if (useCache && !busy && res.status >= 200 && res.status < 300) {
       const size = res.text.length;
@@ -248,6 +320,55 @@ export function createHttp(options: HttpOptions): HttpClient {
       }
     }
     return value;
+  }
+
+  /** Joins a shared request. The request is aborted only when every caller that passed a signal has aborted and nobody else waits. */
+  function join(flight: Flight, signal: AbortSignal | undefined): Promise<Reply> {
+    flight.waiters++;
+    if (!signal) return flight.promise;
+    return new Promise<Reply>((resolve, reject) => {
+      let settled = false;
+      const leave = (): boolean => {
+        if (settled) return false;
+        settled = true;
+        signal.removeEventListener('abort', onAbort);
+        return true;
+      };
+      const onAbort = () => {
+        if (!leave()) return;
+        if (--flight.waiters <= 0) flight.controller.abort(abortReason(signal));
+        reject(abortReason(signal));
+      };
+      if (signal.aborted) return onAbort();
+      signal.addEventListener('abort', onAbort, { once: true });
+      flight.promise.then(
+        (v) => leave() && resolve(v),
+        (e) => leave() && reject(e),
+      );
+    });
+  }
+
+  async function get(url: string, opts: RequestOpts = {}): Promise<Reply> {
+    const parsed = new URL(url);
+    const headers = opts.headers ?? {};
+    // The key is hashed so a token in the headers never sits in the map as readable text.
+    const key = createHash('sha256').update(url + '\n' + JSON.stringify(headers)).digest('hex');
+    const useCache = opts.cache !== false;
+    if (!useCache) return fetchFresh(parsed, headers, opts, key, false);
+    const hit = cache.get(key);
+    if (hit && hit.expires > now()) return hit.value;
+    // Identical concurrent requests share one upstream request.
+    let flight = inflight.get(key);
+    if (!flight) {
+      const controller = new AbortController();
+      const created: Flight = { controller, waiters: 0, promise: undefined as unknown as Promise<Reply> };
+      created.promise = fetchFresh(parsed, headers, { ...opts, signal: controller.signal }, key, true).finally(() => {
+        if (inflight.get(key) === created) inflight.delete(key);
+      });
+      inflight.set(key, created);
+      flight = created;
+    }
+    return join(flight, opts.signal);
   }
 
   return {

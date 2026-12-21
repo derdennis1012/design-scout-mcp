@@ -46,13 +46,19 @@ There are no configuration files, and nothing is written to disk.
 clients, the source then reports an error and does not try to get around it). `DESIGN_SCOUT_ENABLE_COLORMIND=1` enables
 Colormind (non-commercial use only).
 
+## Concurrency
+
+`DESIGN_SCOUT_MAX_CONCURRENCY` sets how many upstream requests may be in flight at the same time, over all hosts
+(default 8, allowed 1 to 64; an invalid value is ignored). It keeps a `kind: "any"` search, which starts about 15 sources
+at once, from opening all connections together. Requests above the cap wait in a queue; a source that times out leaves it.
+
 ## Fixed limits
 
 These are not configurable, by design.
 
 | Limit | Value |
 | --- | --- |
-| Response cache | 3 minutes in memory (robots.txt: 9 minutes; Pixabay: 24 hours, as its API terms require) |
+| Response cache | 3 minutes in memory (robots.txt: 9 minutes; Pixabay: 24 hours, as its API terms require). A response up to 15 minutes past its expiry is served with `stale: true` when the refresh fails (429, 5xx, network error) |
 | Response size | 2 MB (8 MB for the one Google Fonts metadata file) |
 | Time budget | 20 seconds per source |
 | Redirects | 3, same host only, https only |

@@ -179,7 +179,7 @@ export interface Config {
 
 export interface HttpClient {
   getJson<T = unknown>(url: string, opts?: RequestOpts): Promise<T>;
-  getText(url: string, opts?: RequestOpts): Promise<{ status: number; text: string; signals?: Record<string, string>; retryAfter?: string }>;
+  getText(url: string, opts?: RequestOpts): Promise<{ status: number; text: string; signals?: Record<string, string>; retryAfter?: string; stale?: true }>;
   postJson<T = unknown>(url: string, body: unknown, opts?: RequestOpts): Promise<T>;
 }
 
@@ -200,6 +200,8 @@ export interface RequestOpts {
    * text; true means the source is temporarily busy: the request is retried with backoff and the answer is not cached.
    */
   isBusy?: (text: string) => boolean;
+  /** Aborts the request, also while it waits in the rate limiter or the concurrency queue. Set by the fan-out when a source times out. */
+  signal?: AbortSignal;
 }
 
 export interface Context {

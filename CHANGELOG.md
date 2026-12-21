@@ -8,6 +8,10 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- HTTP client: identical concurrent GETs share one upstream request; a response that expired less than 15 minutes ago is
+  served with `stale: true` (in `getText`) when the refresh fails with 429, 5xx or a network error; the new
+  `DESIGN_SCOUT_MAX_CONCURRENCY` (default 8) caps requests in flight; a source that times out in the fan-out now aborts
+  its requests (`RequestOpts.signal`) and frees its rate-limiter slot.
 - Structured output: the search tools declare an `outputSchema` and answer with `structuredContent` next to the existing
   text block (secrets are redacted in both). Every result can carry a normalized `license` object (`name`, `id`, `url`,
   `commercial_use`, `attribution_required`), set by the image and font sources, derived from `extra.license` for the others,

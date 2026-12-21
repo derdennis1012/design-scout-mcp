@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module';
-import { loadConfig } from './config.js';
+import { loadConfig, loadMaxConcurrency } from './config.js';
 import { createHttp } from './http.js';
 import { connectRemote } from './remote.js';
 import type { Context } from './types.js';
@@ -20,7 +20,7 @@ export function createContext(env: NodeJS.ProcessEnv = process.env, overrides: P
   return {
     config: loadConfig(env),
     userAgent,
-    http: createHttp({ userAgent }),
+    http: createHttp({ userAgent, maxConcurrency: loadMaxConcurrency(env) }),
     openRemote: connectRemote(version),
     ...overrides,
   };

@@ -37,7 +37,7 @@ import { unsplash } from './adapters/unsplash.js';
 import { wikimedia } from './adapters/wikimedia.js';
 import { findHexInText } from './palette.js';
 import { canonicalUrl, ccFlags, normalizeName, queryTokens, redactSecrets, relevanceScore, sanitizeItem, truncate } from './util.js';
-import { ANY_KINDS, type Adapter, type Context, type InspirationItem, type SearchKind, type SearchParams, type SourceStatus } from './types.js';
+import { ANY_KINDS, type Adapter, type Context, type HttpClient, type InspirationItem, type RequestOpts, type SearchKind, type SearchParams, type SourceStatus } from './types.js';
 
 export const ADAPTERS: Adapter[] = [
   // photos and images
@@ -185,6 +185,16 @@ function withLicense(item: InspirationItem, adapter: Adapter): InspirationItem {
   return item.license ? item : { ...item, license: { name: truncate(adapter.license, 200) ?? adapter.license, commercial_use: 'unknown' } };
 }
 
+/** The client with `signal` applied to every request that does not bring its own, so a timed-out source stops its requests. */
+function withSignal(http: HttpClient, signal: AbortSignal): HttpClient {
+  const add = (o?: RequestOpts): RequestOpts => ({ ...o, signal: o?.signal ?? signal });
+  return {
+    getJson: (url, o) => http.getJson(url, add(o)),
+    getText: (url, o) => http.getText(url, add(o)),
+    postJson: (url, body, o) => http.postJson(url, body, add(o)),
+  };
+}
+
 /** Fans out to all matching active adapters in parallel. A failing source never fails the call. */
 export async function fanOut(
   params: SearchParams,
@@ -213,11 +223,15 @@ export async function fanOut(
   const settled = await Promise.all(
     runnable.map(async (adapter) => {
       let timer: NodeJS.Timeout | undefined;
+      const controller = new AbortController();
       try {
         const timeout = new Promise<never>((_, reject) => {
-          timer = setTimeout(() => reject(new Error(`${adapter.id} timed out after ${timeoutMs >= 1000 ? `${timeoutMs / 1000} s` : `${timeoutMs} ms`} (the source was slow, or the request waited in its rate limiter behind other calls)`)), timeoutMs);
+          timer = setTimeout(() => {
+            controller.abort();
+            reject(new Error(`${adapter.id} timed out after ${timeoutMs >= 1000 ? `${timeoutMs / 1000} s` : `${timeoutMs} ms`} (the source was slow, or the request waited in its rate limiter behind other calls)`));
+          }, timeoutMs);
         });
-        const items = await Promise.race([(adapter.search as NonNullable<Adapter['search']>)(params, ctx), timeout]);
+        const items = await Promise.race([(adapter.search as NonNullable<Adapter['search']>)(params, { ...ctx, http: withSignal(ctx.http, controller.signal) }), timeout]);
         const filtered = items.filter((i) => (params.kind === 'any' ? ANY_KINDS.includes(i.kind) : i.kind === params.kind));
         const safe = filtered.map(sanitizeItem).filter((i): i is InspirationItem => Boolean(i)).map((i) => withLicense(i, adapter));
         const licensed = safe.filter((i) => passesLicenseFilter(i, params));

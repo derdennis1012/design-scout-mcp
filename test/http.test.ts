@@ -105,3 +105,88 @@ test('Lru keeps the most recently used entries only', async () => {
   assert.deepEqual([lru.get('a'), lru.get('c'), lru.get('d')], [0, 2, 3]);
   assert.equal(lru.size, 3);
 });
+
+function deferredNet(onFetch: (init?: RequestInit) => Promise<Response> | Response) {
+  const calls: Array<{ url: string; signal?: AbortSignal | null }> = [];
+  const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
+    calls.push({ url: String(input), signal: init?.signal });
+    return onFetch(init);
+  }) as typeof fetch;
+  return { fetchImpl, calls };
+}
+
+test('concurrent identical GETs share one upstream request', async () => {
+  const net = deferredNet(async () => {
+    await new Promise((r) => setTimeout(r, 10));
+    return new Response('{"n":1}');
+  });
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl });
+  const all = await Promise.all(Array.from({ length: 5 }, () => http.getJson<{ n: number }>('https://a.test/x')));
+  assert.equal(net.calls.length, 1);
+  assert.ok(all.every((r) => r.n === 1));
+});
+
+test('a failed refresh serves the expired cached response as stale', async () => {
+  let fail = false;
+  const net = deferredNet(async () => (fail ? new Response('down', { status: 503 }) : new Response('{"n":1}')));
+  let t = 0;
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, now: () => t, sleep: async () => undefined });
+  const first = await http.getText('https://a.test/x');
+  assert.equal(first.stale, undefined);
+  fail = true;
+  t += 5 * 60 * 1000;
+  const second = await http.getText('https://a.test/x');
+  assert.equal(second.stale, true);
+  assert.equal(second.status, 200);
+  assert.equal(JSON.parse(second.text).n, 1);
+  assert.deepEqual(await http.getJson('https://a.test/x'), { n: 1 });
+  // Too old: the error is reported.
+  t += 20 * 60 * 1000;
+  await assert.rejects(http.getJson('https://a.test/x'), /HTTP 503/);
+});
+
+test('a network error also serves stale, and nothing is served without a cached entry', async () => {
+  let fail = false;
+  const net = deferredNet(async () => {
+    if (fail) throw new Error('ECONNRESET');
+    return new Response('ok');
+  });
+  let t = 0;
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, now: () => t });
+  await http.getText('https://a.test/x');
+  fail = true;
+  t += 4 * 60 * 1000;
+  assert.equal((await http.getText('https://a.test/x')).stale, true);
+  await assert.rejects(http.getText('https://a.test/other'), /failed/);
+});
+
+test('the concurrency cap limits requests in flight', async () => {
+  let active = 0;
+  let max = 0;
+  const net = deferredNet(async () => {
+    active++;
+    max = Math.max(max, active);
+    await new Promise((r) => setTimeout(r, 10));
+    active--;
+    return new Response('{}');
+  });
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, maxConcurrency: 2 });
+  await Promise.all(Array.from({ length: 7 }, (_, i) => http.getJson(`https://a.test/${i}`)));
+  assert.equal(net.calls.length, 7);
+  assert.equal(max, 2);
+});
+
+test('an aborted request leaves the concurrency queue and aborts the fetch', async () => {
+  const net = deferredNet((init) => new Promise<Response>((_, reject) => init?.signal?.addEventListener('abort', () => reject(new Error('aborted')))));
+  const http = createHttp({ userAgent: 'ua', fetchImpl: net.fetchImpl, maxConcurrency: 1 });
+  const first = new AbortController();
+  const second = new AbortController();
+  const a = http.getJson('https://a.test/a', { signal: first.signal });
+  const b = http.getJson('https://a.test/b', { signal: second.signal });
+  second.abort();
+  await assert.rejects(b);
+  assert.equal(net.calls.length, 1);
+  first.abort();
+  await assert.rejects(a);
+  assert.equal(net.calls[0]?.signal?.aborted, true);
+});

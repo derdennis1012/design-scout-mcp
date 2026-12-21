@@ -23,3 +23,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     figmaTeamId: clean(env.FIGMA_TEAM_ID),
   };
 }
+
+/** DESIGN_SCOUT_MAX_CONCURRENCY: most upstream requests in flight at once. Invalid or missing values give undefined (the default applies). */
+export function loadMaxConcurrency(env: NodeJS.ProcessEnv = process.env): number | undefined {
+  const n = Number(clean(env.DESIGN_SCOUT_MAX_CONCURRENCY));
+  return Number.isInteger(n) && n >= 1 ? Math.min(n, 64) : undefined;
+}
