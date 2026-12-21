@@ -47,6 +47,7 @@ export function mapImage(raw: unknown): InspirationItem | undefined {
 }
 
 export const openverse: Adapter = {
+  filtersCommercialUpstream: true,
   id: 'openverse',
   name: 'Openverse',
   kinds: ['images'],

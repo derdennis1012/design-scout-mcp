@@ -206,6 +206,19 @@ function toolsDoc() {
   out.push('');
   out.push('Every result has a `license` object: `name` (always), and where the source states it `id`, `url` (http or https only), `commercial_use` (`true`, `false` or `"unknown"`) and `attribution_required`. The image sources and the font sources Fontsource and Google Fonts set it themselves; for the others it is derived from the source-specific `extra.license` fields, and a result that states nothing carries the license text of its source with `commercial_use: "unknown"`. `"unknown"` never means allowed. `extra` keeps the original source fields.');
   out.push('');
+  out.push('## License filtering');
+  out.push('');
+  out.push('`search_images`, `search_fonts` and `search_inspiration` accept `license_filter` (`commercial-ok`, `attribution-free` or `any`, default `any`), `exclude_nc_nd` and `allow_unknown_license`. The filter runs on the normalized `license` of every result before the limit is applied, so dropped items do not use up slots.');
+  out.push('');
+  out.push('- `commercial-ok` keeps results whose license allows commercial use. NonCommercial and non-free results (for example Wikimedia files flagged non-free) are dropped. NoDerivatives results are kept (they allow commercial use) unless `exclude_nc_nd` is set.');
+  out.push('- `attribution-free` keeps results that allow commercial use and need no credit (CC0, public domain, Unsplash, Pexels, Pixabay).');
+  out.push('- `exclude_nc_nd` drops NonCommercial, NoDerivatives and non-free results. Used alone (with `license_filter` `any`), it keeps results whose license is unknown, because nothing marks them as restricted.');
+  out.push('- Results whose license is `unknown` (Are.na blocks, sources that state no license) are dropped by `commercial-ok` and `attribution-free`. Set `allow_unknown_license: true` to keep them; check their rights yourself. NonCommercial, ND and non-free results are never let through by this flag.');
+  out.push('- `search_images` keeps its older flag: `commercial: true` means `license_filter: "commercial-ok"` together with `exclude_nc_nd`.');
+  out.push('- The filter applies to every result of the call, so with `search_inspiration` and `kind: "any"` results of sources that state no license (screens, websites) are dropped too unless `allow_unknown_license` is set.');
+  out.push('');
+  out.push('While a filter is active the answer reports `filtered_out` (total) and, per source, `filtered_out` and `license_filter`: `upstream+local` for Openverse (it also narrows its own query) and `local` for every source that cannot filter by license itself. Without a filter these fields are absent.');
+  out.push('');
   out.push(toolsTable());
   for (const t of TOOLS) {
     out.push('');

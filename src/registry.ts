@@ -36,7 +36,7 @@ import { twentyfirst } from './adapters/twentyfirst.js';
 import { unsplash } from './adapters/unsplash.js';
 import { wikimedia } from './adapters/wikimedia.js';
 import { findHexInText } from './palette.js';
-import { canonicalUrl, normalizeName, queryTokens, redactSecrets, relevanceScore, sanitizeItem, truncate } from './util.js';
+import { canonicalUrl, ccFlags, normalizeName, queryTokens, redactSecrets, relevanceScore, sanitizeItem, truncate } from './util.js';
 import { ANY_KINDS, type Adapter, type Context, type InspirationItem, type SearchKind, type SearchParams, type SourceStatus } from './types.js';
 
 export const ADAPTERS: Adapter[] = [
@@ -94,6 +94,10 @@ export interface SourceReport {
   ok: boolean;
   count: number;
   error?: string;
+  /** Only set while a license filter is active: results of this source dropped because of their license. */
+  filtered_out?: number;
+  /** Only set while a license filter is active: where it was applied. "local" means the source cannot filter by license itself. */
+  license_filter?: 'upstream+local' | 'local';
 }
 
 export const SOURCE_TIMEOUT_MS = 20_000;
@@ -110,6 +114,8 @@ export interface SearchResult {
   skipped: Array<{ id: string; state: string; reason?: string }>;
   /** Number of duplicates of the same page or image that were dropped (other sources are listed in `also_in` of the kept item). */
   deduplicated: number;
+  /** Only set while a license filter is active: results dropped because of their license, over all sources. */
+  filtered_out?: number;
   /** Only set when nothing was found and the sources match in a way the agent may not expect. */
   hint?: string;
 }
@@ -140,6 +146,38 @@ function dedupeKeys(item: InspirationItem): string[] {
   const name = normalizeName(item.title);
   if (image && name) keys.push(`image:${name}:${image}`);
   return keys;
+}
+
+function licenseRestrictions(item: InspirationItem): { nonCommercial: boolean; noDerivatives: boolean; nonFree: boolean } {
+  const names = [item.license?.id, item.license?.name].map((n) => ccFlags(n));
+  const tag = (t: string) => item.tags.includes(t);
+  return {
+    nonCommercial: names.some((f) => f.nonCommercial) || tag('non-commercial') || item.license?.commercial_use === false,
+    noDerivatives: names.some((f) => f.noDerivatives) || tag('no-derivatives') || item.extra?.derivatives_ok === false,
+    nonFree: tag('non-free') || item.extra?.non_free === true,
+  };
+}
+
+export function licenseFilterActive(params: SearchParams): boolean {
+  return (params.licenseFilter ?? 'any') !== 'any' || params.excludeNcNd === true;
+}
+
+/**
+ * True when the item may stay in the results. NC and non-free items go as soon as any license filter is active, ND items
+ * only with excludeNcNd. Items whose license is not known well enough to decide stay only with allowUnknownLicense,
+ * or when the filter is just excludeNcNd and nothing marks the item as restricted.
+ */
+export function passesLicenseFilter(item: InspirationItem, params: SearchParams): boolean {
+  if (!licenseFilterActive(params)) return true;
+  const mode = params.licenseFilter ?? 'any';
+  const r = licenseRestrictions(item);
+  if ((r.nonCommercial || r.nonFree) && (mode !== 'any' || params.excludeNcNd)) return false;
+  if (r.noDerivatives && params.excludeNcNd) return false;
+  if (mode === 'any') return true;
+  const l = item.license;
+  if (l?.commercial_use === true && (mode === 'commercial-ok' || l.attribution_required === false)) return true;
+  if (l?.commercial_use === true && l.attribution_required === true) return false;
+  return params.allowUnknownLicense === true;
 }
 
 /** Items that state no license of their own carry the license text of their source, without any permission claim. */
@@ -182,7 +220,8 @@ export async function fanOut(
         const items = await Promise.race([(adapter.search as NonNullable<Adapter['search']>)(params, ctx), timeout]);
         const filtered = items.filter((i) => (params.kind === 'any' ? ANY_KINDS.includes(i.kind) : i.kind === params.kind));
         const safe = filtered.map(sanitizeItem).filter((i): i is InspirationItem => Boolean(i)).map((i) => withLicense(i, adapter));
-        return { adapter, items: rankWithin(safe, params.query).slice(0, params.limit) };
+        const licensed = safe.filter((i) => passesLicenseFilter(i, params));
+        return { adapter, items: rankWithin(licensed, params.query).slice(0, params.limit), filteredOut: safe.length - licensed.length };
       } catch (err) {
         return { adapter, error: redactSecrets(err instanceof Error ? err.message : String(err), ctx.config) };
       } finally {
@@ -192,11 +231,18 @@ export async function fanOut(
   );
 
   const lists: InspirationItem[][] = [];
+  const licenseActive = licenseFilterActive(params);
+  let filteredOut = 0;
   for (const s of settled) {
     if ('error' in s) {
       sources[s.adapter.id] = { ok: false, count: 0, error: s.error };
     } else {
-      sources[s.adapter.id] = { ok: true, count: s.items.length };
+      filteredOut += s.filteredOut;
+      sources[s.adapter.id] = {
+        ok: true,
+        count: s.items.length,
+        ...(licenseActive ? { filtered_out: s.filteredOut, license_filter: params.commercial && s.adapter.filtersCommercialUpstream ? ('upstream+local' as const) : ('local' as const) } : {}),
+      };
       lists.push(s.items);
     }
   }
@@ -228,5 +274,5 @@ export async function fanOut(
   }
 
   const hint = results.length || Object.values(sources).some((s) => !s.ok) ? undefined : emptyHint(params);
-  return { notice: THIRD_PARTY_NOTICE, query: params.query, kind: params.kind, results, sources, skipped, deduplicated, ...(hint ? { hint } : {}) };
+  return { notice: THIRD_PARTY_NOTICE, query: params.query, kind: params.kind, results, sources, skipped, deduplicated, ...(licenseActive ? { filtered_out: filteredOut } : {}), ...(hint ? { hint } : {}) };
 }

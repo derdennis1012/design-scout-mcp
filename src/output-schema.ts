@@ -33,6 +33,8 @@ export const sourceReportSchema = z.object({
   ok: z.boolean(),
   count: z.number(),
   error: z.string().optional(),
+  filtered_out: z.number().optional().describe('Results dropped by the license filter (only while a license filter is active).'),
+  license_filter: z.enum(['upstream+local', 'local']).optional().describe('"local" means the source cannot filter by license itself.'),
 });
 
 /** Shape of every fan-out search answer (search_inspiration, search_images, search_icons and the other search tools). */
@@ -44,5 +46,6 @@ export const searchOutputShape = {
   sources: z.record(z.string(), sourceReportSchema),
   skipped: z.array(z.object({ id: z.string(), state: z.string(), reason: z.string().optional() })),
   deduplicated: z.number(),
+  filtered_out: z.number().optional().describe('Results dropped by the license filter, over all sources (only while a license filter is active).'),
   hint: z.string().optional(),
 };

@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
   text block (secrets are redacted in both). Every result can carry a normalized `license` object (`name`, `id`, `url`,
   `commercial_use`, `attribution_required`), set by the image and font sources, derived from `extra.license` for the others,
   and `unknown` where a source states nothing. `sanitizeItem` drops non-http(s) license links.
+- License filter for `search_images`, `search_fonts` and `search_inspiration`: `license_filter` (`commercial-ok`,
+  `attribution-free`, `any`), `exclude_nc_nd` and `allow_unknown_license`. `commercial: true` now also works for Wikimedia,
+  Unsplash, Pexels, Pixabay and the others (it was only honored by Openverse) and no longer returns NonCommercial,
+  NoDerivatives or non-free items. The answer reports `filtered_out`, and per source whether the filter ran upstream or locally.
 - `search_inspiration` (and the other fan-out tools) drops results that several sources return (same page after
   ignoring `www`, scheme, fragment, `utm_*` and trailing slash, or the same image under the same title). The kept
   result lists the other sources in the new `also_in` field and keeps its own attribution; the answer reports

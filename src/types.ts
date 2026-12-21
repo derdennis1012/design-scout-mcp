@@ -18,6 +18,9 @@ export const ANY_KINDS: readonly Kind[] = ['screens', 'flows', 'websites', 'comp
 
 export type SearchKind = Kind | 'any';
 
+/** commercial-ok: commercial use allowed. attribution-free: commercial use allowed and no credit required. */
+export type LicenseFilter = 'commercial-ok' | 'attribution-free' | 'any';
+
 /**
  * Normalized license of one item. `name` is always set; the rest is only filled in when the source states it.
  * `commercial_use: 'unknown'` means the license is not known well enough to decide (never assume it is allowed).
@@ -63,8 +66,14 @@ export interface SearchParams {
   platform?: 'web' | 'ios';
   orientation?: 'landscape' | 'portrait' | 'squarish';
   color?: string;
-  /** Images: only licenses that allow commercial use (Openverse). */
+  /** Images: only licenses that allow commercial use. Openverse filters upstream, every other source locally (see licenseFilter). */
   commercial?: boolean;
+  /** Fan-out only: drop items whose license does not fit. Adapters ignore it. Default "any". */
+  licenseFilter?: LicenseFilter;
+  /** Fan-out only: drop items under NC, ND or non-free licenses. */
+  excludeNcNd?: boolean;
+  /** Fan-out only: keep items whose license is unknown while a license filter is active (default false). */
+  allowUnknownLicense?: boolean;
   /** Icons: restrict to these icon set prefixes, for example ["lucide", "tabler"]. */
   prefixes?: string[];
   /** Category filter: font category ("serif", "monospace" ...), Poly Haven asset type or OpenMoji group. */
@@ -137,6 +146,8 @@ export interface AdapterMeta {
 }
 
 export interface Adapter extends AdapterMeta {
+  /** True when search() narrows results to commercial licenses at the source (params.commercial). Others are filtered locally. */
+  filtersCommercialUpstream?: boolean;
   status(ctx: Context): SourceStatus;
   /** Only called when status().state is "active". Rejects with a SourceError; the caller reports it per source. */
   search?(params: SearchParams, ctx: Context): Promise<InspirationItem[]>;
