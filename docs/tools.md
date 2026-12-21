@@ -93,6 +93,7 @@ Searches all active sources in parallel for design inspiration and returns one u
 | `sources` | `string[]` | no | Restrict the search to these source ids. Use list_sources to see ids and status. |
 | `limit` | `integer` | no | Maximum number of results (1-30). Default: `10`. |
 | `platform` | `web \| ios` | no | Platform filter for screens and flows (Refero). Default web. |
+| `dedupe` | `boolean` | no | Drop results that another source already returned (same page or image); the kept result lists the other sources in also_in. Default: `true`. |
 
 **Example call**
 

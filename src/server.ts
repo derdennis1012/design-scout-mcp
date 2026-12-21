@@ -80,6 +80,7 @@ export function createServer(ctx: Context): McpServer {
         sources,
         limit,
         platform,
+        dedupe: z.boolean().default(true).describe('Drop results that another source already returned (same page or image); the kept result lists the other sources in also_in.'),
       },
       annotations: readOnly,
     },
@@ -90,6 +91,7 @@ export function createServer(ctx: Context): McpServer {
           kind: args.kind as SearchKind,
           limit: args.limit,
           platform: args.platform,
+          dedupe: args.dedupe,
         };
         return json(await fanOut(params, ctx, args.sources));
       } catch (err) {

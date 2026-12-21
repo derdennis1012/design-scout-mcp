@@ -39,6 +39,58 @@ test('results are interleaved round-robin and limited', async () => {
   assert.deepEqual(res.results.map((r) => r.title), ['a-1', 'b-1', 'a-2', 'b-2']);
 });
 
+test('the same page from two sources (utm, slash, www, fragment differ) is kept once with also_in and its own attribution', async () => {
+  const mk = (id: string, url: string, attribution: string) =>
+    adapter(id, {
+      async search() {
+        return [{ ...item(id, 1), url, attribution }];
+      },
+    });
+  const a = mk('a', 'https://Example.test/photo/1/?utm_source=x', 'by A');
+  const b = mk('b', 'https://www.example.test/photo/1#top', 'by B');
+  const res = await fanOut(params, ctx, undefined, [a, b]);
+  assert.equal(res.results.length, 1);
+  assert.equal(res.results[0]?.source, 'a');
+  assert.equal(res.results[0]?.attribution, 'by A');
+  assert.deepEqual(res.results[0]?.also_in, ['b']);
+  assert.equal(res.deduplicated, 1);
+  const off = await fanOut({ ...params, dedupe: false }, ctx, undefined, [a, b]);
+  assert.equal(off.results.length, 2);
+  assert.equal(off.deduplicated, 0);
+  assert.equal(off.results[0]?.also_in, undefined);
+});
+
+test('a dropped duplicate frees its slot for the next item', async () => {
+  const dup = (id: string) =>
+    adapter(id, {
+      async search() {
+        return [{ ...item(id, 1), url: 'https://same.test/p' }, item(id, 2)];
+      },
+    });
+  const res = await fanOut({ ...params, limit: 3 }, ctx, undefined, [dup('a'), dup('b')]);
+  assert.deepEqual(res.results.map((r) => r.title), ['a-1', 'a-2', 'b-2']);
+});
+
+test('within one source, items matching the query rank first; equal scores keep the source order', async () => {
+  const ranked = adapter('r', {
+    async search() {
+      return [item('r', 1), { ...item('r', 2), title: 'Pricing page' }, { ...item('r', 3), tags: ['pricing'] }, item('r', 4)];
+    },
+  });
+  const res = await fanOut({ query: 'pricing', kind: 'websites', limit: 4 }, ctx, undefined, [ranked]);
+  assert.deepEqual(res.results.map((r) => r.title), ['Pricing page', 'r-3', 'r-1', 'r-4']);
+});
+
+test('one chatty source cannot fill all slots when ranking is on', async () => {
+  const chatty = adapter('chatty', {
+    async search() {
+      return Array.from({ length: 10 }, (_, n) => ({ ...item('chatty', n), title: `pricing ${n}` }));
+    },
+  });
+  const res = await fanOut({ query: 'pricing', kind: 'websites', limit: 4 }, ctx, undefined, [chatty, adapter('quiet')]);
+  assert.equal(res.results.filter((r) => r.source === 'quiet').length, 2);
+});
+
 test('inactive sources are skipped with their reason, kind and source filters apply', async () => {
   const off = adapter('off', {
     status() {

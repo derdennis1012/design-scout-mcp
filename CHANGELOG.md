@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `search_inspiration` (and the other fan-out tools) drops results that several sources return (same page after
+  ignoring `www`, scheme, fragment, `utm_*` and trailing slash, or the same image under the same title). The kept
+  result lists the other sources in the new `also_in` field and keeps its own attribution; the answer reports
+  `deduplicated: n`. New optional parameter `dedupe` (default `true`) on `search_inspiration`. Within each source,
+  results that match the query words in title, tags or description now come first.
 - Sources: Art Institute of Chicago (`artic`) and The Metropolitan Museum of Art Open Access (`met`), both keyless
   and limited to public-domain (CC0) works with an image. They answer `search_images` and `search_inspiration`.
 - Sources: Cleveland Museum of Art Open Access (`clevelandart`, keyless, CC0 items with an image, license checked per item)

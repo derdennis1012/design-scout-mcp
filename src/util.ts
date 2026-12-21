@@ -148,6 +148,38 @@ export function matchesAll(haystack: string, tokens: string[]): boolean {
   return tokens.length > 0 && tokens.every((t) => h.includes(t));
 }
 
+/** Cheap deterministic relevance: query words found in the title (3), tags (2) and description (1). Zero without query words. */
+export function relevanceScore(item: InspirationItem, tokens: string[]): number {
+  if (!tokens.length) return 0;
+  const title = item.title.toLowerCase();
+  const tags = item.tags.join(' ').toLowerCase();
+  const description = (item.description ?? '').toLowerCase();
+  let score = 0;
+  for (const t of tokens) {
+    if (title.includes(t)) score += 3;
+    if (tags.includes(t)) score += 2;
+    if (description.includes(t)) score += 1;
+  }
+  return score;
+}
+
+/**
+ * Key for "same page": lowercase host without www, no scheme, no fragment, no utm_* parameters, no trailing slash,
+ * remaining parameters sorted. Undefined for text that is not a URL.
+ */
+export function canonicalUrl(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  let u: URL;
+  try {
+    u = new URL(value);
+  } catch {
+    return undefined;
+  }
+  const params = [...u.searchParams.entries()].filter(([k]) => !k.toLowerCase().startsWith('utm_')).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const query = params.length ? `?${params.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&')}` : '';
+  return `${u.host.toLowerCase().replace(/^www\./, '')}${u.pathname.replace(/\/+$/, '')}${query}`;
+}
+
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
 /** Removes HTML tags and decodes entities. For short metadata fields such as the Commons "Artist" value. */

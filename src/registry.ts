@@ -36,7 +36,7 @@ import { twentyfirst } from './adapters/twentyfirst.js';
 import { unsplash } from './adapters/unsplash.js';
 import { wikimedia } from './adapters/wikimedia.js';
 import { findHexInText } from './palette.js';
-import { redactSecrets, sanitizeItem } from './util.js';
+import { canonicalUrl, normalizeName, queryTokens, redactSecrets, relevanceScore, sanitizeItem } from './util.js';
 import { ANY_KINDS, type Adapter, type Context, type InspirationItem, type SearchKind, type SearchParams, type SourceStatus } from './types.js';
 
 export const ADAPTERS: Adapter[] = [
@@ -108,6 +108,8 @@ export interface SearchResult {
   results: InspirationItem[];
   sources: Record<string, SourceReport>;
   skipped: Array<{ id: string; state: string; reason?: string }>;
+  /** Number of duplicates of the same page or image that were dropped (other sources are listed in `also_in` of the kept item). */
+  deduplicated: number;
   /** Only set when nothing was found and the sources match in a way the agent may not expect. */
   hint?: string;
 }
@@ -120,6 +122,24 @@ function emptyHint(params: SearchParams): string | undefined {
     return 'Lospec finds a palette only by its exact name (for example "pico-8"). For colors, put a hex value such as #3366ff in the query or use generate_palette.';
   }
   return undefined;
+}
+
+/** Stable sort of one source's list by relevance. Items with equal scores keep the source's own order. */
+function rankWithin(items: InspirationItem[], query: string): InspirationItem[] {
+  const tokens = queryTokens(query);
+  if (!tokens.length) return items;
+  return items.map((item, index) => ({ item, index, score: relevanceScore(item, tokens) })).sort((x, y) => y.score - x.score || x.index - y.index).map((x) => x.item);
+}
+
+/** Keys under which an item counts as the same one: its page, or the same image under the same name. */
+function dedupeKeys(item: InspirationItem): string[] {
+  const keys: string[] = [];
+  const page = canonicalUrl(item.url);
+  if (page) keys.push(`page:${page}`);
+  const image = canonicalUrl(item.image_url);
+  const name = normalizeName(item.title);
+  if (image && name) keys.push(`image:${name}:${image}`);
+  return keys;
 }
 
 /** Fans out to all matching active adapters in parallel. A failing source never fails the call. */
@@ -157,7 +177,7 @@ export async function fanOut(
         const items = await Promise.race([(adapter.search as NonNullable<Adapter['search']>)(params, ctx), timeout]);
         const filtered = items.filter((i) => (params.kind === 'any' ? ANY_KINDS.includes(i.kind) : i.kind === params.kind));
         const safe = filtered.map(sanitizeItem).filter((i): i is InspirationItem => Boolean(i));
-        return { adapter, items: safe.slice(0, params.limit) };
+        return { adapter, items: rankWithin(safe, params.query).slice(0, params.limit) };
       } catch (err) {
         return { adapter, error: redactSecrets(err instanceof Error ? err.message : String(err), ctx.config) };
       } finally {
@@ -176,20 +196,32 @@ export async function fanOut(
     }
   }
 
-  // Round-robin so one chatty source does not crowd out the others.
+  // Round-robin so one chatty source does not crowd out the others. Duplicates are dropped as they come up,
+  // so the slot goes to the next item instead of staying empty.
+  const dedupe = params.dedupe !== false;
+  const seen = new Map<string, InspirationItem>();
   const results: InspirationItem[] = [];
+  let deduplicated = 0;
   for (let i = 0; results.length < params.limit; i++) {
-    let added = false;
+    let advanced = false;
     for (const list of lists) {
       const item = list[i];
-      if (item && results.length < params.limit) {
-        results.push(item);
-        added = true;
+      if (!item) continue;
+      advanced = true;
+      if (results.length >= params.limit) break;
+      const keys = dedupeKeys(item);
+      const kept = dedupe ? keys.map((k) => seen.get(k)).find(Boolean) : undefined;
+      if (kept) {
+        deduplicated++;
+        if (kept.source !== item.source && !kept.also_in?.includes(item.source)) kept.also_in = [...(kept.also_in ?? []), item.source];
+        continue;
       }
+      if (dedupe) for (const k of keys) seen.set(k, item);
+      results.push(item);
     }
-    if (!added) break;
+    if (!advanced) break;
   }
 
   const hint = results.length || Object.values(sources).some((s) => !s.ok) ? undefined : emptyHint(params);
-  return { notice: THIRD_PARTY_NOTICE, query: params.query, kind: params.kind, results, sources, skipped, ...(hint ? { hint } : {}) };
+  return { notice: THIRD_PARTY_NOTICE, query: params.query, kind: params.kind, results, sources, skipped, deduplicated, ...(hint ? { hint } : {}) };
 }

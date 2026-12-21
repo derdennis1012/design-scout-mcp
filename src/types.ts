@@ -34,6 +34,8 @@ export interface InspirationItem {
   description?: string;
   /** Source-specific id, usable with get_item or track_image_use. */
   id?: string;
+  /** Other sources that returned the same item (same page or same image). Set by the fan-out when deduplicating. */
+  also_in?: string[];
   extra?: Record<string, unknown>;
 }
 
@@ -52,6 +54,8 @@ export interface SearchParams {
   category?: string;
   /** Code components: name of a third-party shadcn registry from the official directory. */
   registry?: string;
+  /** Fan-out only: drop results that other sources already returned (default true). Adapters ignore it. */
+  dedupe?: boolean;
 }
 
 export type SourceState =
