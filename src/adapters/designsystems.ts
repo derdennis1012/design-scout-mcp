@@ -130,14 +130,14 @@ export const designsystems: Adapter = {
   docs: 'https://llmstxt.org/',
   terms: 'https://llmstxt.org/',
   license: 'Documentation belongs to the respective projects (mostly open source, see their repositories). Only titles, links and one-line descriptions are returned.',
-  rateLimits: 'One request per system and search (22 in total, to 22 different hosts, 1 per second per host, at most 8 in flight), plus robots.txt per host; cached in memory for 3 minutes. A site that does not answer within 12 seconds is left out. Files are up to 400 KB.',
+  rateLimits: 'One request per system and search (22 in total, to 22 different hosts, 1 per second per host, at most 8 in flight), plus robots.txt per host; cached in memory for 3 minutes. A site that does not answer within 12 seconds is left out. Files are up to 512 KB (enforced).',
   status() {
     return activeStatus(this);
   },
   async search(params, ctx) {
     const tokens = queryTokens(params.query);
     const searchOne = async (sys: SystemDoc): Promise<InspirationItem[]> => {
-      const res = await ctx.http.getText(sys.llms, { respectRobots: true, minIntervalMs: 1000 });
+      const res = await ctx.http.getText(sys.llms, { respectRobots: true, minIntervalMs: 1000, maxBytes: 512 * 1024 });
       if (res.status !== 200) throw new SourceError(`${new URL(sys.llms).host} returned HTTP ${res.status}`, res.status);
       const signals = evaluateContentSignals(new URL(sys.llms).host, res.signals);
       const doc = parseLlmsTxt(res.text, sys.site);

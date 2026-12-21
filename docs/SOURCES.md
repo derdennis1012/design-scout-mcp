@@ -296,7 +296,7 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **Access:** no key. The llms.txt files that Carbon, Atlassian, Ant Design, Base UI, Chakra UI, Mantine, HeroUI, Ark UI, React Spectrum, Fluent UI, Vuetify, Nuxt UI, Quasar, Element Plus, Naive UI, Bits UI, Web Awesome, Kobalte, Bootstrap, UnoCSS, USWDS and Salt publish for AI tools (exact URLs, robots.txt and Content-Signals respected). Returns system name, link, short description and matching documentation pages.
 - **Configuration:** none
 - **License and content:** Documentation belongs to the respective projects (mostly open source, see their repositories). Only titles, links and one-line descriptions are returned.
-- **Rate limits:** One request per system and search (22 in total, to 22 different hosts, 1 per second per host, at most 8 in flight), plus robots.txt per host; cached in memory for 3 minutes. A site that does not answer within 12 seconds is left out. Files are up to 400 KB.
+- **Rate limits:** One request per system and search (22 in total, to 22 different hosts, 1 per second per host, at most 8 in flight), plus robots.txt per host; cached in memory for 3 minutes. A site that does not answer within 12 seconds is left out. Files are up to 512 KB (enforced).
 - **Terms:** https://llmstxt.org/
 - **Documentation:** https://llmstxt.org/
 
