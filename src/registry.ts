@@ -19,6 +19,7 @@ import { lospec } from './adapters/lospec.js';
 import { magicui } from './adapters/magicui.js';
 import { material3 } from './adapters/material3.js';
 import { met } from './adapters/met.js';
+import { nasa } from './adapters/nasa.js';
 import { mobbin } from './adapters/mobbin.js';
 import { onepagelove } from './adapters/onepagelove.js';
 import { openverse } from './adapters/openverse.js';
@@ -26,6 +27,7 @@ import { pexels } from './adapters/pexels.js';
 import { pixabay } from './adapters/pixabay.js';
 import { polyhaven } from './adapters/polyhaven.js';
 import { refero } from './adapters/refero.js';
+import { rijksmuseum } from './adapters/rijksmuseum.js';
 import { shadcn } from './adapters/shadcn.js';
 import { siteinspire } from './adapters/siteinspire.js';
 import { twentyfirst } from './adapters/twentyfirst.js';
@@ -45,6 +47,8 @@ export const ADAPTERS: Adapter[] = [
   artic,
   met,
   clevelandart,
+  rijksmuseum,
+  nasa,
   arena,
   dribbble,
   // screens, flows, websites

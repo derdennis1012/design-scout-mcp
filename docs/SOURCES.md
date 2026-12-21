@@ -17,6 +17,8 @@ Results always carry the source, the original link and an attribution line. Add 
 | Art Institute of Chicago (`artic`) | images | no key | - | [docs](https://api.artic.edu/docs/) |
 | The Metropolitan Museum of Art (Open Access) (`met`) | images | no key | - | [docs](https://metmuseum.github.io/) |
 | Cleveland Museum of Art (Open Access) (`clevelandart`) | images | no key | - | [docs](https://openaccess-api.clevelandart.org/) |
+| Rijksmuseum (Linked Art search) (`rijksmuseum`) | images | no key | - | [docs](https://data.rijksmuseum.nl/docs/) |
+| NASA Image and Video Library (`nasa`) | images | no key | - | [docs](https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf) |
 | Are.na (`arena`) | images | token | `ARENA_TOKEN` | [docs](https://www.are.na/developers) |
 | Dribbble (`dribbble`) | images | links only | `DRIBBBLE_ACCESS_TOKEN` | [docs](https://developer.dribbble.com/v2/) |
 | Refero (`refero`) | screens, flows, websites, styles | token | `REFERO_TOKEN` | [docs](https://doc.refero.design/mcp/getting-started.md) |
@@ -52,7 +54,7 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **flows**: `refero`, `mobbin`
 - **websites**: `refero`, `siteinspire`, `onepagelove`, `landbook`
 - **components**: `component.gallery`, `material3`, `figma`
-- **images**: `unsplash`, `pexels`, `pixabay`, `openverse`, `wikimedia`, `artic`, `met`, `clevelandart`, `arena`, `dribbble`
+- **images**: `unsplash`, `pexels`, `pixabay`, `openverse`, `wikimedia`, `artic`, `met`, `clevelandart`, `rijksmuseum`, `nasa`, `arena`, `dribbble`
 - **styles**: `refero`, `figma`
 - **icons**: `21st`, `iconify`
 - **fonts**: `fontsource`, `googlefonts`, `fontshare`
@@ -163,6 +165,26 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **Rate limits:** No limit is published. One request per search, at most one per second, results cached in memory for 3 minutes.
 - **Terms:** https://www.clevelandart.org/open-access
 - **Documentation:** https://openaccess-api.clevelandart.org/
+
+### Rijksmuseum (Linked Art search) (`rijksmuseum`)
+
+- **Kinds:** images
+- **Access:** no key. Official Rijksmuseum Data Services (Linked Art search, then the Linked Data resolver), no key. The search matches titles and returns object ids only, so each hit costs one more request; objects whose image is public domain or CC0 are kept. The service does not allow browser requests (no CORS), so it is not part of the website search.
+- **Configuration:** none
+- **License and content:** The Rijksmuseum publishes data and public-domain images openly (Public Domain Mark or CC0, https://www.rijksmuseum.nl/en/data/policy). The rights statement of the image itself is read from every object: only Public Domain Mark 1.0 and CC0 images are returned, photographs that are still under copyright (rightsstatements.org InC) and CC BY items are dropped. Images are IIIF links to iiif.micr.io, nothing is downloaded or stored. Creator, title and the museum are part of the attribution; the policy asks to credit the Rijksmuseum.
+- **Rate limits:** No limit is published. One search request plus at most 20 object lookups, four at a time, stopping as soon as enough results are found. Cached in memory for 3 minutes.
+- **Terms:** https://www.rijksmuseum.nl/en/data/policy
+- **Documentation:** https://data.rijksmuseum.nl/docs/
+
+### NASA Image and Video Library (`nasa`)
+
+- **Kinds:** images
+- **Access:** no key. Official, documented NASA Image and Video Library API (images only), no key. robots.txt of images-api.nasa.gov does not exist (HTTP 404), the API is meant for programmatic use.
+- **Configuration:** none
+- **License and content:** NASA-produced imagery is generally not copyrighted and may be used without permission (NASA media usage guidelines). Some items carry third-party copyright, and the NASA logo and astronaut likenesses are restricted. Items credited to a non-NASA source get the tag "check rights". Images are links to images-assets.nasa.gov, nothing is downloaded or stored. The credit line and the NASA center are part of the attribution.
+- **Rate limits:** No limit is published. One request per search, at most one every half second, results cached in memory for 3 minutes.
+- **Terms:** https://www.nasa.gov/nasa-brand-center/images-and-media/
+- **Documentation:** https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf
 
 ### Are.na (`arena`)
 

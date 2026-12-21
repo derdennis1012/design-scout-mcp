@@ -5,7 +5,7 @@ What has and has not been verified against the live services, and quirks of indi
 ## Honest status
 
 Verified against the live service on 2026-12-02 (see `npm run test:live`): Iconify, Fontsource, Google Fonts metadata,
-Fontshare, Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met, the Cleveland Museum of Art, Poly Haven, shadcn/ui and its registry directory, Magic UI, Aceternity UI index, Lospec,
+Fontshare, Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met, the Cleveland Museum of Art, the Rijksmuseum, NASA, Poly Haven, shadcn/ui and its registry directory, Magic UI, Aceternity UI index, Lospec,
 Colormind, the design system `llms.txt` files, The Component Gallery, Material 3 and Are.na public channels.
 Fixtures for these were recorded from the real responses (`test/fixtures/README.md` lists URL and date).
 
@@ -43,6 +43,18 @@ Notes on individual sources:
 - **Cleveland Museum of Art** returns CC0 items with an image only: the `cc0` and `has_image` flags filter on the server
   and `share_license_status` is checked again for every item. One request carries hits, license and image links
   (`web` as preview, `print` as image).
+- **Rijksmuseum** returns images whose own rights statement is Public Domain Mark 1.0 or CC0. The Linked Art search
+  (`title` and `imageAvailable=true`) returns object ids only, so up to 20 objects are resolved at
+  `data.rijksmuseum.nl/{id}` (four at a time, stopping early). The rights of the image are read per object: photographs
+  under copyright (`rightsstatements.org/vocab/InC`) and CC BY items are dropped, so a query can return fewer results than
+  the limit. No rate limit is published, hence the small lookup budget. The service sends no CORS headers, so it is
+  not part of the website search. Titles and creators prefer the English entries.
+- **NASA Image and Video Library** (`images-api.nasa.gov`, images only) is the official keyless API. NASA-produced images
+  are generally not copyrighted, but some items carry third-party copyright and the NASA logo and astronaut likenesses are
+  restricted (media usage guidelines). The license is stated as such in every result, the credit (`secondary_creator`) and
+  the NASA center are part of the attribution, and items whose credit names no NASA source carry the tag `check rights`.
+  The medium rendition (1280 px) is the image link when it exists, otherwise the original. The API allows browser requests
+  (CORS), but the website demo keeps its single Openverse photo search, so NASA is not added there.
 - **Poly Haven** (kind `3d-assets`, tool `search_3d_assets`) returns CC0 HDRIs, PBR textures and 3D models as metadata,
   a preview link and the asset page. The API has no text filter that matches names, so the whole catalog (one answer of
   about 2.5 MB, `maxBytes` raised to 4 MB, cached for 3 minutes) is fetched once and filtered locally: every query word

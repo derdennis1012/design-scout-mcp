@@ -13,6 +13,8 @@ import { magicui } from '../src/adapters/magicui.js';
 import { artic } from '../src/adapters/artic.js';
 import { clevelandart } from '../src/adapters/clevelandart.js';
 import { met } from '../src/adapters/met.js';
+import { nasa } from '../src/adapters/nasa.js';
+import { rijksmuseum } from '../src/adapters/rijksmuseum.js';
 import { polyhaven } from '../src/adapters/polyhaven.js';
 import { openverse } from '../src/adapters/openverse.js';
 import { pexels } from '../src/adapters/pexels.js';
@@ -49,6 +51,8 @@ const CASES: Case[] = [
   { adapter: artic, kind: 'images' },
   { adapter: met, kind: 'images' },
   { adapter: clevelandart, kind: 'images' },
+  { adapter: nasa, kind: 'images' },
+  { adapter: rijksmuseum, kind: 'images' },
   { adapter: polyhaven, kind: '3d-assets' },
 ];
 
@@ -102,6 +106,8 @@ test('an empty but valid answer gives an empty result, not an error', async () =
     [CASES.find((c) => c.adapter === artic)!, '{"data":[]}'],
     [CASES.find((c) => c.adapter === met)!, '{"total":0,"objectIDs":null}'],
     [CASES.find((c) => c.adapter === clevelandart)!, '{"data":[]}'],
+    [CASES.find((c) => c.adapter === nasa)!, '{"collection":{"items":[]}}'],
+    [CASES.find((c) => c.adapter === rijksmuseum)!, '{"orderedItems":[]}'],
   ];
   for (const [c, body] of empty) {
     const items = await run(c, fakeNet({ 'https://': { body } }));

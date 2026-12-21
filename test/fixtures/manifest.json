@@ -113,6 +113,12 @@
     "http_status": 200,
     "trimmed": true
   },
+  "nasa-search.json": {
+    "url": "https://images-api.nasa.gov/search?q=nebula&media_type=image&page_size=5",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": false
+  },
   "openverse-images-mixed.json": {
     "url": "https://api.openverse.org/v1/images/?q=sunset&page_size=3",
     "recorded_at": "2026-12-02",
@@ -127,6 +133,30 @@
   },
   "polyhaven-assets.json": {
     "url": "https://api.polyhaven.com/assets?t=all",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "rijksmuseum-object-200102787.json": {
+    "url": "https://id.rijksmuseum.nl/200102787",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "rijksmuseum-object-200107959.json": {
+    "url": "https://id.rijksmuseum.nl/200107959",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "rijksmuseum-object-200109293.json": {
+    "url": "https://id.rijksmuseum.nl/200109293",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "rijksmuseum-search.json": {
+    "url": "https://data.rijksmuseum.nl/search/collection?title=windmill&imageAvailable=true",
     "recorded_at": "2026-12-21",
     "http_status": 200,
     "trimmed": true

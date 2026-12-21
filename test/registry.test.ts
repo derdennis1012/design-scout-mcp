@@ -75,6 +75,8 @@ test('list_sources covers every planned source with an honest state', () => {
     artic: 'active',
     met: 'active',
     clevelandart: 'active',
+    nasa: 'active',
+    rijksmuseum: 'active',
     polyhaven: 'active',
     arena: 'disabled',
     dribbble: 'link-only',

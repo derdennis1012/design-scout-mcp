@@ -13,6 +13,9 @@ All notable changes to this project are documented here. The format follows
 - Sources: Cleveland Museum of Art Open Access (`clevelandart`, keyless, CC0 items with an image, license checked per item)
   and Poly Haven (`polyhaven`, keyless, CC0 HDRIs, PBR textures and 3D models). Poly Haven comes with a new kind
   `3d-assets` and the tool `search_3d_assets`; it is not part of `kind: "any"`.
+- Sources: NASA Image and Video Library (`nasa`, keyless, license "generally public domain", credit in the attribution,
+  tag `check rights` for non-NASA credits) and the Rijksmuseum (`rijksmuseum`, keyless, Linked Art search plus resolver,
+  only images with a Public Domain Mark or CC0 rights statement).
 - Project website (`site/`, Vite) on GitHub Pages, generated from the adapter metadata and the tool definitions.
 - Brand assets (`assets/brand`: logo light and dark, mark, 512 px icon, 1280x640 social preview) and screenshots rendered
   from real tool output (`assets/screenshots`, `scripts/screenshots`).

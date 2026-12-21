@@ -24,6 +24,8 @@ const CASES: Array<{ id: string; kind: Kind; query: string; params?: Record<stri
   { id: 'artic', kind: 'images', query: 'poster' },
   { id: 'met', kind: 'images', query: 'poster' },
   { id: 'clevelandart', kind: 'images', query: 'poster' },
+  { id: 'nasa', kind: 'images', query: 'nebula' },
+  { id: 'rijksmuseum', kind: 'images', query: 'windmill' },
   { id: 'polyhaven', kind: '3d-assets', query: 'brick' },
   { id: 'shadcn', kind: 'code-components', query: 'button' },
   { id: 'magicui', kind: 'code-components', query: 'marquee' },

@@ -50,9 +50,14 @@ documentation and were written on 2026-12-02; the mappers ignore unknown fields.
 | `met-object-433565.json` | https://collectionapi.metmuseum.org/public/collection/v1/objects/433565 | 2026-12-21 | yes |
 | `met-object-483207.json` | https://collectionapi.metmuseum.org/public/collection/v1/objects/483207 | 2026-12-21 | yes |
 | `met-search.json` | https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=poster&hasImages=true&isPublicDomain=true | 2026-12-21 | yes |
+| `nasa-search.json` | https://images-api.nasa.gov/search?q=nebula&media_type=image&page_size=5 | 2026-12-21 | no |
 | `openverse-images-mixed.json` | https://api.openverse.org/v1/images/?q=sunset&page_size=3 | 2026-12-02 | no |
 | `openverse-images.json` | https://api.openverse.org/v1/images/?q=sunset&page_size=6&license_type=commercial | 2026-12-02 | yes |
 | `polyhaven-assets.json` | https://api.polyhaven.com/assets?t=all | 2026-12-21 | yes |
+| `rijksmuseum-object-200102787.json` | https://id.rijksmuseum.nl/200102787 | 2026-12-21 | yes |
+| `rijksmuseum-object-200107959.json` | https://id.rijksmuseum.nl/200107959 | 2026-12-21 | yes |
+| `rijksmuseum-object-200109293.json` | https://id.rijksmuseum.nl/200109293 | 2026-12-21 | yes |
+| `rijksmuseum-search.json` | https://data.rijksmuseum.nl/search/collection?title=windmill&imageAvailable=true | 2026-12-21 | yes |
 | `shadcn-button.json` | https://ui.shadcn.com/r/styles/new-york-v4/button.json | 2026-12-02 | no |
 | `shadcn-index.json` | https://ui.shadcn.com/r/index.json | 2026-12-02 | yes |
 | `shadcn-registries.json` | https://ui.shadcn.com/r/registries.json | 2026-12-02 | yes |

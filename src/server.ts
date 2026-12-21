@@ -114,7 +114,7 @@ export function createServer(ctx: Context): McpServer {
     {
       title: 'Search photos and images',
       description:
-        'Searches photos and image blocks: Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met and the Cleveland Museum of Art (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). Always show the attribution of a result and keep its links. Every result states its license: Openverse NC and ND licenses are flagged, set commercial=true to get commercially usable licenses only. Unsplash: call track_image_use when a photo is actually used. Pixabay image URLs are for temporary display only (download before use).' + FOREIGN,
+        'Searches photos and image blocks: Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met, the Cleveland Museum of Art, the Rijksmuseum and NASA (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). Always show the attribution of a result and keep its links. Every result states its license: Openverse NC and ND licenses are flagged, set commercial=true to get commercially usable licenses only. Unsplash: call track_image_use when a photo is actually used. Pixabay image URLs are for temporary display only (download before use).' + FOREIGN,
       inputSchema: {
         query: z.string().min(2).max(MAX_QUERY),
         limit,

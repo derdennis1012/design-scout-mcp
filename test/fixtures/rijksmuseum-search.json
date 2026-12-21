@@ -1,0 +1,40 @@
+{
+  "@context": "https://linked.art/ns/v1/search.json",
+  "id": "https://data.rijksmuseum.nl/search/collection?title=windmill&imageAvailable=true",
+  "type": "OrderedCollectionPage",
+  "partOf": {
+    "id": "https://data.rijksmuseum.nl/search/collection?title=windmill&imageAvailable=true",
+    "type": "OrderedCollection",
+    "totalItems": 22,
+    "first": {
+      "id": "https://data.rijksmuseum.nl/search/collection?title=windmill&imageAvailable=true",
+      "type": "OrderedCollectionPage"
+    },
+    "last": {
+      "id": "https://data.rijksmuseum.nl/search/collection?title=windmill&imageAvailable=true",
+      "type": "OrderedCollectionPage"
+    }
+  },
+  "orderedItems": [
+    {
+      "id": "https://id.rijksmuseum.nl/200107959",
+      "type": "HumanMadeObject"
+    },
+    {
+      "id": "https://id.rijksmuseum.nl/200109293",
+      "type": "HumanMadeObject"
+    },
+    {
+      "id": "https://id.rijksmuseum.nl/200109445",
+      "type": "HumanMadeObject"
+    },
+    {
+      "id": "https://id.rijksmuseum.nl/200114164",
+      "type": "HumanMadeObject"
+    },
+    {
+      "id": "https://id.rijksmuseum.nl/200114166",
+      "type": "HumanMadeObject"
+    }
+  ]
+}
