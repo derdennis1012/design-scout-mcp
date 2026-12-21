@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Design system docs: 15 more UI libraries from their `llms.txt` (exact hosts, robots.txt and Content-Signals respected, verified
+  2026-12-21): Ark UI, React Spectrum / React Aria, Fluent UI React v9 (canonical `storybooks.fluentui.dev` host), Vuetify,
+  Nuxt UI, Quasar, Element Plus, Naive UI, Bits UI, Web Awesome, Kobalte, Bootstrap, UnoCSS, USWDS and Salt. Links to other
+  hosts inside an `llms.txt` (GitHub, Figma, other projects) are dropped, and a site that does not answer within 12 seconds is
+  left out instead of failing the whole source. At most 8 requests are in flight, each file is cached for 3 minutes.
 - New tool `design_brief_moodboard({ brief, kinds?, per_kind?, license_filter? })`: derives 2 to 4 search words from a brief
   locally (no language model), searches images, fonts, palettes, icons and screens in parallel through the existing fan-out
   (robots.txt, rate limits and timeouts unchanged) and returns one section per requested kind, each item with source, url,

@@ -6,7 +6,7 @@ What has and has not been verified against the live services, and quirks of indi
 
 Verified against the live service on 2026-12-02 (see `npm run test:live`): Iconify, Fontsource, Google Fonts metadata,
 Fontshare, Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met, the Cleveland Museum of Art, the Rijksmuseum, NASA, Poly Haven, SVGL, OpenMoji, shadcn/ui and its registry directory, Magic UI, Aceternity UI index, Lospec,
-Colormind, the design system `llms.txt` files, The Component Gallery, Material 3 and Are.na public channels.
+Colormind, the design system `llms.txt` files (the 15 added on 2026-12-21 were checked with curl for status, host and robots.txt, not with the live test suite), The Component Gallery, Material 3 and Are.na public channels.
 Fixtures for these were recorded from the real responses (`test/fixtures/README.md` lists URL and date).
 
 Tested with fixtures written from the official documentation only, because they need an account: Pexels, Pixabay,

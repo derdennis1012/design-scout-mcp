@@ -478,7 +478,7 @@ export function createServer(ctx: Context): McpServer {
       outputSchema: searchOutputShape,
       title: 'Search design systems',
       description:
-        'Finds design systems and their documentation: Carbon, Atlassian, Ant Design, Base UI, Chakra UI, Mantine, HeroUI (their llms.txt), Material Design 3 and the UXPin Adele directory of about 100 systems. Returns names, links and short descriptions.' + FOREIGN,
+        'Finds design systems and their documentation: Carbon, Atlassian, Ant Design, Base UI, Chakra UI, Mantine, HeroUI and 15 more UI libraries such as Vuetify, Nuxt UI, Bootstrap and Salt (their llms.txt), Material Design 3 and the UXPin Adele directory of about 100 systems. Returns names, links and short descriptions.' + FOREIGN,
       inputSchema: { query: z.string().min(2).max(MAX_QUERY).describe('System name or topic, for example "carbon", "tokens" or "date picker".'), limit, sources },
       annotations: readOnly,
     },
