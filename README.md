@@ -21,7 +21,7 @@
 </p>
 
 > **Unofficial, not affiliated.** This project is not affiliated with, endorsed by or sponsored by any of the sources it
-> uses (Unsplash, Pexels, Pixabay, Openverse, Wikimedia, Iconify, Fontsource, Google Fonts, Fontshare, shadcn/ui, Magic UI,
+> uses (Unsplash, Pexels, Pixabay, Openverse, Wikimedia, Art Institute of Chicago, The Met, Iconify, Fontsource, Google Fonts, Fontshare, shadcn/ui, Magic UI,
 > Aceternity UI, 21st.dev, Figma, Refero, Siteinspire, Lazyweb, Are.na, Land-book, Dribbble, Mobbin and others). All names
 > belong to their owners.
 
@@ -105,7 +105,7 @@ node dist/src/index.js
 | flows | Refero (token), Mobbin (own MCP) |
 | websites | Refero (token), Siteinspire (sign-in), One Page Love (n/a), Land-book (opt-in) |
 | components | The Component Gallery, Material Design 3, Figma (your team library) (token) |
-| images | Unsplash (key), Pexels (key), Pixabay (key), Openverse, Wikimedia Commons, Are.na (token), Dribbble (links only) |
+| images | Unsplash (key), Pexels (key), Pixabay (key), Openverse, Wikimedia Commons, Art Institute of Chicago, The Metropolitan Museum of Art (Open Access), Are.na (token), Dribbble (links only) |
 | styles | Refero (token), Figma (your team library) (token) |
 | icons | 21st.dev (key), Iconify |
 | fonts | Fontsource, Google Fonts, Fontshare |
@@ -127,7 +127,7 @@ configuration are disabled until you set it and show up with a hint in `list_sou
 | `list_sources` | Shows every design inspiration source with its status (active, disabled, unavailable, link-only, external), what it provides, which environment variable configures it and how to set it up. |
 | `search_inspiration` | Searches all active sources in parallel for design inspiration and returns one unified list. |
 | `search_components` | Finds examples and guidelines for a UI component (for example "date picker", "combobox", "empty state") across design systems: The Component Gallery and Material Design 3, plus your Figma library if FIGMA_TOKEN and FIGMA_TEAM_ID are set. |
-| `search_images` | Searches photos and image blocks: Openverse and Wikimedia Commons (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). |
+| `search_images` | Searches photos and image blocks: Openverse, Wikimedia Commons, the Art Institute of Chicago and The Met (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). |
 | `track_image_use` | Required by the Unsplash API guidelines: call this when a photo from search_images is actually used (inserted into a design or downloaded), not for mere previews. |
 | `get_item` | Fetches full details for one result by id. |
 | `arena_channel_contents` | Lists the blocks of one public Are.na channel (slug or id, for example "arena-influences"). |

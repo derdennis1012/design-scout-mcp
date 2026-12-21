@@ -1,6 +1,7 @@
 import { aceternity } from './adapters/aceternity.js';
 import { adele } from './adapters/adele.js';
 import { arena } from './adapters/arena.js';
+import { artic } from './adapters/artic.js';
 import { colormind } from './adapters/colormind.js';
 import { componentgallery } from './adapters/componentgallery.js';
 import { designsystems } from './adapters/designsystems.js';
@@ -16,6 +17,7 @@ import { localpalette } from './adapters/localpalette.js';
 import { lospec } from './adapters/lospec.js';
 import { magicui } from './adapters/magicui.js';
 import { material3 } from './adapters/material3.js';
+import { met } from './adapters/met.js';
 import { mobbin } from './adapters/mobbin.js';
 import { onepagelove } from './adapters/onepagelove.js';
 import { openverse } from './adapters/openverse.js';
@@ -38,6 +40,8 @@ export const ADAPTERS: Adapter[] = [
   pixabay,
   openverse,
   wikimedia,
+  artic,
+  met,
   arena,
   dribbble,
   // screens, flows, websites

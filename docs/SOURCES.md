@@ -14,6 +14,8 @@ Results always carry the source, the original link and an attribution line. Add 
 | Pixabay (`pixabay`) | images | API key | `PIXABAY_API_KEY` | [docs](https://pixabay.com/api/docs/) |
 | Openverse (`openverse`) | images | no key | - | [docs](https://api.openverse.org/v1/) |
 | Wikimedia Commons (`wikimedia`) | images | no key | - | [docs](https://commons.wikimedia.org/w/api.php) |
+| Art Institute of Chicago (`artic`) | images | no key | - | [docs](https://api.artic.edu/docs/) |
+| The Metropolitan Museum of Art (Open Access) (`met`) | images | no key | - | [docs](https://metmuseum.github.io/) |
 | Are.na (`arena`) | images | token | `ARENA_TOKEN` | [docs](https://www.are.na/developers) |
 | Dribbble (`dribbble`) | images | links only | `DRIBBBLE_ACCESS_TOKEN` | [docs](https://developer.dribbble.com/v2/) |
 | Refero (`refero`) | screens, flows, websites, styles | token | `REFERO_TOKEN` | [docs](https://doc.refero.design/mcp/getting-started.md) |
@@ -48,7 +50,7 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **flows**: `refero`, `mobbin`
 - **websites**: `refero`, `siteinspire`, `onepagelove`, `landbook`
 - **components**: `component.gallery`, `material3`, `figma`
-- **images**: `unsplash`, `pexels`, `pixabay`, `openverse`, `wikimedia`, `arena`, `dribbble`
+- **images**: `unsplash`, `pexels`, `pixabay`, `openverse`, `wikimedia`, `artic`, `met`, `arena`, `dribbble`
 - **styles**: `refero`, `figma`
 - **icons**: `21st`, `iconify`
 - **fonts**: `fontsource`, `googlefonts`, `fontshare`
@@ -128,6 +130,26 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **Rate limits:** Wikimedia robot policy: at most one request at a time (enforced) and one per second; maxlag=5 is sent. Answers with 429 report Retry-After. Busy answers (maxlag, cirrussearch-too-busy-error) are retried twice with backoff, then reported as temporarily unavailable.
 - **Terms:** https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
 - **Documentation:** https://commons.wikimedia.org/w/api.php
+
+### Art Institute of Chicago (`artic`)
+
+- **Kinds:** images
+- **Access:** no key. Official public API of the Art Institute of Chicago, no key. The search is restricted to public-domain works that have an image. The request carries an AIC-User-Agent header, as the API documentation asks.
+- **Configuration:** none
+- **License and content:** Public-domain works: data and images are CC0 1.0 (license_text of every API response). Only public-domain works with an image are returned; images are IIIF links to artic.edu, nothing is downloaded or stored. Descriptions are CC BY 4.0 and are not returned.
+- **Rate limits:** Anonymous: 60 requests per minute. One request per search; results are cached in memory for 3 minutes.
+- **Terms:** https://www.artic.edu/terms
+- **Documentation:** https://api.artic.edu/docs/
+
+### The Metropolitan Museum of Art (Open Access) (`met`)
+
+- **Kinds:** images
+- **Access:** no key. Official Met Collection API v1.1, no key. The search returns object ids only, so each hit costs one more request; public-domain objects with an image are kept. The retired /v1/search endpoint is not used.
+- **Configuration:** none
+- **License and content:** Public-domain objects are Open Access, CC0 1.0. Only objects with isPublicDomain=true and an image are returned; images are links to images.metmuseum.org, nothing is downloaded or stored. The credit line of the museum is part of the attribution.
+- **Rate limits:** Documented limit: 80 requests per second. One search makes one search request plus up to 36 object lookups, six at a time, and stops as soon as enough results are found. Cached in memory for 3 minutes.
+- **Terms:** https://www.metmuseum.org/about-the-met/policies-and-documents/open-access
+- **Documentation:** https://metmuseum.github.io/
 
 ### Are.na (`arena`)
 

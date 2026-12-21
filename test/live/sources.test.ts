@@ -21,6 +21,8 @@ const CASES: Array<{ id: string; kind: Kind; query: string; params?: Record<stri
   { id: 'fontshare', kind: 'fonts', query: 'satoshi' },
   { id: 'openverse', kind: 'images', query: 'sunset' },
   { id: 'wikimedia', kind: 'images', query: 'sunset' },
+  { id: 'artic', kind: 'images', query: 'poster' },
+  { id: 'met', kind: 'images', query: 'poster' },
   { id: 'shadcn', kind: 'code-components', query: 'button' },
   { id: 'magicui', kind: 'code-components', query: 'marquee' },
   { id: 'aceternity', kind: 'code-components', query: 'spotlight' },

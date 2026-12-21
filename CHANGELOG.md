@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Sources: Art Institute of Chicago (`artic`) and The Metropolitan Museum of Art Open Access (`met`), both keyless
+  and limited to public-domain (CC0) works with an image. They answer `search_images` and `search_inspiration`.
 - Project website (`site/`, Vite) on GitHub Pages, generated from the adapter metadata and the tool definitions.
 - Brand assets (`assets/brand`: logo light and dark, mark, 512 px icon, 1280x640 social preview) and screenshots rendered
   from real tool output (`assets/screenshots`, `scripts/screenshots`).

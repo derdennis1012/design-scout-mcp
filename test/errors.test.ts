@@ -10,6 +10,8 @@ import { googlefonts } from '../src/adapters/googlefonts.js';
 import { iconify } from '../src/adapters/iconify.js';
 import { lospec } from '../src/adapters/lospec.js';
 import { magicui } from '../src/adapters/magicui.js';
+import { artic } from '../src/adapters/artic.js';
+import { met } from '../src/adapters/met.js';
 import { openverse } from '../src/adapters/openverse.js';
 import { pexels } from '../src/adapters/pexels.js';
 import { pixabay } from '../src/adapters/pixabay.js';
@@ -42,6 +44,8 @@ const CASES: Case[] = [
   { adapter: pexels, kind: 'images', env: { PEXELS_API_KEY: 'key-pexels-1' } },
   { adapter: pixabay, kind: 'images', env: { PIXABAY_API_KEY: 'key-pixabay-1' } },
   { adapter: figma, kind: 'components', env: { FIGMA_TOKEN: 'figma-token-1', FIGMA_TEAM_ID: '42' } },
+  { adapter: artic, kind: 'images' },
+  { adapter: met, kind: 'images' },
 ];
 
 const run = (c: Case, net: ReturnType<typeof fakeNet>) => c.adapter.search!({ query: 'test', kind: c.kind, limit: 5 }, makeCtx(c.env ?? {}, net));
@@ -91,6 +95,8 @@ test('an empty but valid answer gives an empty result, not an error', async () =
     [CASES[7]!, '{"items":[]}'],
     [CASES[12]!, '{"photos":[]}'],
     [CASES[13]!, '{"total":0,"totalHits":0,"hits":[]}'],
+    [CASES.find((c) => c.adapter === artic)!, '{"data":[]}'],
+    [CASES.find((c) => c.adapter === met)!, '{"total":0,"objectIDs":null}'],
   ];
   for (const [c, body] of empty) {
     const items = await run(c, fakeNet({ 'https://': { body } }));

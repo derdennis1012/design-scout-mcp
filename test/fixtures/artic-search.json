@@ -1,0 +1,132 @@
+{
+  "preference": null,
+  "pagination": {
+    "total": 59293,
+    "limit": 5,
+    "offset": 0,
+    "total_pages": 11859,
+    "current_page": 1
+  },
+  "data": [
+    {
+      "_score": 45.65719,
+      "id": 111986,
+      "api_link": "https://api.artic.edu/api/v1/artworks/111986",
+      "title": "Zodiaque (\"La Plume\")",
+      "thumbnail": {
+        "width": 2235,
+        "height": 3000,
+        "alt_text": "A work made of color lithograph from multiple stones on tan wove paper."
+      },
+      "date_display": "1896–97",
+      "artist_display": "Alphonse Marie Mucha\nCzech, 1860-1939",
+      "is_public_domain": true,
+      "classification_titles": [
+        "poster",
+        "print",
+        "prints and drawing"
+      ],
+      "image_id": "119dba14-acf2-cdcd-e9e6-b9cd38bc3aad",
+      "style_titles": []
+    },
+    {
+      "_score": 40.092297,
+      "id": 82287,
+      "api_link": "https://api.artic.edu/api/v1/artworks/82287",
+      "title": "Moulin Rouge, La Goulue",
+      "thumbnail": {
+        "width": 3079,
+        "height": 5035,
+        "alt_text": "A work made of color lithograph on tan wove paper."
+      },
+      "date_display": "1891",
+      "artist_display": "Henri de Toulouse-Lautrec\nFrench, 1864-1901",
+      "is_public_domain": true,
+      "classification_titles": [
+        "poster",
+        "print",
+        "prints and drawing"
+      ],
+      "image_id": "1d82da66-d99e-f4f6-d5fc-56b22b6678ba",
+      "style_titles": []
+    },
+    {
+      "_score": 39.744602,
+      "id": 13598,
+      "api_link": "https://api.artic.edu/api/v1/artworks/13598",
+      "title": "Aristide Bruant",
+      "thumbnail": {
+        "width": 2264,
+        "height": 3000,
+        "alt_text": "A work made of color lithograph poster on tan wove paper, laid down on white wove japan tissue."
+      },
+      "date_display": "1893",
+      "artist_display": "Henri de Toulouse-Lautrec\nFrench, 1864-1901",
+      "is_public_domain": true,
+      "classification_titles": [
+        "lithograph",
+        "poster",
+        "print",
+        "prints and drawing"
+      ],
+      "image_id": "31d7fb60-ddd1-c78d-1cc1-eca25cb603c1",
+      "style_titles": []
+    },
+    {
+      "_score": 39.565727,
+      "id": 13606,
+      "api_link": "https://api.artic.edu/api/v1/artworks/13606",
+      "title": "La revue blanche",
+      "thumbnail": {
+        "width": 3623,
+        "height": 5053,
+        "alt_text": "A work made of color lithograph on tan wove paper."
+      },
+      "date_display": "1895",
+      "artist_display": "Henri de Toulouse-Lautrec (French, 1864-1901)\nprinted by Edward Ancort",
+      "is_public_domain": true,
+      "classification_titles": [
+        "lithograph",
+        "print",
+        "prints and drawing",
+        "poster"
+      ],
+      "image_id": "46cb742b-aeea-56bd-d319-fc0cca59f676",
+      "style_titles": []
+    },
+    {
+      "_score": 39.24899,
+      "id": 88629,
+      "api_link": "https://api.artic.edu/api/v1/artworks/88629",
+      "title": "Reine de Joie",
+      "thumbnail": {
+        "width": 1534,
+        "height": 2250,
+        "alt_text": "A work made of color lithograph on tan wove paper."
+      },
+      "date_display": "1892",
+      "artist_display": "Henri de Toulouse-Lautrec (French, 1864-1901)\nVictor Jose (French, 19th-20th century)",
+      "is_public_domain": true,
+      "classification_titles": [
+        "lithograph",
+        "poster",
+        "print",
+        "prints and drawing"
+      ],
+      "image_id": "6f049e2f-b98b-6dd1-62bc-738483c23a9d",
+      "style_titles": []
+    }
+  ],
+  "info": {
+    "license_text": "The `description` field in this response is licensed under a Creative Commons Attribution 4.0 Generic License (CC-By) and the Terms and Conditions of artic.edu. All other data in this response is licensed under a Creative Commons Zero (CC0) 1.0 designation and the Terms and Conditions of artic.edu.",
+    "license_links": [
+      "https://creativecommons.org/publicdomain/zero/1.0/",
+      "https://www.artic.edu/terms"
+    ],
+    "version": "1.17"
+  },
+  "config": {
+    "iiif_url": "https://www.artic.edu/iiif/2",
+    "website_url": "https://www.artic.edu"
+  }
+}

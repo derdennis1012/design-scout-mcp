@@ -5,6 +5,12 @@
     "http_status": 200,
     "trimmed": true
   },
+  "artic-search.json": {
+    "url": "https://api.artic.edu/api/v1/artworks/search?q=poster&query[bool][filter][0][term][is_public_domain]=true&query[bool][filter][1][exists][field]=image_id&limit=5&fields=id,title,artist_display,date_display,image_id,is_public_domain,thumbnail,style_titles,classification_titles,api_link",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": true
+  },
   "colormind-result.json": {
     "url": "https://colormind.io/api/ (POST)",
     "recorded_at": "2026-12-02",
@@ -74,6 +80,30 @@
   "magicui-registry.json": {
     "url": "https://magicui.design/r/registry.json",
     "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "met-object-399123.json": {
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/399123",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "met-object-433565.json": {
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/433565",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "met-object-483207.json": {
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/483207",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "met-search.json": {
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=poster&hasImages=true&isPublicDomain=true",
+    "recorded_at": "2026-12-21",
     "http_status": 200,
     "trimmed": true
   },
