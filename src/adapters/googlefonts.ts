@@ -25,6 +25,7 @@ export function mapFamily(raw: unknown): InspirationItem | undefined {
     title: family,
     url: `https://fonts.google.com/specimen/${encodeURIComponent(family).replace(/%20/g, '+')}`,
     attribution: `${family}${designers.length ? ` by ${designers.join(', ')}` : ''}, via Google Fonts (https://fonts.google.com). Google Fonts are open source (mostly OFL-1.1); check the license on the specimen page. Metadata and link only.`,
+    license: { id: 'open-source', name: 'Open source (mostly OFL-1.1)', url: 'https://fonts.google.com/knowledge/glossary/open_source', commercial_use: true },
     tags: [category, ...strArray(f.subsets).filter((s) => s !== 'menu')].filter((t): t is string => Boolean(t)),
     extra: {
       category,

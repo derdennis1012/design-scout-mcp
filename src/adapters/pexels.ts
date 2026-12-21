@@ -36,6 +36,7 @@ export function mapPexelsPhoto(raw: unknown): InspirationItem | undefined {
     image_url: str(src.large) ?? str(src.original),
     thumbnail_url: str(src.medium) ?? str(src.small),
     attribution: `Photo by ${photographer}${profile ? ` (${profile})` : ''} on Pexels (https://www.pexels.com). Pexels License: free to use, credit appreciated and a link back to Pexels is required for API use.`,
+    license: { id: 'pexels', name: 'Pexels License', url: 'https://www.pexels.com/license/', commercial_use: true, attribution_required: false },
     tags: [],
     description: truncate(str(p.alt)),
     extra: { photographer, photographer_url: profile, color: str(p.avg_color), width: p.width, height: p.height },

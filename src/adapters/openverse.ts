@@ -1,7 +1,7 @@
 import { activeStatus } from '../adapter.js';
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
-import { ccFlags, obj, str, truncate } from '../util.js';
+import { ccFlags, ccLicense, obj, str, truncate } from '../util.js';
 
 const API = 'https://api.openverse.org/v1/images/';
 const MAX_ANON_PAGE_SIZE = 20;
@@ -28,6 +28,7 @@ export function mapImage(raw: unknown): InspirationItem | undefined {
     image_url: str(r.url),
     thumbnail_url: str(r.thumbnail),
     attribution: `${str(r.attribution) ?? `Image by ${str(r.creator) ?? 'unknown'}, ${licenseLabel}`}${warnings.length ? ` Warning: ${warnings.join('; ')}.` : ''} Found through Openverse (https://openverse.org).`,
+    license: ccLicense(license, version, str(r.license_url)),
     tags: [...tags.slice(0, 8), ...(flags.nonCommercial ? ['non-commercial'] : []), ...(flags.noDerivatives ? ['no-derivatives'] : [])],
     description: truncate(str(r.creator) ? `By ${str(r.creator)}` : undefined),
     extra: {

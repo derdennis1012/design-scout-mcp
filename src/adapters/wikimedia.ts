@@ -1,7 +1,7 @@
 import { activeStatus } from '../adapter.js';
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
-import { TRANSIENT_HINT, createSerial, obj, str, stripHtml, truncate } from '../util.js';
+import { TRANSIENT_HINT, ccFlags, createSerial, obj, str, stripHtml, truncate } from '../util.js';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 /** Wikimedia API etiquette: serial requests and a pause between them. */
@@ -54,6 +54,13 @@ export function mapPage(raw: unknown): InspirationItem | undefined {
     image_url: str(info.url),
     thumbnail_url: str(info.thumburl),
     attribution,
+    license: {
+      name: license,
+      ...(licenseUrl ? { url: licenseUrl } : {}),
+      // Commons only hosts free files, so the license decides unless a file carries the non-free flag or an NC term.
+      commercial_use: license === 'license not stated' ? 'unknown' : !(nonFree || ccFlags(license).nonCommercial),
+      attribution_required: required,
+    },
     tags: [...(required ? ['attribution-required'] : []), ...(nonFree ? ['non-free'] : [])],
     description: truncate(meta(ext, 'ImageDescription')),
     extra: { license, license_url: licenseUrl, artist, attribution_required: required, non_free: nonFree, usage_terms: meta(ext, 'UsageTerms'), credit: meta(ext, 'Credit') },

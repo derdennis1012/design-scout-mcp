@@ -36,7 +36,7 @@ import { twentyfirst } from './adapters/twentyfirst.js';
 import { unsplash } from './adapters/unsplash.js';
 import { wikimedia } from './adapters/wikimedia.js';
 import { findHexInText } from './palette.js';
-import { canonicalUrl, normalizeName, queryTokens, redactSecrets, relevanceScore, sanitizeItem } from './util.js';
+import { canonicalUrl, normalizeName, queryTokens, redactSecrets, relevanceScore, sanitizeItem, truncate } from './util.js';
 import { ANY_KINDS, type Adapter, type Context, type InspirationItem, type SearchKind, type SearchParams, type SourceStatus } from './types.js';
 
 export const ADAPTERS: Adapter[] = [
@@ -142,6 +142,11 @@ function dedupeKeys(item: InspirationItem): string[] {
   return keys;
 }
 
+/** Items that state no license of their own carry the license text of their source, without any permission claim. */
+function withLicense(item: InspirationItem, adapter: Adapter): InspirationItem {
+  return item.license ? item : { ...item, license: { name: truncate(adapter.license, 200) ?? adapter.license, commercial_use: 'unknown' } };
+}
+
 /** Fans out to all matching active adapters in parallel. A failing source never fails the call. */
 export async function fanOut(
   params: SearchParams,
@@ -176,7 +181,7 @@ export async function fanOut(
         });
         const items = await Promise.race([(adapter.search as NonNullable<Adapter['search']>)(params, ctx), timeout]);
         const filtered = items.filter((i) => (params.kind === 'any' ? ANY_KINDS.includes(i.kind) : i.kind === params.kind));
-        const safe = filtered.map(sanitizeItem).filter((i): i is InspirationItem => Boolean(i));
+        const safe = filtered.map(sanitizeItem).filter((i): i is InspirationItem => Boolean(i)).map((i) => withLicense(i, adapter));
         return { adapter, items: rankWithin(safe, params.query).slice(0, params.limit) };
       } catch (err) {
         return { adapter, error: redactSecrets(err instanceof Error ? err.message : String(err), ctx.config) };

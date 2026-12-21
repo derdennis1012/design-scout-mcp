@@ -18,6 +18,21 @@ export const ANY_KINDS: readonly Kind[] = ['screens', 'flows', 'websites', 'comp
 
 export type SearchKind = Kind | 'any';
 
+/**
+ * Normalized license of one item. `name` is always set; the rest is only filled in when the source states it.
+ * `commercial_use: 'unknown'` means the license is not known well enough to decide (never assume it is allowed).
+ */
+export interface ItemLicense {
+  /** Short machine-friendly id, for example "by-sa", "cc0", "unsplash". */
+  id?: string;
+  /** Human-readable name, for example "CC BY-SA 4.0". */
+  name: string;
+  /** http(s) link to the license text. */
+  url?: string;
+  commercial_use?: boolean | 'unknown';
+  attribution_required?: boolean;
+}
+
 /** Unified result item. Every item carries its source, the original URL and attribution. */
 export interface InspirationItem {
   source: string;
@@ -29,6 +44,8 @@ export interface InspirationItem {
   image_url?: string;
   thumbnail_url?: string;
   attribution: string;
+  /** Normalized license. Set by the adapter, derived from `extra.license`, or the adapter-level license text as a last resort. */
+  license?: ItemLicense;
   tags: string[];
   platform?: string;
   description?: string;

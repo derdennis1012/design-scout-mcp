@@ -30,6 +30,7 @@ export function mapPhoto(raw: unknown): InspirationItem {
     image_url: str(urls.regular),
     thumbnail_url: str(urls.small),
     attribution: `Photo by ${photographer} (${profile}) on Unsplash (${withUtm('https://unsplash.com/')})`,
+    license: { id: 'unsplash', name: 'Unsplash License', url: 'https://unsplash.com/license', commercial_use: true, attribution_required: false },
     tags,
     extra: {
       photographer,

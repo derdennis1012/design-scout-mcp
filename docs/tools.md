@@ -6,6 +6,12 @@ design-scout-mcp exposes 20 tools. All but `track_image_use` are read-only (that
 
 A source that fails never fails the call. It is reported under `sources` in the answer, and sources that were not searched are listed under `skipped` with the reason.
 
+## Structured output
+
+Every search tool (`search_inspiration`, `search_components`, `search_images`, `search_icons`, `search_fonts`, `search_palettes`, `search_code_components`, `search_design_systems`, `search_3d_assets`, `search_emoji`) declares an `outputSchema` in `tools/list` and answers with `structuredContent` that validates against it. The same JSON is still sent as a text block for clients that do not read structured content. Secrets are removed before either is built. The other tools send `structuredContent` with the same data too, but declare no schema.
+
+Every result has a `license` object: `name` (always), and where the source states it `id`, `url` (http or https only), `commercial_use` (`true`, `false` or `"unknown"`) and `attribution_required`. The image sources and the font sources Fontsource and Google Fonts set it themselves; for the others it is derived from the source-specific `extra.license` fields, and a result that states nothing carries the license text of its source with `commercial_use: "unknown"`. `"unknown"` never means allowed. `extra` keeps the original source fields.
+
 | Tool | What it does |
 | --- | --- |
 | `list_sources` | Shows every design inspiration source with its status (active, disabled, unavailable, link-only, external), what it provides, which environment variable configures it and how to set it up. |

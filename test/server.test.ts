@@ -209,3 +209,39 @@ test('configured secrets are removed from successful answers too', async () => {
   assert.ok(!text.includes(token), text);
   assert.match(text, /leak \[redacted\]/);
 });
+
+const SEARCH_TOOLS = ['search_inspiration', 'search_components', 'search_images', 'search_icons', 'search_fonts', 'search_palettes', 'search_code_components', 'search_design_systems', 'search_3d_assets', 'search_emoji'];
+
+test('search tools declare an outputSchema and answer with structuredContent next to the text block', async () => {
+  const { client } = await connect(
+    { UNSPLASH_ACCESS_KEY: 'k' },
+    { 'https://api.unsplash.com/search/photos': { body: fixture('unsplash-search.json') } },
+  );
+  const { tools } = await client.listTools();
+  for (const name of SEARCH_TOOLS) {
+    const schema = tools.find((t) => t.name === name)!.outputSchema as { properties?: Record<string, unknown> } | undefined;
+    assert.ok(schema?.properties && 'results' in schema.properties && 'sources' in schema.properties, `${name} has no outputSchema`);
+  }
+  assert.equal(tools.find((t) => t.name === 'list_sources')!.outputSchema, undefined);
+  // The SDK validates structuredContent against the schema before it answers, so a successful call is a valid one.
+  const res = await client.callTool({ name: 'search_images', arguments: { query: 'office', limit: 3 } });
+  assert.notEqual(res.isError, true);
+  const text = (res.content as Array<{ text: string }>)[0]!.text;
+  assert.deepEqual(res.structuredContent, JSON.parse(text));
+  const first = (res.structuredContent as { results: Array<{ license?: { name: string } }> }).results[0]!;
+  assert.equal(first.license?.name, 'Unsplash License');
+});
+
+test('a secret echoed by a source is absent from structuredContent as well', async () => {
+  const key = 'unsplash-secret-0123456789';
+  const body = JSON.parse(fixture('unsplash-search.json')) as { results: Array<Record<string, unknown>> };
+  body.results[0]!.description = `leak ${key} and ${encodeURIComponent(key)}`;
+  const { client } = await connect({ UNSPLASH_ACCESS_KEY: key }, { 'https://api.unsplash.com/search/photos': { body: JSON.stringify(body) } });
+  const res = await client.callTool({ name: 'search_images', arguments: { query: 'office' } });
+  assert.notEqual(res.isError, true);
+  const text = (res.content as Array<{ text: string }>)[0]!.text;
+  const structured = JSON.stringify(res.structuredContent);
+  assert.ok(text.includes('leak [redacted]'), 'the echo is there, redacted');
+  assert.ok(structured.includes('leak [redacted]'));
+  assert.ok(!text.includes(key) && !structured.includes(key) && !structured.includes(encodeURIComponent(key)));
+});

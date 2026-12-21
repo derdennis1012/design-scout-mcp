@@ -51,6 +51,7 @@ export function mapFont(raw: unknown): InspirationItem | undefined {
     title: family,
     url: `https://fontsource.org/fonts/${id}`,
     attribution: `${family}, license ${license}. Listed by Fontsource (https://fontsource.org), which packages open-source fonts for npm.`,
+    license: { id: license, name: license, commercial_use: license === 'unknown' ? 'unknown' : true },
     tags: [str(f.category), f.variable === true ? 'variable' : undefined, ...strArray(f.styles)].filter((t): t is string => Boolean(t)),
     extra: {
       category: str(f.category),

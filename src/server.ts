@@ -13,6 +13,7 @@ import { readVersion } from './context.js';
 import { SCHEMES, describeColor, parseHex, scheme, toHex, wcag, type Scheme } from './palette.js';
 import { ADAPTERS, THIRD_PARTY_NOTICE, fanOut, listSources } from './registry.js';
 import { redactSecrets, sanitizeItem } from './util.js';
+import { searchOutputShape } from './output-schema.js';
 import type { Context, InspirationItem, SearchKind, SearchParams } from './types.js';
 
 const MAX_LIMIT = 30;
@@ -42,7 +43,11 @@ export function createServer(ctx: Context): McpServer {
   const server = new McpServer({ name: 'design-scout-mcp', version: readVersion() });
   const readOnly = { readOnlyHint: true, openWorldHint: true };
   /** Every successful answer passes through the same redaction as errors, so a secret echoed by a source never leaves. */
-  const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: redactSecrets(JSON.stringify(value), ctx.config) }] });
+  const json = (value: unknown) => {
+    const text = redactSecrets(JSON.stringify(value), ctx.config);
+    // structuredContent is parsed from the redacted text, so it can never contain what the text does not. The text block stays for older clients.
+    return { content: [{ type: 'text' as const, text }], structuredContent: JSON.parse(text) as Record<string, unknown> };
+  };
 
   server.registerTool(
     'list_sources',
@@ -71,6 +76,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_inspiration',
     {
+      outputSchema: searchOutputShape,
       title: 'Search design inspiration',
       description:
         'Searches all active sources in parallel for design inspiration and returns one unified list. Every result has source, title, original url, image_url, attribution and tags. Always credit the source and attribution when you show a result. Errors of single sources are reported per source and never fail the call.' + FOREIGN + ' kind: screens (app and web UI screens), flows (multi-step journeys), websites, components (design system examples), images (photos and moodboards), styles, icons, fonts, palettes, code-components, design-systems, 3d-assets, emoji, or any. any covers screens, flows, websites, components, images and styles; ask for the other kinds explicitly (or use search_icons, search_fonts, search_palettes, search_code_components, search_design_systems, search_3d_assets, search_emoji).',
@@ -103,6 +109,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_components',
     {
+      outputSchema: searchOutputShape,
       title: 'Search UI components',
       description:
         'Finds examples and guidelines for a UI component (for example "date picker", "combobox", "empty state") across design systems: The Component Gallery and Material Design 3, plus your Figma library if FIGMA_TOKEN and FIGMA_TEAM_ID are set. Returns titles and links only. For installable code use search_code_components.' + FOREIGN,
@@ -115,6 +122,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_images',
     {
+      outputSchema: searchOutputShape,
       title: 'Search photos and images',
       description:
         'Searches photos and image blocks: Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met, the Cleveland Museum of Art, the Rijksmuseum and NASA (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). Always show the attribution of a result and keep its links. Every result states its license: Openverse NC and ND licenses are flagged, set commercial=true to get commercially usable licenses only. Unsplash: call track_image_use when a photo is actually used. Pixabay image URLs are for temporary display only (download before use).' + FOREIGN,
@@ -246,6 +254,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_icons',
     {
+      outputSchema: searchOutputShape,
       title: 'Search icons',
       description:
         'Searches open-source icon sets through Iconify (Lucide, Tabler, Heroicons, Phosphor, Material Symbols, Simple Icons and 200 more) and brand and product logos through SVGL (light and dark variants). Each result has the icon id ("lucide:arrow-right"), license and author in attribution; use get_icon_svg for the SVG. Brand logos (Iconify brand sets, SVGL) carry a trademark notice: the file license does not cover the brand. SVGL results link to SVG files; get_icon_svg only serves Iconify icons.' + FOREIGN,
@@ -287,6 +296,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_fonts',
     {
+      outputSchema: searchOutputShape,
       title: 'Search fonts',
       description:
         'Searches fonts in Fontsource, Google Fonts (metadata) and Fontshare. Returns family, category, license, weights and a link; Fontsource results include the npm package (@fontsource/<id>). Metadata and links only, never font files. The same family can appear from several sources.' + FOREIGN,
@@ -310,6 +320,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_palettes',
     {
+      outputSchema: searchOutputShape,
       title: 'Search color palettes',
       description:
         'Finds color palettes: a Lospec palette by name (for example "pico-8"; get-by-name only, there is no search), schemes computed locally when the query contains a hex color (for example "#3366ff"), and Colormind palettes if enabled (non-commercial only). For full control over schemes and WCAG contrast use generate_palette.' + FOREIGN,
@@ -361,6 +372,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_code_components',
     {
+      outputSchema: searchOutputShape,
       title: 'Search installable UI components',
       description:
         'Searches code components: shadcn/ui (and third-party shadcn registries from the official directory), Magic UI, Aceternity UI (metadata only, no code) and 21st.dev (key). Results have the install command and license. Use get_code_component for the source code. With registry set, the items of that third-party registry (for example "@animate-ui") are searched.' + FOREIGN,
@@ -408,6 +420,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_design_systems',
     {
+      outputSchema: searchOutputShape,
       title: 'Search design systems',
       description:
         'Finds design systems and their documentation: Carbon, Atlassian, Ant Design, Base UI, Chakra UI, Mantine, HeroUI (their llms.txt), Material Design 3 and the UXPin Adele directory of about 100 systems. Returns names, links and short descriptions.' + FOREIGN,
@@ -426,6 +439,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_3d_assets',
     {
+      outputSchema: searchOutputShape,
       title: 'Search 3D assets',
       description:
         'Finds CC0 3D models, PBR textures and HDRIs on Poly Haven by name, tag or category (for example "brick", "armchair", "sunset"). Returns a preview image, the asset page, the authors and the license; metadata and links only, never asset files.' + FOREIGN,
@@ -449,6 +463,7 @@ export function createServer(ctx: Context): McpServer {
   server.registerTool(
     'search_emoji',
     {
+      outputSchema: searchOutputShape,
       title: 'Search emoji',
       description:
         'Finds open-source emoji on OpenMoji by name, keyword or group (for example "heart", "rocket", "flag germany"). Returns the SVG link, the OpenMoji page, the designer and the license (CC BY-SA 4.0, ShareAlike: credit OpenMoji and share adaptations under the same license); metadata and links only, never files. Skin-tone variants are left out.' + FOREIGN,

@@ -21,7 +21,7 @@ it can still be listed with the state `link-only`, `external` or `unavailable` (
         documentation and its rate limits instead. Say so in `accessNote` when the host's robots.txt blocks crawlers
         anyway (Openverse and Wikimedia do).
 - [ ] **License of the content.** What may the user do with a result? Put the answer in `license` and into every
-      item's `attribution` (creator, license name, license link). Flag restrictions (non-commercial, no derivatives,
+      item's `attribution` (creator, license name, license link). Set the item's `license` object (`name`, and where the source states it `url`, `commercial_use`, `attribution_required`; use `commercial_use: 'unknown'` when unsure, the license filter then drops the item). Flag restrictions (non-commercial, no derivatives,
       trademarks, attribution required) in `tags`, `extra` and the attribution text. Unclear license: return metadata
       and a link only, never the content (see `aceternity`).
 - [ ] **Rate limits.** Write them into `rateLimits`, and stay below them (`minIntervalMs`, small `limit`, cache).

@@ -24,6 +24,8 @@ export function mapExample(raw: unknown): InspirationItem | undefined {
     image_url: str(r.image),
     thumbnail_url: str(r.thumb),
     // Credit the creator, name the license, link back to the source. Do not write unchecked URLs into this text (use httpUrl).
+    // Normalized license: name is required, commercial_use must be 'unknown' unless the source states it. The server drops non-http(s) links.
+    license: { name: str(r.license) ?? 'license not stated', commercial_use: 'unknown' },
     attribution: `By ${str(r.author) ?? 'unknown'} via Example (https://example.test). License: ${str(r.license) ?? 'not stated'}.`,
     tags: strArray(r.tags),
     description: truncate(str(r.description)),

@@ -1,4 +1,4 @@
-import { SourceError, type Config, type InspirationItem } from './types.js';
+import { SourceError, type Config, type InspirationItem, type ItemLicense } from './types.js';
 
 const TRANSIENT_STATUS = new Set([429, 502, 503, 504]);
 
@@ -105,7 +105,61 @@ function cleanDeep(value: unknown): unknown {
   return value;
 }
 
+const PUBLIC_DOMAIN_NAME = /^(cc0|public domain|pdm|cc-pdm)/i;
+
+/** License of a Creative Commons style code as Openverse reports it ("by-nc", "cc0", "pdm") plus its version. */
+export function ccLicense(code: string | undefined, version?: string, url?: string): ItemLicense {
+  const c = (code ?? '').toLowerCase();
+  if (!c) return { name: 'license not stated', commercial_use: 'unknown' };
+  const publicDomain = c === 'cc0' || c === 'pdm';
+  const name = c === 'cc0' ? `CC0${version ? ` ${version}` : ''}` : c === 'pdm' ? `Public Domain Mark${version ? ` ${version}` : ''}` : `CC ${c.toUpperCase()}${version ? ` ${version}` : ''}`;
+  return {
+    id: c,
+    name,
+    ...(url ? { url } : {}),
+    commercial_use: !ccFlags(c).nonCommercial,
+    attribution_required: !publicDomain,
+  };
+}
+
+/** Validates the normalized license of an item: a name is required, URLs must be http(s). Returns undefined for nothing usable. */
+export function sanitizeLicense(value: unknown): ItemLicense | undefined {
+  const l = obj(value);
+  const name = truncate(str(l.name), MAX_LICENSE_NAME);
+  if (!name) return undefined;
+  const id = truncate(str(l.id), 60);
+  const url = cleanUrl(str(l.url));
+  const commercial = l.commercial_use === true || l.commercial_use === false || l.commercial_use === 'unknown' ? l.commercial_use : undefined;
+  return {
+    ...(id ? { id } : {}),
+    name,
+    ...(url ? { url } : {}),
+    ...(commercial !== undefined ? { commercial_use: commercial } : {}),
+    ...(typeof l.attribution_required === 'boolean' ? { attribution_required: l.attribution_required } : {}),
+  };
+}
+
+/** Derives a license from the source-specific `extra` fields that adapters have written so far (extra.license and friends). */
+export function licenseFromExtra(extra: Record<string, unknown> | undefined): ItemLicense | undefined {
+  if (!extra) return undefined;
+  const name = str(extra.license) ?? str(extra.license_type);
+  if (!name) return undefined;
+  const flags = ccFlags(name);
+  const publicDomain = PUBLIC_DOMAIN_NAME.test(name);
+  const stated = typeof extra.commercial_use_ok === 'boolean' ? extra.commercial_use_ok : undefined;
+  let commercial: boolean | 'unknown' = stated ?? (publicDomain ? true : 'unknown');
+  if (flags.nonCommercial || extra.non_free === true) commercial = false;
+  const url = cleanUrl(str(extra.license_url));
+  return {
+    name,
+    ...(url ? { url } : {}),
+    commercial_use: commercial,
+    ...(typeof extra.attribution_required === 'boolean' ? { attribution_required: extra.attribution_required } : publicDomain ? { attribution_required: false } : {}),
+  };
+}
+
 export const MAX_TITLE = 200;
+const MAX_LICENSE_NAME = 200;
 const MAX_TAGS = 20;
 const MAX_TAG = 80;
 
@@ -120,6 +174,7 @@ export function sanitizeItem(item: InspirationItem): InspirationItem | undefined
     url,
     image_url: cleanUrl(item.image_url),
     thumbnail_url: cleanUrl(item.thumbnail_url),
+    license: sanitizeLicense(item.license) ?? licenseFromExtra(item.extra),
     extra: item.extra ? (cleanDeep(item.extra) as Record<string, unknown>) : undefined,
   };
 }

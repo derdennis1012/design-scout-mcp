@@ -38,6 +38,7 @@ export function mapPixabayHit(raw: unknown): InspirationItem | undefined {
     image_url: str(h.webformatURL),
     thumbnail_url: str(h.previewURL),
     attribution: `Image by ${user}${profile ? ` (${profile})` : ''} on Pixabay (https://pixabay.com). Pixabay Content License. The image URLs are for temporary display of search results only and expire after 24 hours: download an image from the page link before using it, do not hotlink it permanently.`,
+    license: { id: 'pixabay', name: 'Pixabay Content License', url: 'https://pixabay.com/service/license-summary/', commercial_use: true, attribution_required: false },
     tags,
     extra: { type: str(h.type), user, user_url: profile, width: h.imageWidth, height: h.imageHeight, views: h.views, downloads: h.downloads, likes: h.likes },
   };

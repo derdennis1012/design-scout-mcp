@@ -30,6 +30,8 @@ export function mapBlock(raw: unknown): InspirationItem | undefined {
     image_url: imageUrl,
     thumbnail_url: str(obj(image.small).src) ?? imageUrl,
     attribution: `Are.na block added by ${owner}${slug ? ` (https://www.are.na/${slug})` : ''}. The content belongs to its original creator${str(source.url) ? `, source: ${str(source.url)}` : ''}.`,
+    // Are.na hosts what users save; the rights stay with the original creator, so nothing is assumed.
+    license: { id: 'unspecified', name: 'Rights held by the original creator', commercial_use: 'unknown' },
     tags: [type],
     description: truncate(str(description.markdown)),
     extra: { original_source: str(source.url) },
