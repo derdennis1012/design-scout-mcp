@@ -5,6 +5,13 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (peer range); revisit when it does.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # engines.node starts at 20; keep the type definitions on the oldest supported LTS line.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       dev-dependencies:
         dependency-type: development
@@ -12,3 +19,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      # All steps of github/codeql-action must run the same version, so they are updated together.
+      codeql-action:
+        patterns:
+          - 'github/codeql-action/*'
