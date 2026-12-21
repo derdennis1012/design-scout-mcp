@@ -161,6 +161,11 @@ export interface RequestOpts {
   maxBytes?: number;
   /** How long a successful response stays in the in-memory cache. Default 3 minutes. */
   cacheTtlMs?: number;
+  /**
+   * For APIs that answer HTTP 200 with a "busy" error in the body (Wikimedia, maxlag). Receives the response
+   * text; true means the source is temporarily busy: the request is retried with backoff and the answer is not cached.
+   */
+  isBusy?: (text: string) => boolean;
 }
 
 export interface Context {
@@ -178,6 +183,8 @@ export class SourceError extends Error {
     readonly status?: number,
     /** Value of the Retry-After header of a 429 answer. */
     readonly retryAfter?: string,
+    /** The source is busy or overloaded right now (retries were used up). Trying again later may work. */
+    readonly transient = false,
   ) {
     super(message);
     this.name = 'SourceError';

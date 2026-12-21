@@ -1,5 +1,14 @@
 import { SourceError, type Config, type InspirationItem } from './types.js';
 
+const TRANSIENT_STATUS = new Set([429, 502, 503, 504]);
+
+/** HTTP statuses that mean "busy right now, try again": rate limit and gateway errors. */
+export function isTransientStatus(status: number): boolean {
+  return TRANSIENT_STATUS.has(status);
+}
+
+export const TRANSIENT_HINT = 'The source is temporarily unavailable; try again in a minute.';
+
 export function str(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
 }
@@ -178,7 +187,13 @@ export function parseJsonReply<T = unknown>(
 ): T {
   if (res.status < 200 || res.status >= 300) {
     const wait = res.status === 429 && res.retryAfter ? `; Retry-After: ${res.retryAfter}` : '';
-    throw new SourceError(`HTTP ${res.status} from ${host}${wait}: ${res.text.slice(0, 200)}`, res.status, res.retryAfter);
+    const transient = isTransientStatus(res.status);
+    throw new SourceError(
+      `HTTP ${res.status} from ${host}${wait}: ${res.text.slice(0, 200)}${transient ? ` ${TRANSIENT_HINT}` : ''}`,
+      res.status,
+      res.retryAfter,
+      transient,
+    );
   }
   try {
     // Some Google endpoints prefix JSON with )]}' as XSSI protection.

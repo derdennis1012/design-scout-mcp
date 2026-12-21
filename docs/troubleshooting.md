@@ -21,6 +21,10 @@ A source rate-limited you. The message contains `Retry-After` when the source se
 100 requests per minute and 1,000 per day without a key, Pixabay 100 per minute, Pexels 200 per hour, Unsplash demo apps
 50 per hour. The server throttles per host, but cannot see limits that are shared with other users of your IP address.
 
+Busy answers (429, 502, 503, 504, and Wikimedia's `maxlag` and `cirrussearch-too-busy-error`) are retried twice with
+a short backoff first. A `Retry-After` of more than 10 seconds is not waited for. If the message ends with "temporarily
+unavailable", the source is overloaded right now; the same call usually works a minute later.
+
 ## `robots.txt ... disallows`
 
 A source that is a website forbids automated access to that path. The server does not bypass it. Use the source's own

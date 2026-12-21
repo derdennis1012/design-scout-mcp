@@ -7,7 +7,7 @@ import { getMagicUiComponent } from '../../src/adapters/magicui.js';
 import { getShadcnComponent } from '../../src/adapters/shadcn.js';
 import { createContext } from '../../src/context.js';
 import { ADAPTERS } from '../../src/registry.js';
-import type { Kind } from '../../src/types.js';
+import { SourceError, type Kind } from '../../src/types.js';
 
 // Opt-in: DESIGN_SCOUT_LIVE=1 npm run test:live. One real request per key-free source, sequential.
 // The test file never prints or needs a key. Colormind additionally needs DESIGN_SCOUT_ENABLE_COLORMIND=1.
@@ -31,9 +31,20 @@ const CASES: Array<{ id: string; kind: Kind; query: string; params?: Record<stri
 ];
 
 for (const c of CASES) {
-  test(`live: ${c.id} answers a ${c.kind} search`, { skip: !live }, async () => {
+  test(`live: ${c.id} answers a ${c.kind} search`, { skip: !live }, async (t) => {
     const adapter = ADAPTERS.find((a) => a.id === c.id)!;
-    const items = await adapter.search!({ query: c.query, kind: c.kind, limit: 3, ...c.params }, ctx);
+    let items;
+    try {
+      items = await adapter.search!({ query: c.query, kind: c.kind, limit: 3, ...c.params }, ctx);
+    } catch (err) {
+      // A busy upstream (retries already used up) says nothing about the contract: skip with a message.
+      // Everything else, including a changed response shape, still fails.
+      if (err instanceof SourceError && err.transient) {
+        t.skip(`${c.id} is temporarily unavailable upstream: ${err.message}`);
+        return;
+      }
+      throw err;
+    }
     assert.ok(items.length > 0, `${c.id} returned no items`);
     for (const i of items) {
       assert.match(i.url, /^https?:\/\//, c.id);

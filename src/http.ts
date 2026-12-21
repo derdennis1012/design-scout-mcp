@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { Lru } from './lru.js';
 import { isAllowed, parseRobots, type RobotsRules } from './robots.js';
+import { TRANSIENT_HINT, isTransientStatus } from './util.js';
 import { SourceError, type HttpClient, type RequestOpts } from './types.js';
 
 export const CACHE_TTL_MS = 3 * 60 * 1000;
@@ -16,6 +17,20 @@ export const CACHE_MAX_BYTES = 50 * 1024 * 1024;
 /** Hosts remembered for the throttle and robots.txt. Old entries are dropped. */
 const HOST_MAX_ENTRIES = 500;
 const REQUEST_TIMEOUT_MS = 15_000;
+/** Retries after the first attempt for transient upstream answers (429, 502, 503, 504, or a busy body). */
+export const MAX_RETRIES = 2;
+export const RETRY_BASE_MS = 500;
+/** A Retry-After longer than this is not waited for; the error goes to the caller, who can decide. */
+export const MAX_RETRY_WAIT_MS = 10_000;
+/** Retry-After as milliseconds: delta-seconds or an HTTP date (RFC 9110). */
+export function parseRetryAfterMs(value: string | undefined, nowMs: number): number | undefined {
+  if (!value) return undefined;
+  const v = value.trim();
+  if (/^\d+$/.test(v)) return Number(v) * 1000;
+  const at = Date.parse(v);
+  return Number.isNaN(at) ? undefined : Math.max(0, at - nowMs);
+}
+
 
 export interface HttpOptions {
   userAgent: string;
@@ -25,6 +40,8 @@ export interface HttpOptions {
   maxBytes?: number;
   /** Cap for the response cache as a whole. Default 50 MB. */
   maxCacheBytes?: number;
+  /** Random number in [0, 1) for the retry jitter. Tests inject a fixed value. */
+  random?: () => number;
 }
 
 type Reply = { status: number; text: string; signals?: Record<string, string>; retryAfter?: string };
@@ -60,7 +77,13 @@ function parseJsonReply<T>(res: Reply, url: string): T {
   const host = new URL(url).host;
   if (res.status < 200 || res.status >= 300) {
     const wait = res.status === 429 && res.retryAfter ? `; Retry-After: ${res.retryAfter}` : '';
-    throw new SourceError(`HTTP ${res.status} from ${host}${wait}: ${res.text.slice(0, 200)}`, res.status, res.retryAfter);
+    const transient = isTransientStatus(res.status);
+    throw new SourceError(
+      `HTTP ${res.status} from ${host}${wait}: ${res.text.slice(0, 200)}${transient ? ` ${TRANSIENT_HINT}` : ''}`,
+      res.status,
+      res.retryAfter,
+      transient,
+    );
   }
   try {
     return JSON.parse(res.text) as T;
@@ -79,6 +102,7 @@ export function createHttp(options: HttpOptions): HttpClient {
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const maxBytes = options.maxBytes ?? MAX_RESPONSE_BYTES;
   const maxCacheBytes = options.maxCacheBytes ?? CACHE_MAX_BYTES;
+  const random = options.random ?? Math.random;
   const cache = new Map<string, { expires: number; value: Reply; size: number }>();
   let cacheBytes = 0;
   const lastRequest = new Lru<string, number>(HOST_MAX_ENTRIES);
@@ -180,6 +204,28 @@ export function createHttp(options: HttpOptions): HttpClient {
     throw new SourceError(`${start.host} redirected more than ${MAX_REDIRECTS} times`);
   }
 
+  /**
+   * `follow` plus bounded retries for transient answers: 429/502/503/504 and bodies that opts.isBusy flags.
+   * Waits for Retry-After when it is short, otherwise exponential backoff (500 ms, 1 s) plus jitter. After the last
+   * retry the final reply is returned unchanged, so the caller reports it.
+   */
+  async function send(
+    start: URL,
+    headers: Record<string, string>,
+    opts: RequestOpts,
+    init: Init = {},
+  ): Promise<{ res: RawReply; busy: boolean }> {
+    for (let attempt = 0; ; attempt++) {
+      const res = await follow(start, headers, opts, init);
+      const busy = isTransientStatus(res.status) || (res.status >= 200 && res.status < 300 && Boolean(opts.isBusy?.(res.text)));
+      if (!busy || attempt >= MAX_RETRIES) return { res, busy };
+      const asked = parseRetryAfterMs(res.retryAfter, now());
+      if (asked !== undefined && asked > MAX_RETRY_WAIT_MS) return { res, busy };
+      const backoff = RETRY_BASE_MS * 2 ** attempt;
+      await sleep(Math.max(asked ?? 0, backoff) + Math.floor(random() * 250));
+    }
+  }
+
   async function get(url: string, opts: RequestOpts = {}): Promise<Reply> {
     const parsed = new URL(url);
     const headers = opts.headers ?? {};
@@ -190,9 +236,9 @@ export function createHttp(options: HttpOptions): HttpClient {
       const hit = cache.get(key);
       if (hit && hit.expires > now()) return hit.value;
     }
-    const res = await follow(parsed, headers, opts);
+    const { res, busy } = await send(parsed, headers, opts);
     const value: Reply = { status: res.status, text: res.text, retryAfter: res.retryAfter, signals: opts.respectRobots ? robots.get(parsed.origin)?.rules.contentSignals : undefined };
-    if (useCache && res.status >= 200 && res.status < 300) {
+    if (useCache && !busy && res.status >= 200 && res.status < 300) {
       const size = res.text.length;
       dropFromCache(key);
       if (size <= maxCacheBytes) {
@@ -215,7 +261,7 @@ export function createHttp(options: HttpOptions): HttpClient {
     async postJson<T>(url: string, body: unknown, opts: RequestOpts = {}): Promise<T> {
       const parsed = new URL(url);
       const headers = { 'content-type': 'application/json', ...(opts.headers ?? {}) };
-      const res = await follow(parsed, headers, opts, { method: 'POST', body: JSON.stringify(body) });
+      const { res } = await send(parsed, headers, opts, { method: 'POST', body: JSON.stringify(body) });
       return parseJsonReply<T>({ status: res.status, text: res.text, retryAfter: res.retryAfter }, url);
     },
   };

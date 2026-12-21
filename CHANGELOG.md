@@ -18,6 +18,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Transient upstream answers (HTTP 429, 502, 503, 504, and Wikimedia's HTTP 200 `maxlag` and `cirrussearch-too-busy-error`)
+  are retried twice with exponential backoff, jitter and a short `Retry-After`. A `Retry-After` over 10 seconds is not
+  waited for. When retries run out, the `SourceError` says the source is temporarily unavailable (`transient: true`).
+  Busy answers are never cached.
+- The live check reports a source that is temporarily busy as skipped, with a message, instead of failing. Contract breaks
+  still fail (issue #6).
 - README rewritten; npm `homepage` points to the website.
 
 ## [0.2.0] - 2026-12-02

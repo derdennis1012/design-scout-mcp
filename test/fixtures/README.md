@@ -16,6 +16,7 @@ so a changed upstream format can be compared against the date. To refresh one, r
 - `unsplash-search.json`, `dribbble-shots.json`: hand-written from the official API documentation.
 - `siteinspire-search.json`: hand-written. Siteinspire does not publish its result schema, so this is an assumption that the mapper tolerates (see `src/adapters/siteinspire.ts`).
 - `landbook-section.html`: hand-written. Land-book serves a bot challenge to non-browser clients, so its real markup could not be recorded. `landbook-challenge.html` is a trimmed copy of that challenge page.
+- `wikimedia-busy.json`: the HTTP 200 answer Wikimedia sends when the search cluster is overloaded (`cirrussearch-too-busy-error`), written from the failure seen in the live check (issue #6) and the MediaWiki API error format.
 
 ## Hand-written because a key or token is required
 

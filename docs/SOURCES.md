@@ -125,7 +125,7 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **Access:** no key. MediaWiki Action API of Wikimedia Commons (no key). Follows the Wikimedia API etiquette: descriptive user agent with the repository URL, one request at a time, one per second, maxlag. Robots.txt disallows /w/ for crawlers; the API is the documented way to access Commons programmatically.
 - **Configuration:** none
 - **License and content:** Files carry individual licenses (CC BY, CC BY-SA, CC0, public domain and others). Artist and license are returned with a ready attribution; AttributionRequired and non-free flags are evaluated. HTML in the Artist field is removed.
-- **Rate limits:** Wikimedia robot policy: at most one request at a time (enforced) and one per second; maxlag=5 is sent. Answers with 429 report Retry-After.
+- **Rate limits:** Wikimedia robot policy: at most one request at a time (enforced) and one per second; maxlag=5 is sent. Answers with 429 report Retry-After. Busy answers (maxlag, cirrussearch-too-busy-error) are retried twice with backoff, then reported as temporarily unavailable.
 - **Terms:** https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
 - **Documentation:** https://commons.wikimedia.org/w/api.php
 

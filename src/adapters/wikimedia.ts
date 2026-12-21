@@ -1,12 +1,26 @@
 import { activeStatus } from '../adapter.js';
 import type { Adapter, InspirationItem } from '../types.js';
 import { SourceError } from '../types.js';
-import { createSerial, obj, str, stripHtml, truncate } from '../util.js';
+import { TRANSIENT_HINT, createSerial, obj, str, stripHtml, truncate } from '../util.js';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 /** Wikimedia API etiquette: serial requests and a pause between them. */
 const MIN_INTERVAL_MS = 1000;
 const serial = createSerial();
+
+/** Error codes that mean "busy right now" and come with HTTP 200: replica lag (maxlag) and an overloaded search cluster. */
+const BUSY_CODES = new Set(['maxlag', 'cirrussearch-too-busy-error']);
+
+function busyCode(text: string): string | undefined {
+  // Cheap pre-check so normal answers are not parsed twice.
+  if (!text.includes('"error"')) return undefined;
+  try {
+    const code = str(obj(obj(JSON.parse(text)).error).code);
+    return code && BUSY_CODES.has(code) ? code : undefined;
+  } catch {
+    return undefined; // not JSON: the normal error path reports it
+  }
+}
 
 function meta(ext: Record<string, unknown>, key: string): string | undefined {
   return stripHtml(str(obj(ext[key]).value));
@@ -57,7 +71,7 @@ export const wikimedia: Adapter = {
   docs: 'https://commons.wikimedia.org/w/api.php',
   terms: 'https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use',
   license: 'Files carry individual licenses (CC BY, CC BY-SA, CC0, public domain and others). Artist and license are returned with a ready attribution; AttributionRequired and non-free flags are evaluated. HTML in the Artist field is removed.',
-  rateLimits: 'Wikimedia robot policy: at most one request at a time (enforced) and one per second; maxlag=5 is sent. Answers with 429 report Retry-After.',
+  rateLimits: 'Wikimedia robot policy: at most one request at a time (enforced) and one per second; maxlag=5 is sent. Answers with 429 report Retry-After. Busy answers (maxlag, cirrussearch-too-busy-error) are retried twice with backoff, then reported as temporarily unavailable.',
   status() {
     return activeStatus(this);
   },
@@ -77,9 +91,11 @@ export const wikimedia: Adapter = {
       maxlag: '5',
     });
     url.search = q.toString();
-    const body = obj(await serial(() => ctx.http.getJson(url.toString(), { minIntervalMs: MIN_INTERVAL_MS })));
+    const body = obj(await serial(() => ctx.http.getJson(url.toString(), { minIntervalMs: MIN_INTERVAL_MS, isBusy: (text) => busyCode(text) !== undefined })));
     const error = obj(body.error);
-    if (str(error.code)) throw new SourceError(`Wikimedia Commons: ${str(error.code)}: ${str(error.info) ?? ''}`.trim());
+    const code = str(error.code);
+    if (code && BUSY_CODES.has(code)) throw new SourceError(`Wikimedia Commons is busy (${code}). ${TRANSIENT_HINT}`, undefined, undefined, true);
+    if (code) throw new SourceError(`Wikimedia Commons: ${str(error.code)}: ${str(error.info) ?? ''}`.trim());
     const pages = obj(body.query).pages;
     if (!Array.isArray(pages)) return [];
     return (pages as unknown[])

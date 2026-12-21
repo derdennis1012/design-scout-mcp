@@ -42,7 +42,7 @@ it can still be listed with the state `link-only`, `external` or `unavailable` (
    A metadata test fails when a field is empty, when a keyless source has a secret variable, or when a keyed source has none.
 3. Implement `status(ctx)`: `activeStatus(this)` when usable, otherwise `{ ...baseStatus(this), state: 'disabled', reason, setup }`.
 4. Implement `search(params, ctx)`. Return `InspirationItem[]`; throw `SourceError` for failures (status codes, broken JSON
-   and `Retry-After` are handled by `parseJsonReply` and `ctx.http.getJson`). Only the original page `url` is required
+   and `Retry-After` are handled by `parseJsonReply` and `ctx.http.getJson`; 429/502/503/504 are retried twice and marked `transient`. If the API reports "busy" with HTTP 200, pass `isBusy` in the request options and throw a `transient` SourceError, see `wikimedia`). Only the original page `url` is required
    to be http(s); items without one are dropped. Honor `params.limit`. Use `params.kind` when the adapter has several kinds.
    Optional: `getItem(id, ctx)` for one result.
 5. Register it in `ADAPTERS` in `src/registry.ts`. New kinds go into `Kind` in `src/types.ts` and need a tool in
