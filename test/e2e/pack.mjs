@@ -45,7 +45,7 @@ try {
     // Start the installed package from a directory that is not the repo, with the symlinked bin.
     const s = await connect({}, { logFetch: false, bin, cwd: installDir });
     const { tools } = await s.client.listTools();
-    R.check('installed binary lists 20 tools', tools.length === 20, `got ${tools.length}`);
+    R.check('installed binary lists 21 tools', tools.length === 21, `got ${tools.length}`);
     const info = s.client.getServerVersion();
     R.check('server reports the package version', info?.version === pkg.version, `${info?.version} vs ${pkg.version}`);
     R.check('server reports its name', info?.name === 'design-scout-mcp', info?.name);

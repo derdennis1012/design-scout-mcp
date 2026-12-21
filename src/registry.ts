@@ -138,7 +138,7 @@ function rankWithin(items: InspirationItem[], query: string): InspirationItem[] 
 }
 
 /** Keys under which an item counts as the same one: its page, or the same image under the same name. */
-function dedupeKeys(item: InspirationItem): string[] {
+export function dedupeKeys(item: InspirationItem): string[] {
   const keys: string[] = [];
   const page = canonicalUrl(item.url);
   if (page) keys.push(`page:${page}`);

@@ -10,6 +10,7 @@ import { getShadcnComponent } from './adapters/shadcn.js';
 import { get21stComponent } from './adapters/twentyfirst.js';
 import { trackUnsplashDownload } from './adapters/unsplash.js';
 import { readVersion } from './context.js';
+import { MOODBOARD_KINDS, buildMoodboard, type MoodboardKind } from './moodboard.js';
 import { SCHEMES, describeColor, parseHex, scheme, toHex, wcag, type Scheme } from './palette.js';
 import { ADAPTERS, THIRD_PARTY_NOTICE, fanOut, listSources } from './registry.js';
 import { redactSecrets, sanitizeItem } from './util.js';
@@ -355,6 +356,35 @@ export function createServer(ctx: Context): McpServer {
     async (args) => {
       try {
         return json(await fanOut({ query: args.query, kind: 'palettes', limit: args.limit }, ctx, args.sources));
+      } catch (err) {
+        return failure(err);
+      }
+    },
+  );
+
+  server.registerTool(
+    'design_brief_moodboard',
+    {
+      title: 'Moodboard from a design brief',
+      description:
+        'Turns a short brief (for example "calm fintech dashboard, blue") into one combined result: images, fonts, palettes, icons and screens, each searched in parallel through the same sources, rate limits and timeouts as the single search tools. Search words are derived locally from the brief (no language model). A hex color in the brief, or the color of the first photo, adds a computed palette. Returns sections per requested kind, every item with source, url, attribution and license, plus a report per source and kind; a failing source never fails the call. The answer is capped at 60000 characters (items are dropped from the largest section first, then truncated is true). license_filter applies to images and fonts.' + FOREIGN,
+      inputSchema: {
+        brief: z.string().min(3).max(MAX_QUERY).describe('The design brief, for example "calm fintech dashboard, blue" or "playful kids app, #ff8a00".'),
+        kinds: z.array(z.enum(MOODBOARD_KINDS)).min(1).max(MOODBOARD_KINDS.length).optional().describe('Sections to build. Default all: images, fonts, palettes, icons, screens.'),
+        per_kind: z.number().int().min(1).max(12).default(6).describe('Maximum items per section (1-12).'),
+        ...licenseInputs,
+      },
+      annotations: readOnly,
+    },
+    async (args) => {
+      try {
+        const { commercial, licenseFilter, excludeNcNd, allowUnknownLicense } = licenseParams(args);
+        return json(
+          await buildMoodboard(
+            { brief: args.brief, kinds: args.kinds as MoodboardKind[] | undefined, perKind: args.per_kind, license: { commercial, licenseFilter, excludeNcNd, allowUnknownLicense } },
+            ctx,
+          ),
+        );
       } catch (err) {
         return failure(err);
       }

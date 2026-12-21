@@ -32,7 +32,7 @@ async function offline() {
   const { client } = s;
 
   const { tools } = await client.listTools();
-  R.check('tools/list returns 20 tools', tools.length === 20, `got ${tools.length}`);
+  R.check('tools/list returns 21 tools', tools.length === 21, `got ${tools.length}`);
   R.check('tool names are unique', new Set(tools.map((t) => t.name)).size === tools.length);
   for (const t of tools) {
     R.check(`tool ${t.name} has a description of useful length`, (t.description ?? '').length > 40);

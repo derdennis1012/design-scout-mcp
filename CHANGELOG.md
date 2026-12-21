@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- New tool `design_brief_moodboard({ brief, kinds?, per_kind?, license_filter? })`: derives 2 to 4 search words from a brief
+  locally (no language model), searches images, fonts, palettes, icons and screens in parallel through the existing fan-out
+  (robots.txt, rate limits and timeouts unchanged) and returns one section per requested kind, each item with source, url,
+  attribution and license, plus a report per source and kind. A hex color in the brief, or the color of the first photo,
+  adds a computed palette. The answer is capped at 60000 characters. Read-only; no new upstream access.
 - HTTP client: identical concurrent GETs share one upstream request; a response that expired less than 15 minutes ago is
   served with `stale: true` (in `getText`) when the refresh fails with 429, 5xx or a network error; the new
   `DESIGN_SCOUT_MAX_CONCURRENCY` (default 8) caps requests in flight; a source that times out in the fan-out now aborts

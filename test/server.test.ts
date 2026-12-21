@@ -26,6 +26,7 @@ test('tools/list exposes the documented tools with read-only hints', async () =>
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), [
     'arena_channel_contents',
+    'design_brief_moodboard',
     'dribbble_my_shots',
     'dribbble_search_link',
     'figma_file_components',
@@ -47,6 +48,7 @@ test('tools/list exposes the documented tools with read-only hints', async () =>
     'track_image_use',
   ]);
   assert.equal(tools.find((t) => t.name === 'search_inspiration')!.annotations?.readOnlyHint, true);
+  assert.equal(tools.find((t) => t.name === 'design_brief_moodboard')!.annotations?.readOnlyHint, true);
   assert.equal(tools.find((t) => t.name === 'track_image_use')!.annotations?.readOnlyHint, false);
 });
 
