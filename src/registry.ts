@@ -37,7 +37,7 @@ import { unsplash } from './adapters/unsplash.js';
 import { wikimedia } from './adapters/wikimedia.js';
 import { findHexInText } from './palette.js';
 import { canonicalUrl, ccFlags, normalizeName, queryTokens, redactSecrets, relevanceScore, sanitizeItem, truncate } from './util.js';
-import { ANY_KINDS, type Adapter, type Context, type HttpClient, type InspirationItem, type RequestOpts, type SearchKind, type SearchParams, type SourceStatus } from './types.js';
+import { ANY_KINDS, type Adapter, type Kind, type Context, type HttpClient, type InspirationItem, type RequestOpts, type SearchKind, type SearchParams, type SourceStatus } from './types.js';
 
 export const ADAPTERS: Adapter[] = [
   // photos and images
@@ -287,6 +287,12 @@ export async function fanOut(
     if (!advanced) break;
   }
 
-  const hint = results.length || Object.values(sources).some((s) => !s.ok) ? undefined : emptyHint(params);
+  const uiKinds: Kind[] = ['screens', 'flows', 'websites', 'components', 'styles'];
+  const uiAnswered = settled.some((s) => 'items' in s && (s.items?.length ?? 0) > 0 && s.adapter.kinds.some((k) => uiKinds.includes(k)));
+  const imagesOnly =
+    params.kind === 'any' && results.length > 0 && !uiAnswered
+      ? 'No screen, website or component source answered, so these are general image results (museum art, photos). Add a key for Refero, Lazyweb or Siteinspire (see list_sources) for UI inspiration, or use search_components for the free component gallery.'
+      : undefined;
+  const hint = imagesOnly ?? (results.length || Object.values(sources).some((s) => !s.ok) ? undefined : emptyHint(params));
   return { notice: THIRD_PARTY_NOTICE, query: params.query, kind: params.kind, results, sources, skipped, deduplicated, ...(licenseActive ? { filtered_out: filteredOut } : {}), ...(hint ? { hint } : {}) };
 }
