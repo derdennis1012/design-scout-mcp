@@ -5,7 +5,7 @@ What has and has not been verified against the live services, and quirks of indi
 ## Honest status
 
 Verified against the live service on 2026-12-02 (see `npm run test:live`): Iconify, Fontsource, Google Fonts metadata,
-Fontshare, Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met, shadcn/ui and its registry directory, Magic UI, Aceternity UI index, Lospec,
+Fontshare, Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met, the Cleveland Museum of Art, Poly Haven, shadcn/ui and its registry directory, Magic UI, Aceternity UI index, Lospec,
 Colormind, the design system `llms.txt` files, The Component Gallery, Material 3 and Are.na public channels.
 Fixtures for these were recorded from the real responses (`test/fixtures/README.md` lists URL and date).
 
@@ -40,6 +40,16 @@ Notes on individual sources:
   `isPublicDomain` flag and returns ids only, so up to 36 object records are looked up (six at a time, stopping early)
   and non-public-domain objects, objects without an image and ids whose record is gone (HTTP 404) are dropped. A
   query can therefore return fewer results than the limit. The retired `/v1/search` endpoint is not used.
+- **Cleveland Museum of Art** returns CC0 items with an image only: the `cc0` and `has_image` flags filter on the server
+  and `share_license_status` is checked again for every item. One request carries hits, license and image links
+  (`web` as preview, `print` as image).
+- **Poly Haven** (kind `3d-assets`, tool `search_3d_assets`) returns CC0 HDRIs, PBR textures and 3D models as metadata,
+  a preview link and the asset page. The API has no text filter that matches names, so the whole catalog (one answer of
+  about 2.5 MB, `maxBytes` raised to 4 MB, cached for 3 minutes) is fetched once and filtered locally: every query word
+  must appear in name, tags, categories or description, name matches first. The API terms ask for an identifying
+  User-Agent (sent) and a visible credit for live API content (part of every attribution). The website terms forbid
+  scraping, so only the API is used. The search endpoint (`/search`) is semantic and returns hundreds of loose hits, so
+  it is not used.
 - **Icon sets** have individual licenses; the license and author are part of every result. Brand logo sets (for
   example Simple Icons) carry a trademark notice: the file license does not give you rights to the brand.
 - **Siteinspire:** the MCP requires an OAuth sign-in. This server cannot run the browser flow, so it accepts an access

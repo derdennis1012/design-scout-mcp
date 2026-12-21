@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { artic, mapArtwork } from '../src/adapters/artic.js';
+import { clevelandart, mapArtwork as mapCleveland } from '../src/adapters/clevelandart.js';
 import { met } from '../src/adapters/met.js';
 import type { SearchParams } from '../src/types.js';
 import { fakeNet, fixture, makeCtx } from './helpers.js';
@@ -96,4 +97,58 @@ test('met: an empty result, an unexpected shape and errors', async () => {
   await assert.rejects(met.search!(p('x'), makeCtx({}, gone)), /HTTP 410/);
   const limited = metNet({ [MET_OBJECT + '399123']: { status: 429, body: 'x' } });
   await assert.rejects(met.search!(p('poster'), makeCtx({}, limited)), /HTTP 429/);
+});
+
+const CLEVELAND = 'https://openaccess-api.clevelandart.org/api/artworks/';
+
+test('clevelandart: maps CC0 items with image links, artist and attribution', async () => {
+  const net = fakeNet({ [CLEVELAND]: { body: fixture('clevelandart-search.json') } });
+  const items = await clevelandart.search!(p('poster', 5), makeCtx({}, net));
+  assert.equal(items.length, 5);
+  const first = items[0]!;
+  assert.equal(first.source, 'clevelandart');
+  assert.equal(first.kind, 'images');
+  assert.equal(first.url, 'https://clevelandart.org/art/1950.455');
+  assert.equal(first.image_url, 'https://openaccess-cdn.clevelandart.org/1950.455/1950.455_print.jpg');
+  assert.equal(first.thumbnail_url, 'https://openaccess-cdn.clevelandart.org/1950.455/1950.455_web.jpg');
+  assert.match(first.attribution, /Henri de Toulouse-Lautrec, Yvette Guilbert \(c\. 1894\)\. Cleveland Museum of Art, CC0 1\.0/);
+  assert.equal(first.extra?.license, 'CC0 1.0');
+  assert.ok(first.tags.includes('Drawing'));
+});
+
+test('clevelandart: asks for CC0 items with an image and honors the limit', async () => {
+  const net = fakeNet({ [CLEVELAND]: { body: fixture('clevelandart-search.json') } });
+  const items = await clevelandart.search!(p('poster', 2), makeCtx({}, net));
+  assert.equal(items.length, 2);
+  const url = new URL(net.calls[0]!.url);
+  assert.equal(url.searchParams.get('q'), 'poster');
+  assert.ok(url.searchParams.has('cc0'));
+  assert.equal(url.searchParams.get('has_image'), '1');
+  assert.equal(url.searchParams.get('limit'), '2');
+  assert.match(net.calls[0]!.headers['user-agent'] ?? '', /^design-scout-mcp\//);
+});
+
+test('clevelandart: drops items that are not CC0, have no image or no page', () => {
+  const base = {
+    id: 1,
+    title: 't',
+    url: 'https://clevelandart.org/art/1',
+    share_license_status: 'CC0',
+    images: { web: { url: 'https://openaccess-cdn.clevelandart.org/1/1_web.jpg' } },
+  };
+  assert.ok(mapCleveland(base));
+  assert.equal(mapCleveland({ ...base, share_license_status: 'Copyrighted' }), undefined);
+  assert.equal(mapCleveland({ ...base, share_license_status: undefined }), undefined);
+  assert.equal(mapCleveland({ ...base, images: {} }), undefined);
+  assert.equal(mapCleveland({ ...base, images: { web: { url: 'javascript:alert(1)' } } }), undefined);
+  assert.equal(mapCleveland({ ...base, url: 'ftp://x' }), undefined);
+});
+
+test('clevelandart: empty result, unexpected shape and 429 with Retry-After', async () => {
+  const empty = fakeNet({ [CLEVELAND]: { body: '{"info":{"total":0},"data":[]}' } });
+  assert.deepEqual(await clevelandart.search!(p('zzzz'), makeCtx({}, empty)), []);
+  const odd = fakeNet({ [CLEVELAND]: { body: '{"nope":1}' } });
+  await assert.rejects(clevelandart.search!(p('x'), makeCtx({}, odd)), /unexpected answer/);
+  const limited = fakeNet({ [CLEVELAND]: { status: 429, body: 'slow down', headers: { 'retry-after': '20' } } });
+  await assert.rejects(clevelandart.search!(p('x'), makeCtx({}, limited)), /HTTP 429.*Retry-After: 20/);
 });

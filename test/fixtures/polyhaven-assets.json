@@ -1,0 +1,185 @@
+{
+  "aarfontein_dawn": {
+    "type": 0,
+    "name": "Aarfontein Dawn",
+    "categories": [
+      "outdoor",
+      "nature",
+      "natural light",
+      "medium contrast",
+      "clear",
+      "sunrise-sunset",
+      "skies"
+    ],
+    "tags": [
+      "hilltop",
+      "moon",
+      "dawn",
+      "twilight",
+      "blue hour",
+      "scrubland",
+      "boulders",
+      "arid",
+      "rocky plateau",
+      "grassland"
+    ],
+    "authors": {
+      "Jarod Guest": "processing",
+      "Greg Zaal": "photography"
+    },
+    "max_resolution": [
+      24576,
+      12288
+    ],
+    "description": "Free 24K unclipped HDRI of a rocky grassland at dawn, with a pale blue sky, faint stars, soft horizon glow, and bright moonlight.",
+    "category": "Desert & Arid/Karoo & Scrubland/Rocky Outcrops",
+    "download_count": 2184
+  },
+  "aerial_asphalt_01": {
+    "type": 1,
+    "name": "Aerial Asphalt 01",
+    "categories": [
+      "asphalt",
+      "outdoor",
+      "floor",
+      "road",
+      "man made",
+      "aerial"
+    ],
+    "tags": [
+      "road",
+      "flat",
+      "cracked"
+    ],
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "max_resolution": [
+      8192,
+      8192
+    ],
+    "description": "Free 8K asphalt texture of a flat, worn road with subtle cracks, faint tire marks and gritty surface - ideal for aerial, outdoor, road and floor scenes.",
+    "category": "Asphalt & Bitumen/Asphalt/Worn Road Surface",
+    "download_count": 151089
+  },
+  "aerial_rocks_02": {
+    "type": 1,
+    "name": "Aerial Rocks 02",
+    "categories": [
+      "terrain",
+      "outdoor",
+      "natural",
+      "rock",
+      "aerial"
+    ],
+    "tags": [
+      "rocks",
+      "rough",
+      "moss",
+      "cliff",
+      "rock face",
+      "cave"
+    ],
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "max_resolution": [
+      8192,
+      8192
+    ],
+    "description": "Free 8K texture of rough weathered cliff rock, showing coarse stone faces, deep fractures and patches of green moss.",
+    "category": "Stone/Rock & Cliffs/Rough Rock Faces",
+    "download_count": 406184
+  },
+  "ArmChair_01": {
+    "type": 2,
+    "name": "Arm Chair 01",
+    "categories": [
+      "furniture",
+      "seating"
+    ],
+    "tags": [
+      "gothic",
+      "vintage",
+      "chair",
+      "furniture",
+      "victorian",
+      "couch",
+      "wood",
+      "varnished",
+      "classic"
+    ],
+    "authors": {
+      "Kirill Sannikov": "All"
+    },
+    "max_resolution": [
+      4096,
+      4096
+    ],
+    "description": "Free (CC0) vintage Victorian armchair 3D model - varnished carved wood frame, upholstered seat; gothic/classic styling ideal for interiors, period scenes, and renders.",
+    "category": "Furniture/Seating/Chairs",
+    "download_count": 34065
+  },
+  "Barrel_01": {
+    "type": 2,
+    "name": "Barrel_01",
+    "categories": [
+      "industrial",
+      "containers"
+    ],
+    "tags": [
+      "barrel",
+      "oil",
+      "explosive",
+      "radioactive",
+      "metal",
+      "red barrel",
+      "oil barrel",
+      "drums",
+      "fuel barrel",
+      "explosive barrel",
+      "industrial"
+    ],
+    "authors": {
+      "Jorge Camacho": "All"
+    },
+    "max_resolution": [
+      8192,
+      8192
+    ],
+    "description": "Free worn red metal oil drum with explosive hazard marking - realistic, scratched, rusty industrial barrel ideal for games, VFX, and environment scenes.",
+    "category": "Containers & Storage/Barrels & Drums/Metal Drums",
+    "download_count": 62199
+  },
+  "brick_wall_02": {
+    "type": 1,
+    "name": "Brick Wall 02",
+    "categories": [
+      "wall",
+      "brick",
+      "outdoor",
+      "man made"
+    ],
+    "tags": [
+      "weathered",
+      "cracked",
+      "concrete",
+      "scratched",
+      "brick",
+      "bricks",
+      "wall",
+      "exterior",
+      "red brick"
+    ],
+    "authors": {
+      "Dimitrios Savva": "All"
+    },
+    "max_resolution": [
+      8192,
+      8192
+    ],
+    "description": "Free 8K texture of a weathered red brick wall with cracked, gritty mortar, scratched and soot-darkened bricks, rough uneven surface and concrete residue.",
+    "category": "Brick & Block/Clay Brick/Running-Bond",
+    "download_count": 52660
+  }
+}

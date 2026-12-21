@@ -72,10 +72,10 @@ export function createServer(ctx: Context): McpServer {
     {
       title: 'Search design inspiration',
       description:
-        'Searches all active sources in parallel for design inspiration and returns one unified list. Every result has source, title, original url, image_url, attribution and tags. Always credit the source and attribution when you show a result. Errors of single sources are reported per source and never fail the call.' + FOREIGN + ' kind: screens (app and web UI screens), flows (multi-step journeys), websites, components (design system examples), images (photos and moodboards), styles, icons, fonts, palettes, code-components, design-systems, or any. any covers screens, flows, websites, components, images and styles; ask for the other kinds explicitly (or use search_icons, search_fonts, search_palettes, search_code_components, search_design_systems).',
+        'Searches all active sources in parallel for design inspiration and returns one unified list. Every result has source, title, original url, image_url, attribution and tags. Always credit the source and attribution when you show a result. Errors of single sources are reported per source and never fail the call.' + FOREIGN + ' kind: screens (app and web UI screens), flows (multi-step journeys), websites, components (design system examples), images (photos and moodboards), styles, icons, fonts, palettes, code-components, design-systems, 3d-assets, or any. any covers screens, flows, websites, components, images and styles; ask for the other kinds explicitly (or use search_icons, search_fonts, search_palettes, search_code_components, search_design_systems, search_3d_assets).',
       inputSchema: {
         query: z.string().min(2).max(MAX_QUERY).describe('What to look for, for example "pricing page annual toggle" or "date picker".'),
-        kind: z.enum(['screens', 'flows', 'websites', 'components', 'images', 'styles', 'icons', 'fonts', 'palettes', 'code-components', 'design-systems', 'any']).default('any'),
+        kind: z.enum(['screens', 'flows', 'websites', 'components', 'images', 'styles', 'icons', 'fonts', 'palettes', 'code-components', 'design-systems', '3d-assets', 'any']).default('any'),
         sources,
         limit,
         platform,
@@ -114,7 +114,7 @@ export function createServer(ctx: Context): McpServer {
     {
       title: 'Search photos and images',
       description:
-        'Searches photos and image blocks: Openverse, Wikimedia Commons, the Art Institute of Chicago and The Met (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). Always show the attribution of a result and keep its links. Every result states its license: Openverse NC and ND licenses are flagged, set commercial=true to get commercially usable licenses only. Unsplash: call track_image_use when a photo is actually used. Pixabay image URLs are for temporary display only (download before use).' + FOREIGN,
+        'Searches photos and image blocks: Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met and the Cleveland Museum of Art (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). Always show the attribution of a result and keep its links. Every result states its license: Openverse NC and ND licenses are flagged, set commercial=true to get commercially usable licenses only. Unsplash: call track_image_use when a photo is actually used. Pixabay image URLs are for temporary display only (download before use).' + FOREIGN,
       inputSchema: {
         query: z.string().min(2).max(MAX_QUERY),
         limit,
@@ -414,6 +414,29 @@ export function createServer(ctx: Context): McpServer {
     async (args) => {
       try {
         return json(await fanOut({ query: args.query, kind: 'design-systems', limit: args.limit }, ctx, args.sources));
+      } catch (err) {
+        return failure(err);
+      }
+    },
+  );
+
+  server.registerTool(
+    'search_3d_assets',
+    {
+      title: 'Search 3D assets',
+      description:
+        'Finds CC0 3D models, PBR textures and HDRIs on Poly Haven by name, tag or category (for example "brick", "armchair", "sunset"). Returns a preview image, the asset page, the authors and the license; metadata and links only, never asset files.' + FOREIGN,
+      inputSchema: {
+        query: z.string().min(2).max(MAX_QUERY).describe('Words that must all appear in the name, tags or categories, for example "wood floor" or "vintage chair".'),
+        asset_type: z.enum(['hdris', 'textures', 'models']).optional().describe('Restrict the search to one asset type.'),
+        limit,
+        sources,
+      },
+      annotations: readOnly,
+    },
+    async (args) => {
+      try {
+        return json(await fanOut({ query: args.query, kind: '3d-assets', limit: args.limit, category: args.asset_type }, ctx, args.sources));
       } catch (err) {
         return failure(err);
       }

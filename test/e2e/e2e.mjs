@@ -32,7 +32,7 @@ async function offline() {
   const { client } = s;
 
   const { tools } = await client.listTools();
-  R.check('tools/list returns 18 tools', tools.length === 18, `got ${tools.length}`);
+  R.check('tools/list returns 19 tools', tools.length === 19, `got ${tools.length}`);
   R.check('tool names are unique', new Set(tools.map((t) => t.name)).size === tools.length);
   for (const t of tools) {
     R.check(`tool ${t.name} has a description of useful length`, (t.description ?? '').length > 40);
@@ -231,9 +231,9 @@ async function live() {
   R.check('lospec: unknown slug gives an empty result, not an error', !lospec.isError && lospec.data?.results?.length === 0, lospec.text.slice(0, 200));
 
   // search_inspiration with every kind
-  const kinds = ['screens', 'flows', 'websites', 'components', 'images', 'styles', 'icons', 'fonts', 'palettes', 'code-components', 'design-systems', 'any'];
+  const kinds = ['screens', 'flows', 'websites', 'components', 'images', 'styles', 'icons', 'fonts', 'palettes', 'code-components', 'design-systems', '3d-assets', 'any'];
   for (const kind of kinds) {
-    const res = await call('search_inspiration', { query: kind === 'palettes' ? 'pico-8' : kind === 'icons' ? 'shopping cart' : kind === 'images' ? 'coworking office' : 'date picker', kind, limit: kind === 'icons' ? 8 : 5 });
+    const res = await call('search_inspiration', { query: kind === 'palettes' ? 'pico-8' : kind === 'icons' ? 'shopping cart' : kind === 'images' ? 'coworking office' : kind === '3d-assets' ? 'wood' : 'date picker', kind, limit: kind === 'icons' ? 8 : 5 });
     keep(inspectResults(`search_inspiration kind=${kind}`, res));
     const wrongKind = (res.data?.results ?? []).filter((i) => kind !== 'any' && i.kind !== kind);
     R.check(`search_inspiration kind=${kind}: results have the requested kind`, wrongKind.length === 0, wrongKind.map((i) => i.kind).join(','));

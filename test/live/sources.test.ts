@@ -23,6 +23,8 @@ const CASES: Array<{ id: string; kind: Kind; query: string; params?: Record<stri
   { id: 'wikimedia', kind: 'images', query: 'sunset' },
   { id: 'artic', kind: 'images', query: 'poster' },
   { id: 'met', kind: 'images', query: 'poster' },
+  { id: 'clevelandart', kind: 'images', query: 'poster' },
+  { id: 'polyhaven', kind: '3d-assets', query: 'brick' },
   { id: 'shadcn', kind: 'code-components', query: 'button' },
   { id: 'magicui', kind: 'code-components', query: 'marquee' },
   { id: 'aceternity', kind: 'code-components', query: 'spotlight' },

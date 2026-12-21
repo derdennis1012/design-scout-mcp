@@ -21,7 +21,7 @@
 </p>
 
 > **Unofficial, not affiliated.** This project is not affiliated with, endorsed by or sponsored by any of the sources it
-> uses (Unsplash, Pexels, Pixabay, Openverse, Wikimedia, Art Institute of Chicago, The Met, Iconify, Fontsource, Google Fonts, Fontshare, shadcn/ui, Magic UI,
+> uses (Unsplash, Pexels, Pixabay, Openverse, Wikimedia, Art Institute of Chicago, The Met, Cleveland Museum of Art, Poly Haven, Iconify, Fontsource, Google Fonts, Fontshare, shadcn/ui, Magic UI,
 > Aceternity UI, 21st.dev, Figma, Refero, Siteinspire, Lazyweb, Are.na, Land-book, Dribbble, Mobbin and others). All names
 > belong to their owners.
 
@@ -105,13 +105,14 @@ node dist/src/index.js
 | flows | Refero (token), Mobbin (own MCP) |
 | websites | Refero (token), Siteinspire (sign-in), One Page Love (n/a), Land-book (opt-in) |
 | components | The Component Gallery, Material Design 3, Figma (your team library) (token) |
-| images | Unsplash (key), Pexels (key), Pixabay (key), Openverse, Wikimedia Commons, Art Institute of Chicago, The Metropolitan Museum of Art (Open Access), Are.na (token), Dribbble (links only) |
+| images | Unsplash (key), Pexels (key), Pixabay (key), Openverse, Wikimedia Commons, Art Institute of Chicago, The Metropolitan Museum of Art (Open Access), Cleveland Museum of Art (Open Access), Are.na (token), Dribbble (links only) |
 | styles | Refero (token), Figma (your team library) (token) |
 | icons | 21st.dev (key), Iconify |
 | fonts | Fontsource, Google Fonts, Fontshare |
 | palettes | Lospec Palette List, Local palette generator, Colormind (opt-in) |
 | code-components | shadcn/ui and registries, Magic UI, Aceternity UI, 21st.dev (key) |
 | design-systems | Material Design 3, Design system docs (llms.txt), UXPin Adele directory |
+| 3d-assets | Poly Haven |
 <!-- sources:end -->
 
 The full reference per source (access, license notes, terms, rate limits, links) is generated into
@@ -127,7 +128,7 @@ configuration are disabled until you set it and show up with a hint in `list_sou
 | `list_sources` | Shows every design inspiration source with its status (active, disabled, unavailable, link-only, external), what it provides, which environment variable configures it and how to set it up. |
 | `search_inspiration` | Searches all active sources in parallel for design inspiration and returns one unified list. |
 | `search_components` | Finds examples and guidelines for a UI component (for example "date picker", "combobox", "empty state") across design systems: The Component Gallery and Material Design 3, plus your Figma library if FIGMA_TOKEN and FIGMA_TEAM_ID are set. |
-| `search_images` | Searches photos and image blocks: Openverse, Wikimedia Commons, the Art Institute of Chicago and The Met (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). |
+| `search_images` | Searches photos and image blocks: Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met and the Cleveland Museum of Art (no key), Unsplash, Pexels and Pixabay (keys), Are.na (token). |
 | `track_image_use` | Required by the Unsplash API guidelines: call this when a photo from search_images is actually used (inserted into a design or downloaded), not for mere previews. |
 | `get_item` | Fetches full details for one result by id. |
 | `arena_channel_contents` | Lists the blocks of one public Are.na channel (slug or id, for example "arena-influences"). |
@@ -141,6 +142,7 @@ configuration are disabled until you set it and show up with a hint in `list_sou
 | `search_code_components` | Searches code components: shadcn/ui (and third-party shadcn registries from the official directory), Magic UI, Aceternity UI (metadata only, no code) and 21st.dev (key). |
 | `get_code_component` | Returns files, dependencies, license and install command of one component. |
 | `search_design_systems` | Finds design systems and their documentation: Carbon, Atlassian, Ant Design, Base UI, Chakra UI, Mantine, HeroUI (their llms.txt), Material Design 3 and the UXPin Adele directory of about 100 systems. |
+| `search_3d_assets` | Finds CC0 3D models, PBR textures and HDRIs on Poly Haven by name, tag or category (for example "brick", "armchair", "sunset"). |
 | `figma_file_components` | Lists the published components of one Figma file you can access (FIGMA_TOKEN). |
 <!-- tools:end -->
 

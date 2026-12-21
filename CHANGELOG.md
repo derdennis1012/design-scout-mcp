@@ -10,6 +10,9 @@ All notable changes to this project are documented here. The format follows
 
 - Sources: Art Institute of Chicago (`artic`) and The Metropolitan Museum of Art Open Access (`met`), both keyless
   and limited to public-domain (CC0) works with an image. They answer `search_images` and `search_inspiration`.
+- Sources: Cleveland Museum of Art Open Access (`clevelandart`, keyless, CC0 items with an image, license checked per item)
+  and Poly Haven (`polyhaven`, keyless, CC0 HDRIs, PBR textures and 3D models). Poly Haven comes with a new kind
+  `3d-assets` and the tool `search_3d_assets`; it is not part of `kind: "any"`.
 - Project website (`site/`, Vite) on GitHub Pages, generated from the adapter metadata and the tool definitions.
 - Brand assets (`assets/brand`: logo light and dark, mark, 512 px icon, 1280x640 social preview) and screenshots rendered
   from real tool output (`assets/screenshots`, `scripts/screenshots`).

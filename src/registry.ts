@@ -2,6 +2,7 @@ import { aceternity } from './adapters/aceternity.js';
 import { adele } from './adapters/adele.js';
 import { arena } from './adapters/arena.js';
 import { artic } from './adapters/artic.js';
+import { clevelandart } from './adapters/clevelandart.js';
 import { colormind } from './adapters/colormind.js';
 import { componentgallery } from './adapters/componentgallery.js';
 import { designsystems } from './adapters/designsystems.js';
@@ -23,6 +24,7 @@ import { onepagelove } from './adapters/onepagelove.js';
 import { openverse } from './adapters/openverse.js';
 import { pexels } from './adapters/pexels.js';
 import { pixabay } from './adapters/pixabay.js';
+import { polyhaven } from './adapters/polyhaven.js';
 import { refero } from './adapters/refero.js';
 import { shadcn } from './adapters/shadcn.js';
 import { siteinspire } from './adapters/siteinspire.js';
@@ -42,6 +44,7 @@ export const ADAPTERS: Adapter[] = [
   wikimedia,
   artic,
   met,
+  clevelandart,
   arena,
   dribbble,
   // screens, flows, websites
@@ -62,6 +65,8 @@ export const ADAPTERS: Adapter[] = [
   magicui,
   aceternity,
   twentyfirst,
+  // 3D assets
+  polyhaven,
   // icons, fonts, palettes
   iconify,
   fontsource,

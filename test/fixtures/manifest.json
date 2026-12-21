@@ -11,6 +11,12 @@
     "http_status": 200,
     "trimmed": true
   },
+  "clevelandart-search.json": {
+    "url": "https://openaccess-api.clevelandart.org/api/artworks/?q=poster&cc0&has_image=1&limit=5&fields=id,title,url,images,creators,creation_date,share_license_status,culture,type",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": false
+  },
   "colormind-result.json": {
     "url": "https://colormind.io/api/ (POST)",
     "recorded_at": "2026-12-02",
@@ -116,6 +122,12 @@
   "openverse-images.json": {
     "url": "https://api.openverse.org/v1/images/?q=sunset&page_size=6&license_type=commercial",
     "recorded_at": "2026-12-02",
+    "http_status": 200,
+    "trimmed": true
+  },
+  "polyhaven-assets.json": {
+    "url": "https://api.polyhaven.com/assets?t=all",
+    "recorded_at": "2026-12-21",
     "http_status": 200,
     "trimmed": true
   },

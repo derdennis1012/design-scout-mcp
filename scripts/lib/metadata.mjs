@@ -22,7 +22,7 @@ export const ACCESS_LABEL = {
   unavailable: 'not available',
 };
 
-export const KIND_ORDER = ['screens', 'flows', 'websites', 'components', 'images', 'styles', 'icons', 'fonts', 'palettes', 'code-components', 'design-systems'];
+export const KIND_ORDER = ['screens', 'flows', 'websites', 'components', 'images', 'styles', 'icons', 'fonts', 'palettes', 'code-components', 'design-systems', '3d-assets'];
 
 export async function loadMetadata() {
   const registryPath = join(root, 'dist', 'src', 'registry.js');

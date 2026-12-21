@@ -16,6 +16,7 @@ Results always carry the source, the original link and an attribution line. Add 
 | Wikimedia Commons (`wikimedia`) | images | no key | - | [docs](https://commons.wikimedia.org/w/api.php) |
 | Art Institute of Chicago (`artic`) | images | no key | - | [docs](https://api.artic.edu/docs/) |
 | The Metropolitan Museum of Art (Open Access) (`met`) | images | no key | - | [docs](https://metmuseum.github.io/) |
+| Cleveland Museum of Art (Open Access) (`clevelandart`) | images | no key | - | [docs](https://openaccess-api.clevelandart.org/) |
 | Are.na (`arena`) | images | token | `ARENA_TOKEN` | [docs](https://www.are.na/developers) |
 | Dribbble (`dribbble`) | images | links only | `DRIBBBLE_ACCESS_TOKEN` | [docs](https://developer.dribbble.com/v2/) |
 | Refero (`refero`) | screens, flows, websites, styles | token | `REFERO_TOKEN` | [docs](https://doc.refero.design/mcp/getting-started.md) |
@@ -33,6 +34,7 @@ Results always carry the source, the original link and an attribution line. Add 
 | Magic UI (`magicui`) | code-components | no key | - | [docs](https://magicui.design/docs) |
 | Aceternity UI (`aceternity`) | code-components | no key | - | [docs](https://ui.aceternity.com/components) |
 | 21st.dev (`21st`) | code-components, icons | API key | `TWENTYFIRST_API_KEY` | [docs](https://21st.dev/mcp) |
+| Poly Haven (`polyhaven`) | 3d-assets | no key | - | [docs](https://github.com/Poly-Haven/Public-API) |
 | Iconify (`iconify`) | icons | no key | - | [docs](https://iconify.design/docs/api/) |
 | Fontsource (`fontsource`) | fonts | no key | - | [docs](https://fontsource.org/docs/api/introduction) |
 | Google Fonts (`googlefonts`) | fonts | no key | - | [docs](https://fonts.google.com/) |
@@ -50,13 +52,14 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **flows**: `refero`, `mobbin`
 - **websites**: `refero`, `siteinspire`, `onepagelove`, `landbook`
 - **components**: `component.gallery`, `material3`, `figma`
-- **images**: `unsplash`, `pexels`, `pixabay`, `openverse`, `wikimedia`, `artic`, `met`, `arena`, `dribbble`
+- **images**: `unsplash`, `pexels`, `pixabay`, `openverse`, `wikimedia`, `artic`, `met`, `clevelandart`, `arena`, `dribbble`
 - **styles**: `refero`, `figma`
 - **icons**: `21st`, `iconify`
 - **fonts**: `fontsource`, `googlefonts`, `fontshare`
 - **palettes**: `lospec`, `local-palettes`, `colormind`
 - **code-components**: `shadcn`, `magicui`, `aceternity`, `21st`
 - **design-systems**: `material3`, `design-system-docs`, `adele`
+- **3d-assets**: `polyhaven`
 
 `search_inspiration` with `kind: "any"` covers screens, flows, websites, components, images and styles. The other kinds are searched with their own tools or an explicit `kind`.
 
@@ -150,6 +153,16 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **Rate limits:** Documented limit: 80 requests per second. One search makes one search request plus up to 36 object lookups, six at a time, and stops as soon as enough results are found. Cached in memory for 3 minutes.
 - **Terms:** https://www.metmuseum.org/about-the-met/policies-and-documents/open-access
 - **Documentation:** https://metmuseum.github.io/
+
+### Cleveland Museum of Art (Open Access) (`clevelandart`)
+
+- **Kinds:** images
+- **Access:** no key. Official Cleveland Museum of Art Open Access API, no key. The search is restricted to CC0 items that have an image, and every item is checked for share_license_status CC0 again. One request returns hits, license, image links and the page.
+- **Configuration:** none
+- **License and content:** Items with share_license_status CC0 are in the public domain (CC0 1.0, https://www.clevelandart.org/open-access). Only those with an image are returned; images are links to openaccess-cdn.clevelandart.org, nothing is downloaded or stored. Artist, title and the museum are part of the attribution.
+- **Rate limits:** No limit is published. One request per search, at most one per second, results cached in memory for 3 minutes.
+- **Terms:** https://www.clevelandart.org/open-access
+- **Documentation:** https://openaccess-api.clevelandart.org/
 
 ### Are.na (`arena`)
 
@@ -321,6 +334,16 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **Rate limits:** Free plan: search is free, only 2 component code retrievals per day (per the 21st llms.txt). Not verified against the live service (needs a key).
 - **Terms:** https://21st.dev/terms
 - **Documentation:** https://21st.dev/mcp
+
+### Poly Haven (`polyhaven`)
+
+- **Kinds:** 3d-assets
+- **Access:** no key. Official Poly Haven public API, no key. The catalog (HDRIs, PBR textures and 3D models) comes in one answer and is filtered locally by name, tags and categories. The API terms ask for an identifying User-Agent, which every request carries, and for a visible credit, which is part of every attribution.
+- **Configuration:** none
+- **License and content:** Every asset is CC0 1.0 (https://polyhaven.com/license), commercial use included. Results are metadata, a preview image link and the asset page; no asset files are downloaded or stored. The API terms ask that products showing live API content say where it comes from, so every result names Poly Haven and the authors.
+- **Rate limits:** No limit is published. One request fetches the catalog (about 2.5 MB), it is cached in memory for 3 minutes, so repeated searches do not call the API again.
+- **Terms:** https://github.com/Poly-Haven/Public-API/blob/master/ToS.md
+- **Documentation:** https://github.com/Poly-Haven/Public-API
 
 ### Iconify (`iconify`)
 

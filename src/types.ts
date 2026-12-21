@@ -9,7 +9,8 @@ export type Kind =
   | 'fonts'
   | 'palettes'
   | 'code-components'
-  | 'design-systems';
+  | 'design-systems'
+  | '3d-assets';
 
 /** Kinds that `kind: "any"` covers. The newer kinds have to be requested explicitly. */
 export const ANY_KINDS: readonly Kind[] = ['screens', 'flows', 'websites', 'components', 'images', 'styles'];

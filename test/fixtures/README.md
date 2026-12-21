@@ -33,6 +33,7 @@ documentation and were written on 2026-12-02; the mappers ignore unknown fields.
 | --- | --- | --- | --- |
 | `aceternity-components.json` | https://ui.aceternity.com/api/components | 2026-12-02 | yes |
 | `artic-search.json` | https://api.artic.edu/api/v1/artworks/search?q=poster&query[bool][filter][0][term][is_public_domain]=true&query[bool][filter][1][exists][field]=image_id&limit=5&fields=id,title,artist_display,date_display,image_id,is_public_domain,thumbnail,style_titles,classification_titles,api_link | 2026-12-21 | yes |
+| `clevelandart-search.json` | https://openaccess-api.clevelandart.org/api/artworks/?q=poster&cc0&has_image=1&limit=5&fields=id,title,url,images,creators,creation_date,share_license_status,culture,type | 2026-12-21 | no |
 | `colormind-result.json` | https://colormind.io/api/ (POST) | 2026-12-02 | no |
 | `fontshare-search.json` | https://api.fontshare.com/v2/fonts?q=satoshi | 2026-12-02 | yes |
 | `fontsource-fonts.json` | https://api.fontsource.org/v1/fonts | 2026-12-02 | yes |
@@ -51,6 +52,7 @@ documentation and were written on 2026-12-02; the mappers ignore unknown fields.
 | `met-search.json` | https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=poster&hasImages=true&isPublicDomain=true | 2026-12-21 | yes |
 | `openverse-images-mixed.json` | https://api.openverse.org/v1/images/?q=sunset&page_size=3 | 2026-12-02 | no |
 | `openverse-images.json` | https://api.openverse.org/v1/images/?q=sunset&page_size=6&license_type=commercial | 2026-12-02 | yes |
+| `polyhaven-assets.json` | https://api.polyhaven.com/assets?t=all | 2026-12-21 | yes |
 | `shadcn-button.json` | https://ui.shadcn.com/r/styles/new-york-v4/button.json | 2026-12-02 | no |
 | `shadcn-index.json` | https://ui.shadcn.com/r/index.json | 2026-12-02 | yes |
 | `shadcn-registries.json` | https://ui.shadcn.com/r/registries.json | 2026-12-02 | yes |

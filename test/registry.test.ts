@@ -74,6 +74,8 @@ test('list_sources covers every planned source with an honest state', () => {
     wikimedia: 'active',
     artic: 'active',
     met: 'active',
+    clevelandart: 'active',
+    polyhaven: 'active',
     arena: 'disabled',
     dribbble: 'link-only',
     refero: 'disabled',
