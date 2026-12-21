@@ -37,7 +37,9 @@ Results always carry the source, the original link and an attribution line. Add 
 | Aceternity UI (`aceternity`) | code-components | no key | - | [docs](https://ui.aceternity.com/components) |
 | 21st.dev (`21st`) | code-components, icons | API key | `TWENTYFIRST_API_KEY` | [docs](https://21st.dev/mcp) |
 | Poly Haven (`polyhaven`) | 3d-assets | no key | - | [docs](https://github.com/Poly-Haven/Public-API) |
+| OpenMoji (open-source emoji) (`openmoji`) | emoji | no key | - | [docs](https://github.com/hfg-gmuend/openmoji#readme) |
 | Iconify (`iconify`) | icons | no key | - | [docs](https://iconify.design/docs/api/) |
+| SVGL (brand and product logos) (`svgl`) | icons | no key | - | [docs](https://svgl.app/docs/api) |
 | Fontsource (`fontsource`) | fonts | no key | - | [docs](https://fontsource.org/docs/api/introduction) |
 | Google Fonts (`googlefonts`) | fonts | no key | - | [docs](https://fonts.google.com/) |
 | Fontshare (`fontshare`) | fonts | no key | - | [docs](https://www.fontshare.com/) |
@@ -56,12 +58,13 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **components**: `component.gallery`, `material3`, `figma`
 - **images**: `unsplash`, `pexels`, `pixabay`, `openverse`, `wikimedia`, `artic`, `met`, `clevelandart`, `rijksmuseum`, `nasa`, `arena`, `dribbble`
 - **styles**: `refero`, `figma`
-- **icons**: `21st`, `iconify`
+- **icons**: `21st`, `iconify`, `svgl`
 - **fonts**: `fontsource`, `googlefonts`, `fontshare`
 - **palettes**: `lospec`, `local-palettes`, `colormind`
 - **code-components**: `shadcn`, `magicui`, `aceternity`, `21st`
 - **design-systems**: `material3`, `design-system-docs`, `adele`
 - **3d-assets**: `polyhaven`
+- **emoji**: `openmoji`
 
 `search_inspiration` with `kind: "any"` covers screens, flows, websites, components, images and styles. The other kinds are searched with their own tools or an explicit `kind`.
 
@@ -367,6 +370,16 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **Terms:** https://github.com/Poly-Haven/Public-API/blob/master/ToS.md
 - **Documentation:** https://github.com/Poly-Haven/Public-API
 
+### OpenMoji (open-source emoji) (`openmoji`)
+
+- **Kinds:** emoji
+- **Access:** no key. Static OpenMoji index from the public jsDelivr npm CDN (no key). The index of about 4,500 entries is fetched once and filtered locally by name, tags and group; skin-tone variants are left out (the base emoji stands for them).
+- **Configuration:** none
+- **License and content:** OpenMoji graphics are CC BY-SA 4.0: credit "All emojis designed by OpenMoji, the open-source emoji and icon project" plus the license, and share adaptations under the same license (ShareAlike, flagged on every result). The designer of each emoji is named where the index states one. Results are links to the SVG and the OpenMoji page; nothing is downloaded.
+- **Rate limits:** No limit applies to the static CDN files. The index is cached in memory for 3 minutes, so repeated searches do not fetch it again; robots.txt is respected.
+- **Terms:** https://github.com/hfg-gmuend/openmoji/blob/master/LICENSE.md
+- **Documentation:** https://github.com/hfg-gmuend/openmoji#readme
+
 ### Iconify (`iconify`)
 
 - **Kinds:** icons
@@ -376,6 +389,16 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **Rate limits:** No documented limit for normal use; robots.txt and Content-Signals respected, at most one request per 300 ms.
 - **Terms:** https://iconify.design/docs/api/
 - **Documentation:** https://iconify.design/docs/api/
+
+### SVGL (brand and product logos) (`svgl`)
+
+- **Kinds:** icons
+- **Access:** no key. Official public SVGL API (no key), about 900 brand and product logos with light and dark variants and wordmarks. The search runs on the server. Complements the brand sets of Iconify with multi-color official logos.
+- **Configuration:** none
+- **License and content:** The SVGL repository is MIT licensed, but that does not grant any right to the brands. Every logo remains a trademark of its owner: results link the brand site and, where SVGL knows it, the brand guidelines, and carry a trademark notice. Only links to the SVG files are returned, nothing is downloaded.
+- **Rate limits:** The API is free and needs no authentication; only an abuse rate limit exists and caching for a few minutes is recommended. robots.txt and Content-Signals are respected, at most one request per 300 ms, answers are cached in memory for 3 minutes.
+- **Terms:** https://github.com/pheralb/svgl/blob/main/LICENSE
+- **Documentation:** https://svgl.app/docs/api
 
 ### Fontsource (`fontsource`)
 

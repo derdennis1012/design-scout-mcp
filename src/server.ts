@@ -4,6 +4,7 @@ import { arenaChannelContents } from './adapters/arena.js';
 import { dribbbleMyShots, dribbbleSearchLink } from './adapters/dribbble.js';
 import { figmaFileComponents } from './adapters/figma.js';
 import { getIconSvg } from './adapters/iconify.js';
+import { OPENMOJI_GROUPS } from './adapters/openmoji.js';
 import { getMagicUiComponent } from './adapters/magicui.js';
 import { getShadcnComponent } from './adapters/shadcn.js';
 import { get21stComponent } from './adapters/twentyfirst.js';
@@ -72,10 +73,10 @@ export function createServer(ctx: Context): McpServer {
     {
       title: 'Search design inspiration',
       description:
-        'Searches all active sources in parallel for design inspiration and returns one unified list. Every result has source, title, original url, image_url, attribution and tags. Always credit the source and attribution when you show a result. Errors of single sources are reported per source and never fail the call.' + FOREIGN + ' kind: screens (app and web UI screens), flows (multi-step journeys), websites, components (design system examples), images (photos and moodboards), styles, icons, fonts, palettes, code-components, design-systems, 3d-assets, or any. any covers screens, flows, websites, components, images and styles; ask for the other kinds explicitly (or use search_icons, search_fonts, search_palettes, search_code_components, search_design_systems, search_3d_assets).',
+        'Searches all active sources in parallel for design inspiration and returns one unified list. Every result has source, title, original url, image_url, attribution and tags. Always credit the source and attribution when you show a result. Errors of single sources are reported per source and never fail the call.' + FOREIGN + ' kind: screens (app and web UI screens), flows (multi-step journeys), websites, components (design system examples), images (photos and moodboards), styles, icons, fonts, palettes, code-components, design-systems, 3d-assets, emoji, or any. any covers screens, flows, websites, components, images and styles; ask for the other kinds explicitly (or use search_icons, search_fonts, search_palettes, search_code_components, search_design_systems, search_3d_assets, search_emoji).',
       inputSchema: {
         query: z.string().min(2).max(MAX_QUERY).describe('What to look for, for example "pricing page annual toggle" or "date picker".'),
-        kind: z.enum(['screens', 'flows', 'websites', 'components', 'images', 'styles', 'icons', 'fonts', 'palettes', 'code-components', 'design-systems', '3d-assets', 'any']).default('any'),
+        kind: z.enum(['screens', 'flows', 'websites', 'components', 'images', 'styles', 'icons', 'fonts', 'palettes', 'code-components', 'design-systems', '3d-assets', 'emoji', 'any']).default('any'),
         sources,
         limit,
         platform,
@@ -245,7 +246,7 @@ export function createServer(ctx: Context): McpServer {
     {
       title: 'Search icons',
       description:
-        'Searches open-source icon sets through Iconify (Lucide, Tabler, Heroicons, Phosphor, Material Symbols, Simple Icons and 200 more). Each result has the icon id ("lucide:arrow-right"), license and author in attribution; use get_icon_svg for the SVG. Brand-logo sets (for example Simple Icons) carry a trademark notice: the file license does not cover the brand.' + FOREIGN,
+        'Searches open-source icon sets through Iconify (Lucide, Tabler, Heroicons, Phosphor, Material Symbols, Simple Icons and 200 more) and brand and product logos through SVGL (light and dark variants). Each result has the icon id ("lucide:arrow-right"), license and author in attribution; use get_icon_svg for the SVG. Brand logos (Iconify brand sets, SVGL) carry a trademark notice: the file license does not cover the brand. SVGL results link to SVG files; get_icon_svg only serves Iconify icons.' + FOREIGN,
       inputSchema: {
         query: z.string().min(2).max(MAX_QUERY).describe('Icon name or concept, for example "arrow right" or "github".'),
         limit,
@@ -437,6 +438,29 @@ export function createServer(ctx: Context): McpServer {
     async (args) => {
       try {
         return json(await fanOut({ query: args.query, kind: '3d-assets', limit: args.limit, category: args.asset_type }, ctx, args.sources));
+      } catch (err) {
+        return failure(err);
+      }
+    },
+  );
+
+  server.registerTool(
+    'search_emoji',
+    {
+      title: 'Search emoji',
+      description:
+        'Finds open-source emoji on OpenMoji by name, keyword or group (for example "heart", "rocket", "flag germany"). Returns the SVG link, the OpenMoji page, the designer and the license (CC BY-SA 4.0, ShareAlike: credit OpenMoji and share adaptations under the same license); metadata and links only, never files. Skin-tone variants are left out.' + FOREIGN,
+      inputSchema: {
+        query: z.string().min(2).max(MAX_QUERY).describe('Words that must all appear in the name, keywords or group, for example "party face" or "bicycle".'),
+        group: z.enum(OPENMOJI_GROUPS).optional().describe('Restrict the search to one emoji group.'),
+        limit,
+        sources,
+      },
+      annotations: readOnly,
+    },
+    async (args) => {
+      try {
+        return json(await fanOut({ query: args.query, kind: 'emoji', limit: args.limit, category: args.group }, ctx, args.sources));
       } catch (err) {
         return failure(err);
       }

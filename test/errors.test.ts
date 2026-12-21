@@ -15,7 +15,9 @@ import { clevelandart } from '../src/adapters/clevelandart.js';
 import { met } from '../src/adapters/met.js';
 import { nasa } from '../src/adapters/nasa.js';
 import { rijksmuseum } from '../src/adapters/rijksmuseum.js';
+import { openmoji } from '../src/adapters/openmoji.js';
 import { polyhaven } from '../src/adapters/polyhaven.js';
+import { svgl } from '../src/adapters/svgl.js';
 import { openverse } from '../src/adapters/openverse.js';
 import { pexels } from '../src/adapters/pexels.js';
 import { pixabay } from '../src/adapters/pixabay.js';
@@ -54,6 +56,8 @@ const CASES: Case[] = [
   { adapter: nasa, kind: 'images' },
   { adapter: rijksmuseum, kind: 'images' },
   { adapter: polyhaven, kind: '3d-assets' },
+  { adapter: svgl, kind: 'icons' },
+  { adapter: openmoji, kind: 'emoji' },
 ];
 
 const run = (c: Case, net: ReturnType<typeof fakeNet>) => c.adapter.search!({ query: 'test', kind: c.kind, limit: 5 }, makeCtx(c.env ?? {}, net));
@@ -108,6 +112,7 @@ test('an empty but valid answer gives an empty result, not an error', async () =
     [CASES.find((c) => c.adapter === clevelandart)!, '{"data":[]}'],
     [CASES.find((c) => c.adapter === nasa)!, '{"collection":{"items":[]}}'],
     [CASES.find((c) => c.adapter === rijksmuseum)!, '{"orderedItems":[]}'],
+    [CASES.find((c) => c.adapter === svgl)!, '[]'],
   ];
   for (const [c, body] of empty) {
     const items = await run(c, fakeNet({ 'https://': { body } }));

@@ -119,6 +119,12 @@
     "http_status": 200,
     "trimmed": false
   },
+  "openmoji-index.json": {
+    "url": "https://cdn.jsdelivr.net/npm/openmoji@latest/data/openmoji.json",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": true
+  },
   "openverse-images-mixed.json": {
     "url": "https://api.openverse.org/v1/images/?q=sunset&page_size=3",
     "recorded_at": "2026-12-02",
@@ -178,6 +184,18 @@
     "recorded_at": "2026-12-02",
     "http_status": 200,
     "trimmed": true
+  },
+  "svgl-search-google.json": {
+    "url": "https://api.svgl.app?search=google&limit=3",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": false
+  },
+  "svgl-search.json": {
+    "url": "https://api.svgl.app?search=github",
+    "recorded_at": "2026-12-21",
+    "http_status": 200,
+    "trimmed": false
   },
   "wikimedia-search.json": {
     "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=sunset%20filetype:bitmap%7Cdrawing&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=300&maxlag=5",

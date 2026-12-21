@@ -27,6 +27,8 @@ const CASES: Array<{ id: string; kind: Kind; query: string; params?: Record<stri
   { id: 'nasa', kind: 'images', query: 'nebula' },
   { id: 'rijksmuseum', kind: 'images', query: 'windmill' },
   { id: 'polyhaven', kind: '3d-assets', query: 'brick' },
+  { id: 'svgl', kind: 'icons', query: 'github' },
+  { id: 'openmoji', kind: 'emoji', query: 'heart' },
   { id: 'shadcn', kind: 'code-components', query: 'button' },
   { id: 'magicui', kind: 'code-components', query: 'marquee' },
   { id: 'aceternity', kind: 'code-components', query: 'spotlight' },

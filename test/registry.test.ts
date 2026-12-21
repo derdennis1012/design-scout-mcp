@@ -78,6 +78,8 @@ test('list_sources covers every planned source with an honest state', () => {
     nasa: 'active',
     rijksmuseum: 'active',
     polyhaven: 'active',
+    openmoji: 'active',
+    svgl: 'active',
     arena: 'disabled',
     dribbble: 'link-only',
     refero: 'disabled',

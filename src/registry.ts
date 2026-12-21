@@ -25,11 +25,13 @@ import { onepagelove } from './adapters/onepagelove.js';
 import { openverse } from './adapters/openverse.js';
 import { pexels } from './adapters/pexels.js';
 import { pixabay } from './adapters/pixabay.js';
+import { openmoji } from './adapters/openmoji.js';
 import { polyhaven } from './adapters/polyhaven.js';
 import { refero } from './adapters/refero.js';
 import { rijksmuseum } from './adapters/rijksmuseum.js';
 import { shadcn } from './adapters/shadcn.js';
 import { siteinspire } from './adapters/siteinspire.js';
+import { svgl } from './adapters/svgl.js';
 import { twentyfirst } from './adapters/twentyfirst.js';
 import { unsplash } from './adapters/unsplash.js';
 import { wikimedia } from './adapters/wikimedia.js';
@@ -71,8 +73,11 @@ export const ADAPTERS: Adapter[] = [
   twentyfirst,
   // 3D assets
   polyhaven,
+  // emoji
+  openmoji,
   // icons, fonts, palettes
   iconify,
+  svgl,
   fontsource,
   googlefonts,
   fontshare,

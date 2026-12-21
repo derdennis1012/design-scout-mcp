@@ -16,6 +16,10 @@ All notable changes to this project are documented here. The format follows
 - Sources: NASA Image and Video Library (`nasa`, keyless, license "generally public domain", credit in the attribution,
   tag `check rights` for non-NASA credits) and the Rijksmuseum (`rijksmuseum`, keyless, Linked Art search plus resolver,
   only images with a Public Domain Mark or CC0 rights statement).
+- Sources: SVGL (`svgl`, keyless, about 900 brand and product logos with light and dark variants and wordmarks; answers
+  `search_icons`, every result carries a trademark notice and the brand guidelines link where known) and OpenMoji
+  (`openmoji`, keyless, CC BY-SA 4.0 emoji filtered locally from the static index; ShareAlike and the designer are in
+  every attribution). OpenMoji comes with a new kind `emoji` and the tool `search_emoji`; it is not part of `kind: "any"`.
 - Project website (`site/`, Vite) on GitHub Pages, generated from the adapter metadata and the tool definitions.
 - Brand assets (`assets/brand`: logo light and dark, mark, 512 px icon, 1280x640 social preview) and screenshots rendered
   from real tool output (`assets/screenshots`, `scripts/screenshots`).

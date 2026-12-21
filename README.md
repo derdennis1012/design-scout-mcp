@@ -21,7 +21,7 @@
 </p>
 
 > **Unofficial, not affiliated.** This project is not affiliated with, endorsed by or sponsored by any of the sources it
-> uses (Unsplash, Pexels, Pixabay, Openverse, Wikimedia, Art Institute of Chicago, The Met, Cleveland Museum of Art, Rijksmuseum, NASA, Poly Haven, Iconify, Fontsource, Google Fonts, Fontshare, shadcn/ui, Magic UI,
+> uses (Unsplash, Pexels, Pixabay, Openverse, Wikimedia, Art Institute of Chicago, The Met, Cleveland Museum of Art, Rijksmuseum, NASA, Poly Haven, SVGL, OpenMoji, Iconify, Fontsource, Google Fonts, Fontshare, shadcn/ui, Magic UI,
 > Aceternity UI, 21st.dev, Figma, Refero, Siteinspire, Lazyweb, Are.na, Land-book, Dribbble, Mobbin and others). All names
 > belong to their owners.
 
@@ -107,12 +107,13 @@ node dist/src/index.js
 | components | The Component Gallery, Material Design 3, Figma (your team library) (token) |
 | images | Unsplash (key), Pexels (key), Pixabay (key), Openverse, Wikimedia Commons, Art Institute of Chicago, The Metropolitan Museum of Art (Open Access), Cleveland Museum of Art (Open Access), Rijksmuseum (Linked Art search), NASA Image and Video Library, Are.na (token), Dribbble (links only) |
 | styles | Refero (token), Figma (your team library) (token) |
-| icons | 21st.dev (key), Iconify |
+| icons | 21st.dev (key), Iconify, SVGL (brand and product logos) |
 | fonts | Fontsource, Google Fonts, Fontshare |
 | palettes | Lospec Palette List, Local palette generator, Colormind (opt-in) |
 | code-components | shadcn/ui and registries, Magic UI, Aceternity UI, 21st.dev (key) |
 | design-systems | Material Design 3, Design system docs (llms.txt), UXPin Adele directory |
 | 3d-assets | Poly Haven |
+| emoji | OpenMoji (open-source emoji) |
 <!-- sources:end -->
 
 The full reference per source (access, license notes, terms, rate limits, links) is generated into
@@ -134,7 +135,7 @@ configuration are disabled until you set it and show up with a hint in `list_sou
 | `arena_channel_contents` | Lists the blocks of one public Are.na channel (slug or id, for example "arena-influences"). |
 | `dribbble_search_link` | Returns a Dribbble search URL to open in a browser. |
 | `dribbble_my_shots` | Lists your own shots through the official Dribbble API v2. |
-| `search_icons` | Searches open-source icon sets through Iconify (Lucide, Tabler, Heroicons, Phosphor, Material Symbols, Simple Icons and 200 more). |
+| `search_icons` | Searches open-source icon sets through Iconify (Lucide, Tabler, Heroicons, Phosphor, Material Symbols, Simple Icons and 200 more) and brand and product logos through SVGL (light and dark variants). |
 | `get_icon_svg` | Returns the SVG markup of one Iconify icon with its license, author and attribution (and a brand notice for logo sets). |
 | `search_fonts` | Searches fonts in Fontsource, Google Fonts (metadata) and Fontshare. |
 | `search_palettes` | Finds color palettes: a Lospec palette by name (for example "pico-8"; get-by-name only, there is no search), schemes computed locally when the query contains a hex color (for example "#3366ff"), and Colormind palettes if enabled (non-commercial only). |
@@ -143,6 +144,7 @@ configuration are disabled until you set it and show up with a hint in `list_sou
 | `get_code_component` | Returns files, dependencies, license and install command of one component. |
 | `search_design_systems` | Finds design systems and their documentation: Carbon, Atlassian, Ant Design, Base UI, Chakra UI, Mantine, HeroUI (their llms.txt), Material Design 3 and the UXPin Adele directory of about 100 systems. |
 | `search_3d_assets` | Finds CC0 3D models, PBR textures and HDRIs on Poly Haven by name, tag or category (for example "brick", "armchair", "sunset"). |
+| `search_emoji` | Finds open-source emoji on OpenMoji by name, keyword or group (for example "heart", "rocket", "flag germany"). |
 | `figma_file_components` | Lists the published components of one Figma file you can access (FIGMA_TOKEN). |
 <!-- tools:end -->
 

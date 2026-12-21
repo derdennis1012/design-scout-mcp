@@ -5,7 +5,7 @@ What has and has not been verified against the live services, and quirks of indi
 ## Honest status
 
 Verified against the live service on 2026-12-02 (see `npm run test:live`): Iconify, Fontsource, Google Fonts metadata,
-Fontshare, Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met, the Cleveland Museum of Art, the Rijksmuseum, NASA, Poly Haven, shadcn/ui and its registry directory, Magic UI, Aceternity UI index, Lospec,
+Fontshare, Openverse, Wikimedia Commons, the Art Institute of Chicago, The Met, the Cleveland Museum of Art, the Rijksmuseum, NASA, Poly Haven, SVGL, OpenMoji, shadcn/ui and its registry directory, Magic UI, Aceternity UI index, Lospec,
 Colormind, the design system `llms.txt` files, The Component Gallery, Material 3 and Are.na public channels.
 Fixtures for these were recorded from the real responses (`test/fixtures/README.md` lists URL and date).
 
@@ -62,6 +62,18 @@ Notes on individual sources:
   User-Agent (sent) and a visible credit for live API content (part of every attribution). The website terms forbid
   scraping, so only the API is used. The search endpoint (`/search`) is semantic and returns hundreds of loose hits, so
   it is not used.
+- **SVGL** (kind `icons`, answers `search_icons` next to Iconify) is a documented public API for programmatic use
+  (`https://svgl.app/docs/api`, no key, abuse rate limit only, caching for a few minutes recommended). The repository is
+  MIT, which does not cover the brands: every result carries the trademark notice and the brand's own site and guidelines
+  link (`brandUrl`, not present for every logo). A search without a match is HTTP 404 with an error text and is returned
+  as an empty result. Results are links to the SVG files; `get_icon_svg` serves Iconify icons only. The website demo leaves
+  brand logos out, so SVGL is not added there.
+- **OpenMoji** (kind `emoji`, tool `search_emoji`) reads the static index `data/openmoji.json` of the npm package from
+  jsDelivr (about 2.2 MB, `maxBytes` raised to 4 MB, cached for 3 minutes) and filters it locally: every query word must
+  appear in name, keywords or group, name matches first, skin-tone variants are skipped. The URL uses `@latest`; the
+  package fields are mapped defensively. Graphics are CC BY-SA 4.0 (ShareAlike): the credit line of the project and the
+  designer of the emoji are part of every attribution, and `share_alike` is set in `extra`. jsDelivr answers its
+  `robots.txt` with HTTP 400, which counts as no restrictions. CORS is open, but the website demo has no emoji search.
 - **Icon sets** have individual licenses; the license and author are part of every result. Brand logo sets (for
   example Simple Icons) carry a trademark notice: the file license does not give you rights to the brand.
 - **Siteinspire:** the MCP requires an OAuth sign-in. This server cannot run the browser flow, so it accepts an access

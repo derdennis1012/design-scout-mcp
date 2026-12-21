@@ -1,0 +1,28 @@
+[
+  {
+    "id": 21,
+    "title": "Google Classroom",
+    "category": [
+      "Google",
+      "Education"
+    ],
+    "route": "https://svgl.app/library/google-classroom.svg",
+    "url": "https://edu.google.com/workspace-for-education/products/classroom/",
+    "brandUrl": "https://developers.google.com/workspace/classroom/brand"
+  },
+  {
+    "id": 22,
+    "title": "Google Antigravity",
+    "category": "Google",
+    "route": "https://svgl.app/library/antigravity.svg",
+    "wordmark": "https://svgl.app/library/antigravity-wordmark.svg",
+    "url": "https://www.google.com/antigravity"
+  },
+  {
+    "id": 31,
+    "title": "Google Drive",
+    "category": "Google",
+    "route": "https://svgl.app/library/drive.svg",
+    "url": "https://www.google.com/drive/"
+  }
+]

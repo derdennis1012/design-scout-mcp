@@ -51,6 +51,7 @@ documentation and were written on 2026-12-02; the mappers ignore unknown fields.
 | `met-object-483207.json` | https://collectionapi.metmuseum.org/public/collection/v1/objects/483207 | 2026-12-21 | yes |
 | `met-search.json` | https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=poster&hasImages=true&isPublicDomain=true | 2026-12-21 | yes |
 | `nasa-search.json` | https://images-api.nasa.gov/search?q=nebula&media_type=image&page_size=5 | 2026-12-21 | no |
+| `openmoji-index.json` | https://cdn.jsdelivr.net/npm/openmoji@latest/data/openmoji.json | 2026-12-21 | yes |
 | `openverse-images-mixed.json` | https://api.openverse.org/v1/images/?q=sunset&page_size=3 | 2026-12-02 | no |
 | `openverse-images.json` | https://api.openverse.org/v1/images/?q=sunset&page_size=6&license_type=commercial | 2026-12-02 | yes |
 | `polyhaven-assets.json` | https://api.polyhaven.com/assets?t=all | 2026-12-21 | yes |
@@ -61,5 +62,7 @@ documentation and were written on 2026-12-02; the mappers ignore unknown fields.
 | `shadcn-button.json` | https://ui.shadcn.com/r/styles/new-york-v4/button.json | 2026-12-02 | no |
 | `shadcn-index.json` | https://ui.shadcn.com/r/index.json | 2026-12-02 | yes |
 | `shadcn-registries.json` | https://ui.shadcn.com/r/registries.json | 2026-12-02 | yes |
+| `svgl-search-google.json` | https://api.svgl.app?search=google&limit=3 | 2026-12-21 | no |
+| `svgl-search.json` | https://api.svgl.app?search=github | 2026-12-21 | no |
 | `wikimedia-search.json` | https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=sunset%20filetype:bitmap%7Cdrawing&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=300&maxlag=5 | 2026-12-02 | no |
 <!-- recorded:end -->

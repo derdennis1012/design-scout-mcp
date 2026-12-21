@@ -10,7 +10,8 @@ export type Kind =
   | 'palettes'
   | 'code-components'
   | 'design-systems'
-  | '3d-assets';
+  | '3d-assets'
+  | 'emoji';
 
 /** Kinds that `kind: "any"` covers. The newer kinds have to be requested explicitly. */
 export const ANY_KINDS: readonly Kind[] = ['screens', 'flows', 'websites', 'components', 'images', 'styles'];
@@ -47,7 +48,7 @@ export interface SearchParams {
   commercial?: boolean;
   /** Icons: restrict to these icon set prefixes, for example ["lucide", "tabler"]. */
   prefixes?: string[];
-  /** Fonts: category filter such as "serif", "sans-serif", "display", "monospace". */
+  /** Category filter: font category ("serif", "monospace" ...), Poly Haven asset type or OpenMoji group. */
   category?: string;
   /** Code components: name of a third-party shadcn registry from the official directory. */
   registry?: string;
