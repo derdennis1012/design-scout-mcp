@@ -2,7 +2,7 @@
   "name": "design-scout-mcp",
   "mcpName": "io.github.derdennis1012/design-scout-mcp",
   "version": "0.2.0",
-  "description": "MCP server for design inspiration: search screens, websites, components, photos, icons, fonts, color palettes, code components and design systems across 25+ sources, with license and attribution on every result",
+  "description": "MCP server for design inspiration: search screens, websites, components, photos, icons, fonts, color palettes, code components and design systems across 35+ sources, with license and attribution on every result",
   "keywords": [
     "mcp",
     "mcp-server",

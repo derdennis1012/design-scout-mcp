@@ -365,6 +365,8 @@ export function createHttp(options: HttpOptions): HttpClient {
       created.promise = fetchFresh(parsed, headers, { ...opts, signal: controller.signal }, key, true).finally(() => {
         if (inflight.get(key) === created) inflight.delete(key);
       });
+      // A caller that joins with an already aborted signal never attaches a handler; this keeps the flight's own rejection from becoming an unhandled rejection.
+      created.promise.catch(() => undefined);
       inflight.set(key, created);
       flight = created;
     }

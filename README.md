@@ -8,7 +8,7 @@
 <h1 align="center">Design Scout MCP</h1>
 
 <p align="center">
-  An MCP server that lets AI agents search icons, fonts, color palettes, code components, design systems, photos and UI inspiration across 29 sources, with the license and an attribution line on every result.
+  An MCP server that lets AI agents search icons, fonts, color palettes, code components, design systems, photos and UI inspiration across 37 sources, with the license and an attribution line on every result.
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 
 Each source is an adapter that runs **locally on your machine, with your own key or token where one is needed**. There
 is no hosted service, no database and no copy of anyone's content. Responses are held in memory for three minutes, never
-on disk, and images are only hotlinked. About half of the sources need no key.
+on disk, and images are only hotlinked. About two thirds of the sources need no key.
 
 Ask your agent, for example:
 
