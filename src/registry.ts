@@ -21,6 +21,8 @@ import { material3 } from './adapters/material3.js';
 import { met } from './adapters/met.js';
 import { nasa } from './adapters/nasa.js';
 import { mobbin } from './adapters/mobbin.js';
+import { pixlpin } from './adapters/pixlpin.js';
+import { vibecode } from './adapters/vibecode.js';
 import { onepagelove } from './adapters/onepagelove.js';
 import { openverse } from './adapters/openverse.js';
 import { pexels } from './adapters/pexels.js';
@@ -60,6 +62,8 @@ export const ADAPTERS: Adapter[] = [
   onepagelove,
   landbook,
   mobbin,
+  pixlpin,
+  vibecode,
   // components and design systems
   componentgallery,
   material3,

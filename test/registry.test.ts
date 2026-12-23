@@ -140,6 +140,8 @@ test('list_sources covers every planned source with an honest state', () => {
     onepagelove: 'unavailable',
     landbook: 'disabled',
     mobbin: 'external',
+    pixlpin: 'external',
+    vibecode: 'active',
     'component.gallery': 'active',
     material3: 'active',
     'design-system-docs': 'active',

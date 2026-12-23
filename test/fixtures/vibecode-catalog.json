@@ -1,0 +1,66 @@
+{
+ "updated": "2026-12-15T20:36:10.002Z",
+ "groups": [
+  {
+   "name": "Binance",
+   "kind": "screen",
+   "file": "groups/screen/aaa111.json",
+   "count": 3,
+   "tags": [
+    "Finance",
+    "iOS",
+    "Onboarding",
+    "Dashboard"
+   ]
+  },
+  {
+   "name": "Duolingo",
+   "kind": "flow",
+   "file": "groups/flow/bbb222.json",
+   "count": 1,
+   "tags": [
+    "Education",
+    "iOS",
+    "Onboarding"
+   ]
+  },
+  {
+   "name": "Duolingo",
+   "kind": "screen",
+   "file": "groups/screen/ccc333.json",
+   "count": 2,
+   "tags": [
+    "Education",
+    "iOS",
+    "Paywall"
+   ]
+  },
+  {
+   "name": "monday.com",
+   "kind": "page",
+   "file": "groups/page/ddd444.json",
+   "count": 1,
+   "tags": [
+    "Business"
+   ]
+  },
+  {
+   "name": "Evil",
+   "kind": "screen",
+   "file": "https://evil.example/x.json",
+   "count": 1,
+   "tags": [
+    "Onboarding"
+   ]
+  },
+  {
+   "name": "Traversal",
+   "kind": "screen",
+   "file": "groups/screen/../../x.json",
+   "count": 1,
+   "tags": [
+    "Onboarding"
+   ]
+  }
+ ]
+}

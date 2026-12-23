@@ -27,6 +27,8 @@ Results always carry the source, the original link and an attribution line. Add 
 | One Page Love (`onepagelove`) | websites | not available | `ONEPAGELOVE_API_KEY` | [docs](https://onepagelove.com/api) |
 | Land-book (`landbook`) | websites, screens | no key (experimental) | `DESIGN_SCOUT_ENABLE_LANDBOOK` | [docs](https://land-book.com/llms.txt) |
 | Mobbin (`mobbin`) | screens, flows | own MCP server | - | [docs](https://mobbin.com/mcp.md) |
+| Pixlpin (`pixlpin`) | screens, flows | own MCP server | - | [docs](https://pixlpin.com/mcp) |
+| Vibecode Design Library (`vibecode`) | screens, flows, websites | no key | - | [docs](https://www.vibecodeapp.com/design-library) |
 | The Component Gallery (`component.gallery`) | components | no key | - | [docs](https://component.gallery) |
 | Material Design 3 (`material3`) | components, design-systems | no key | - | [docs](https://m3.material.io) |
 | Design system docs (llms.txt) (`design-system-docs`) | design-systems | no key | - | [docs](https://llmstxt.org/) |
@@ -52,9 +54,9 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 
 ## By kind
 
-- **screens**: `refero`, `lazyweb`, `landbook`, `mobbin`
-- **flows**: `refero`, `mobbin`
-- **websites**: `refero`, `siteinspire`, `onepagelove`, `landbook`
+- **screens**: `refero`, `lazyweb`, `landbook`, `mobbin`, `pixlpin`, `vibecode`
+- **flows**: `refero`, `mobbin`, `pixlpin`, `vibecode`
+- **websites**: `refero`, `siteinspire`, `onepagelove`, `landbook`, `vibecode`
 - **components**: `component.gallery`, `material3`, `figma`
 - **images**: `unsplash`, `pexels`, `pixabay`, `openverse`, `wikimedia`, `artic`, `met`, `clevelandart`, `rijksmuseum`, `nasa`, `arena`, `dribbble`
 - **styles**: `refero`, `figma`
@@ -270,6 +272,26 @@ Access types: **no key** works out of the box, **API key** and **token** need an
 - **Terms:** https://mobbin.com/terms
 - **Documentation:** https://mobbin.com/mcp.md
 
+### Pixlpin (`pixlpin`)
+
+- **Kinds:** screens, flows
+- **Access:** own MCP server. Has its own MCP server (OAuth sign-in with a free Pixlpin account; the free plan allows 2 requests a day, paid plans more). Connect it in parallel.
+- **Configuration:** none
+- **License and content:** Not accessed by this server; use Pixlpin's own MCP server. Pixlpin credits every creator and links back to the original source.
+- **Rate limits:** Not applicable.
+- **Terms:** https://pixlpin.com/info
+- **Documentation:** https://pixlpin.com/mcp
+
+### Vibecode Design Library (`vibecode`)
+
+- **Kinds:** screens, flows, websites
+- **Access:** no key. Public JSON archive that Vibecode publishes for agents (catalog.json and per-product group files, no login, no key; see its design-library agent skill). Screens, flows, web pages and sections are searched by product name and tags; ads and videos are not used. Images are hotlinked from the archive, never downloaded.
+- **Configuration:** none
+- **License and content:** No license is granted. The screenshots belong to the owners of the products; the library credits Inspicado as its origin. Results carry the product name, the original product page and a note that they are for design research. Do not copy a design: take the patterns, not the pixels.
+- **Rate limits:** Not published. One catalog request (about 4 MB, cached for 3 minutes) and at most 4 group files per search, one request per second to the archive host. A group file of a large product can be up to 2 MB.
+- **Terms:** https://www.vibecodeapp.com/terms
+- **Documentation:** https://www.vibecodeapp.com/design-library
+
 ### The Component Gallery (`component.gallery`)
 
 - **Kinds:** components
@@ -475,3 +497,6 @@ These sources were considered and deliberately not added. The reasons are the ma
 | GIPHY | Animated GIFs are not design inspiration in the sense of this server, and the GIPHY API terms restrict how results may be used and displayed. |
 | Tailwind UI | A paid product (now Tailwind Plus) whose source code is licensed per purchase. Its content must not be redistributed, so it is not indexed here. |
 | Apple Human Interface Guidelines | No documented API or machine-readable index, and automated copying is not covered by the terms. Open developer.apple.com/design in a browser instead. |
+| UI Catalogue (Danil0v3s/ui-catalogue) | A full copy of the catalogue of the paid service Pixlpin, republished without the consent of Pixlpin or of the creators. The GPL covers its code, not the designs. Use Pixlpin or the Vibecode Design Library instead. |
+| Flowscope | Its screens are fictional sample designs, not screens of real apps, so it does not serve app screen research. |
+| Inspo AI | Focused on web design; the open-source studio is a self-hosted tool and no public data source with a documented, permitted access path was found. |

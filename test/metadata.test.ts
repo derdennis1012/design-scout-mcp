@@ -48,7 +48,7 @@ test('list_sources output carries access type, license, terms and rate limits', 
 
 test('the excluded sources have a reason and are not registered', () => {
   const names = EXCLUDED_SOURCES.map((e) => e.name);
-  assert.deepEqual(names, ['unDraw', 'Storyset', 'Coolors', 'Cosmos', 'Savee', 'LottieFiles', 'GIPHY', 'Tailwind UI', 'Apple Human Interface Guidelines']);
+  assert.deepEqual(names, ['unDraw', 'Storyset', 'Coolors', 'Cosmos', 'Savee', 'LottieFiles', 'GIPHY', 'Tailwind UI', 'Apple Human Interface Guidelines', 'UI Catalogue (Danil0v3s/ui-catalogue)', 'Flowscope', 'Inspo AI']);
   for (const e of EXCLUDED_SOURCES) assert.ok(e.reason.length > 20, e.name);
   for (const e of EXCLUDED_SOURCES) assert.ok(!ADAPTERS.some((a) => a.name.toLowerCase() === e.name.toLowerCase()));
 });

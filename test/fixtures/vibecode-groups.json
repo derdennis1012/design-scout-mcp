@@ -1,0 +1,127 @@
+{
+ "aaa111": [
+  {
+   "kind": "screen",
+   "name": "Binance",
+   "title": "Screen",
+   "image": "https://design-library.staticfiles.net/m/x/editions/y/media/b1.webp",
+   "thumbnail": "https://design-library.staticfiles.net/thumbs/b1.webp",
+   "tags": [
+    "Finance",
+    "iOS",
+    "Onboarding"
+   ],
+   "id": "b1",
+   "product": "https://inspicado.com/apps/binance",
+   "description": "d Binance",
+   "width": 1080,
+   "height": 2340,
+   "details": [
+    {
+     "k": "Platform",
+     "v": "iOS"
+    }
+   ]
+  },
+  {
+   "kind": "screen",
+   "name": "Binance",
+   "title": "Screen",
+   "image": "https://design-library.staticfiles.net/m/x/editions/y/media/b2.webp",
+   "thumbnail": "https://design-library.staticfiles.net/thumbs/b2.webp",
+   "tags": [
+    "Finance",
+    "Android",
+    "Onboarding"
+   ],
+   "id": "b2",
+   "product": "https://inspicado.com/apps/binance",
+   "description": "d Binance",
+   "details": [
+    {
+     "k": "Platform",
+     "v": "Android"
+    }
+   ]
+  },
+  {
+   "kind": "screen",
+   "name": "Binance",
+   "title": "Screen",
+   "image": "https://design-library.staticfiles.net/m/x/editions/y/media/b3.webp",
+   "thumbnail": "https://design-library.staticfiles.net/thumbs/b3.webp",
+   "tags": [
+    "Finance",
+    "iOS",
+    "Dashboard"
+   ],
+   "id": "b3",
+   "product": "https://inspicado.com/apps/binance",
+   "description": "d Binance"
+  },
+  {
+   "kind": "screen",
+   "name": "Binance",
+   "title": "Screen",
+   "image": "https://evil.example/a.png",
+   "tags": [
+    "Onboarding"
+   ],
+   "id": "bad"
+  }
+ ],
+ "bbb222": [
+  {
+   "kind": "flow",
+   "name": "Duolingo",
+   "title": "Sign-up flow",
+   "image": "https://design-library.staticfiles.net/m/x/editions/y/media/f1.webp",
+   "thumbnail": "https://design-library.staticfiles.net/thumbs/f1.webp",
+   "tags": [
+    "Education",
+    "iOS",
+    "Onboarding"
+   ],
+   "id": "f1",
+   "product": "https://inspicado.com/apps/duolingo",
+   "description": "d Duolingo",
+   "steps": [
+    "https://design-library.staticfiles.net/m/x/editions/y/media/s1.webp",
+    "https://design-library.staticfiles.net/m/x/editions/y/media/s2.webp",
+    "https://evil.example/s3.png"
+   ]
+  }
+ ],
+ "ccc333": [
+  {
+   "kind": "screen",
+   "name": "Duolingo",
+   "title": "Screen",
+   "image": "https://design-library.staticfiles.net/m/x/editions/y/media/d1.webp",
+   "thumbnail": "https://design-library.staticfiles.net/thumbs/d1.webp",
+   "tags": [
+    "Education",
+    "iOS",
+    "Paywall"
+   ],
+   "id": "d1",
+   "product": "https://inspicado.com/apps/duolingo",
+   "description": "d Duolingo"
+  }
+ ],
+ "ddd444": [
+  {
+   "kind": "page",
+   "name": "monday.com",
+   "title": "Saved page",
+   "image": "https://design-library.staticfiles.net/m/x/editions/y/media/p1.webp",
+   "thumbnail": "https://design-library.staticfiles.net/thumbs/p1.webp",
+   "tags": [
+    "Business"
+   ],
+   "id": "p1",
+   "product": "https://inspicado.com/apps/monday.com",
+   "description": "d monday.com"
+  }
+ ]
+}

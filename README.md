@@ -101,9 +101,9 @@ node dist/src/index.js
 <!-- sources:start -->
 | Kind | Sources (everything without a note works without a key) |
 | --- | --- |
-| screens | Refero (token), Lazyweb (token), Land-book (opt-in), Mobbin (own MCP) |
-| flows | Refero (token), Mobbin (own MCP) |
-| websites | Refero (token), Siteinspire (sign-in), One Page Love (n/a), Land-book (opt-in) |
+| screens | Refero (token), Lazyweb (token), Land-book (opt-in), Mobbin (own MCP), Pixlpin (own MCP), Vibecode Design Library |
+| flows | Refero (token), Mobbin (own MCP), Pixlpin (own MCP), Vibecode Design Library |
+| websites | Refero (token), Siteinspire (sign-in), One Page Love (n/a), Land-book (opt-in), Vibecode Design Library |
 | components | The Component Gallery, Material Design 3, Figma (your team library) (token) |
 | images | Unsplash (key), Pexels (key), Pixabay (key), Openverse, Wikimedia Commons, Art Institute of Chicago, The Metropolitan Museum of Art (Open Access), Cleveland Museum of Art (Open Access), Rijksmuseum (Linked Art search), NASA Image and Video Library, Are.na (token), Dribbble (links only) |
 | styles | Refero (token), Figma (your team library) (token) |

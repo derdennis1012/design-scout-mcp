@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Vibecode Design Library (`vibecode`): real app screens, user flows and web pages from the public JSON archive that Vibecode
+  publishes for agents (no key). Searches by product name and tags, hotlinks images from the archive host only, and links to the
+  library page of the product because the origin site (Inspicado) is offline at the moment. No license is granted for the
+  screenshots; results say so.
+- Pixlpin (`pixlpin`): listed as an external source with the setup for its own MCP server (OAuth sign-in, free plan), like Mobbin.
+- Considered and excluded: UI Catalogue (an unauthorized copy of the paid Pixlpin catalogue), Flowscope (fictional screens), Inspo AI.
 - Design system docs: 15 more UI libraries from their `llms.txt` (exact hosts, robots.txt and Content-Signals respected, verified
   2026-12-21): Ark UI, React Spectrum / React Aria, Fluent UI React v9 (canonical `storybooks.fluentui.dev` host), Vuetify,
   Nuxt UI, Quasar, Element Plus, Naive UI, Bits UI, Web Awesome, Kobalte, Bootstrap, UnoCSS, USWDS and Salt. Links to other
